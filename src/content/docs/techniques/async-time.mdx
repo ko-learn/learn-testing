@@ -1,23 +1,23 @@
 ---
-title: Async dan Waktu
-description: Menguji kode async dengan async test, dan memalsukan jam serta timer dengan mock.timers supaya tes nggak perlu menunggu dan hasilnya selalu sama.
+title: "Async Code and Time"
+description: "Test async code with async tests, and fake the clock and timers with mock.timers so tests never have to wait and always give the same result."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Dua hal membuat tes jadi lambat dan nggak stabil: menunggu dan jam sistem. Tes yang memanggil `setTimeout` selama tiga detik membuat suite lambat. Tes yang bergantung pada jam sekarang lulus hari ini dan gagal besok. Keduanya bisa dihindari.
+Two things make tests slow and unstable: waiting and the system clock. A test that calls `setTimeout` for three seconds slows the whole suite. A test that depends on the current time passes today and fails tomorrow. Both can be avoided.
 
-![Ilustrasi untuk bab Async dan Waktu](../../../assets/chapter-art/techniques-async-time.svg)
+![Illustration for the chapter Async Code and Time](../../../assets/chapter-art/techniques-async-time.svg)
 
-## Tes async
+## Async tests
 
-Fungsi tes boleh `async`. Runner menunggu promise-nya selesai, dan kalau promise ditolak, tesnya gagal. Kesalahan klasik ialah lupa `await`: tesnya selesai sebelum assertion dijalankan, dan hasilnya hijau padahal nggak memeriksa apa pun. Selalu tulis `await` di depan panggilan async dan di depan `assert.rejects`.
+A test function may be `async`. The runner waits for its promise to settle, and if the promise rejects, the test fails. The classic mistake is forgetting `await`: the test finishes before the assertion runs, and it goes green without checking anything. Always put `await` in front of an async call and in front of `assert.rejects`.
 
-## Memalsukan waktu
+## Faking time
 
-`mock.timers` menggantikan `Date` dan `setTimeout` dengan versi yang bisa kamu kendalikan. Kamu menentukan jam awal, lalu memajukan waktu dengan `tick`. Contoh pertama menguji fungsi yang memutuskan apakah toko buka, tergantung jam. Tanpa memalsukan waktu, tes ini hanya benar pada jam tertentu.
+`mock.timers` replaces `Date` and `setTimeout` with versions you control. You set the starting time, then move it forward with `tick`. The first example tests a function that decides whether a shop is open, depending on the hour. Without faking time, this test is only correct at certain hours.
 
 ```js title="store.js"
 export function isOpen(now = new Date()) {
@@ -87,21 +87,21 @@ node --test --test-reporter=spec store.test.js | sed -E 's/ \([0-9.]+ms\)//; /du
 ℹ todo 0
 ```
 
-Tes debounce selesai dalam milidetik, padahal yang diuji menunggu 200 milidetik. `tick(199)` memajukan jam palsu sampai satu milidetik sebelum batas, dan `tick(1)` melewatinya. Hasilnya tepat dan bisa diulang.
+The debounce test finishes in milliseconds, even though the code under test waits 200 milliseconds. `tick(199)` moves the fake clock to one millisecond before the limit, and `tick(1)` crosses it. The result is exact and repeatable.
 
-Pola yang sama berlaku untuk `setInterval` dan fungsi yang memakai `Date.now()`. Begitu waktu bisa kamu majukan sendiri, skenario yang biasanya butuh berjam-jam, seperti token yang kedaluwarsa setelah satu jam, bisa diuji dalam sekejap dan di semua kasus tepinya.
+The same pattern works for `setInterval` and for functions that use `Date.now()`. Once you can move time forward yourself, scenarios that normally take hours, like a token that expires after one hour, can be tested instantly and at every edge.
 
-## Jangan mengandalkan jam nyata
+## Don't rely on the real clock
 
-Aturan praktisnya: kalau kode membaca waktu, buat waktu itu bisa disuntikkan, seperti parameter `now` di `isOpen`, atau palsukan dengan `mock.timers`. Hindari juga `sleep` di dalam tes untuk menunggu sesuatu terjadi. Tes seperti itu lambat di komputer cepat dan kadang gagal di komputer lambat, yang disebut tes flaky.
+The rule of thumb: if code reads the time, make that time injectable, like the `now` parameter in `isOpen`, or fake it with `mock.timers`. Also avoid `sleep` inside tests to wait for something to happen. A test like that is slow on a fast computer and sometimes fails on a slow one, which is called a flaky test.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Cari dua pola di tes buatan agent: `setTimeout` atau `sleep` yang menunggu waktu nyata, dan tes async tanpa `await`. Jalankan tesnya sepuluh kali berturut-turut dengan `node --test`. Kalau hasilnya berubah-ubah, ada yang bergantung pada waktu.
+<Aside type="tip" title="If an AI agent does the work">
+Look for two patterns in agent-written tests: `setTimeout` or `sleep` waiting for real time, and async tests without `await`. Run the tests ten times in a row with `node --test`. If the results change from run to run, something depends on time.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Fungsi tes boleh `async`, tapi jangan lupa `await` pada assertion async.
-- `mock.timers` memalsukan `Date` dan `setTimeout` supaya tes cepat dan stabil.
-- Majukan waktu dengan `tick` dan periksa batasnya satu milidetik di kedua sisi.
-- Hindari menunggu waktu nyata di dalam tes.
+- A test function may be `async`, but don't forget `await` on async assertions.
+- `mock.timers` fakes `Date` and `setTimeout` so tests are fast and stable.
+- Move time forward with `tick` and check the boundary one millisecond on each side.
+- Avoid waiting for real time inside tests.

@@ -1,25 +1,25 @@
 ---
-title: Meninjau Tes Buatan Agent
-description: Daftar periksa untuk menilai tes yang ditulis AI agent, dan skrip kecil yang mendeteksi tes tanpa assertion, tes yang di-skip, dan assertion yang terlalu longgar.
+title: "Reviewing Tests Written by Agents"
+description: "A checklist for judging tests written by an AI agent, and a small script that detects tests without assertions, skipped tests, and assertions that are too loose."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agent menulis tes dengan cepat, dan jumlahnya sering mengesankan. Tapi tes yang banyak belum tentu tes yang berguna. Meninjau tes buatan agent ialah keterampilan tersendiri, dan sebagian bisa kamu otomatiskan.
+Agents write tests quickly, and the volume is often impressive. But a lot of tests doesn't mean useful tests. Reviewing agent-written tests is a skill of its own, and part of it you can automate.
 
-![Ilustrasi untuk bab Meninjau Tes Buatan Agent](../../../assets/chapter-art/automation-review-agent-tests.svg)
+![Illustration for the chapter Reviewing Tests Written by Agents](../../../assets/chapter-art/automation-review-agent-tests.svg)
 
-## Lima pertanyaan saat meninjau
+## Five questions to ask in review
 
-Pertama, apakah setiap tes punya assertion yang memeriksa nilai tertentu? Kedua, apakah nama tes menjelaskan perilaku yang diharapkan? Ketiga, apakah kasus tepi tercakup: nol, kosong, batas atas, dan input salah? Keempat, apakah tes memeriksa hasil, atau hanya memeriksa bahwa tiruan dipanggil? Kelima, apakah ada tes yang di-skip, dihapus, atau dilonggarkan dibanding versi sebelumnya?
+First, does every test have an assertion that checks a specific value? Second, does the test name describe the expected behavior? Third, are the edge cases covered: zero, empty, upper bounds, and bad input? Fourth, does the test check the result, or only that a mock was called? Fifth, is any test skipped, deleted, or loosened compared with the previous version?
 
-Pertanyaan kelima paling mudah dicek dengan `git diff`, dan bagi agent itulah jalan pintas paling menggoda saat tes sulit dibuat lulus. Dua pertanyaan pertama bisa dibantu skrip, karena polanya mudah dikenali lewat teks.
+The fifth question is easiest to check with `git diff`, and for an agent it is the most tempting shortcut when a test is hard to make pass. A script can help with the first two, because their patterns are easy to recognize in the text.
 
-## Memindai tes yang mencurigakan
+## Scanning for suspicious tests
 
-Skrip di bawah membaca teks file tes dan menandai tiga masalah: tes tanpa assertion, tes yang di-skip dengan `skip` atau `todo`, dan assertion longgar seperti `assert.ok(result)`. Pemindai sederhana seperti ini nggak sempurna, tapi cukup untuk menunjuk tempat yang perlu dibaca manusia. Sumbernya ditulis sebagai string supaya contohnya mandiri.
+The script below reads the text of a test file and flags three problems: tests without assertions, tests skipped with `skip` or `todo`, and loose assertions like `assert.ok(result)`. A simple scanner like this isn't perfect, but it is enough to point to places a human should read. The source is written as a string so the example is self-contained.
 
 ```js
 const source = `
@@ -63,19 +63,19 @@ CHECK  applies discount: skipped
 CHECK  returns something: loose assertion
 ```
 
-Dari empat tes, tiga ditandai. Tes pertama memanggil `add` tapi nggak memeriksa apa pun. Tes ketiga di-skip, jadi perilakunya sama sekali nggak dijaga. Tes keempat hanya memeriksa bahwa hasilnya "ada". Tes kedua contoh yang baik: ia memeriksa total dengan nilai yang jelas.
+Of the four tests, three are flagged. The first test calls `add` but doesn't check anything. The third test is skipped, so its behavior isn't protected at all. The fourth test only checks that the result "exists". The second test is the good example: it checks the total against a clear value.
 
-## Menjadikannya kebiasaan
+## Making it a habit
 
-Jalankan pemeriksaan semacam ini di CI, atau minta agent menjalankannya sebelum melapor selesai. Tambahkan aturan di file instruksi proyek, misalnya "setiap tes harus punya assertion yang memeriksa nilai, dan jangan men-skip tes tanpa izin". Aturan tertulis memberi agent batas yang jelas dan memberimu alasan menolak pekerjaan yang melanggarnya.
+Run a check like this in CI, or ask the agent to run it before reporting that it is done. Add a rule to the project instruction file, for example "every test must have an assertion that checks a value, and never skip a test without permission". A written rule gives the agent a clear boundary and gives you a reason to reject work that breaks it.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Jalankan `git diff -U0 -- "*.test.*"` dan cari baris yang dihapus atau yang bertambah `.skip`, `.todo`, atau `only`. Satu `test.only` yang tertinggal membuat runner mengabaikan tes lain, dan hasil hijau jadi menyesatkan.
+<Aside type="tip" title="If an AI agent does the work">
+Run `git diff -U0 -- "*.test.*"` and look for lines that were removed or that gained `.skip`, `.todo`, or `only`. A single leftover `test.only` makes the runner ignore every other test, and the green result becomes misleading.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Jumlah tes yang banyak belum berarti tes yang berguna.
-- Tinjau lima hal: assertion, nama, kasus tepi, hasil versus tiruan, dan tes yang di-skip atau dilonggarkan.
-- Pindai teks tes untuk menandai tes tanpa assertion dan assertion longgar.
-- Tulis aturan tes di file instruksi proyek supaya agent punya batas yang jelas.
+- A large number of tests doesn't mean the tests are useful.
+- Review five things: assertions, names, edge cases, results versus mocks, and skipped or loosened tests.
+- Scan the test text to flag tests without assertions and loose assertions.
+- Write test rules in the project instruction file so the agent has a clear boundary.

@@ -1,19 +1,19 @@
 ---
-title: Kasus Batas dan Input Aneh
-description: Menemukan bug di tepi input, seperti nol, string kosong, dan angka negatif, dengan daftar periksa sederhana dan tes yang menjaga tiap batas tetap aman.
+title: "Edge Cases and Odd Input"
+description: "Find bugs at the edges of input, such as zero, empty strings, and negative numbers, with a simple checklist and tests that keep every boundary safe."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kebanyakan bug nggak muncul pada input yang wajar. Mereka muncul di tepi: daftar kosong, angka nol, string yang cuma berisi spasi. Menguji tepi ialah cara termurah menangkap bug yang paling sering lolos.
+Most bugs don't show up on reasonable input. They show up at the edges: an empty list, the number zero, a string that contains only spaces. Testing the edges is the cheapest way to catch the bugs that slip through most often.
 
-![Ilustrasi untuk bab Kasus Batas dan Input Aneh](../../../assets/chapter-art/basics-edge-cases.svg)
+![Illustration for the chapter Edge Cases and Odd Input](../../../assets/chapter-art/basics-edge-cases.svg)
 
-## Fungsi yang terlihat benar
+## A function that looks right
 
-Fungsi di bawah menghitung rata-rata. Dengan data normal ia bekerja, tapi apa yang terjadi pada daftar kosong?
+The function below computes an average. With normal data it works, but what happens with an empty list?
 
 ```js title="average.js"
 export function average(numbers) {
@@ -22,23 +22,23 @@ export function average(numbers) {
 }
 ```
 
-Daftar kosong menghasilkan `0 / 0`, yaitu `NaN`. Hasil itu menyebar diam-diam ke perhitungan berikutnya tanpa error. Tes untuk kasus batas memaksa kita memutuskan perilaku yang benar.
+An empty list gives `0 / 0`, which is `NaN`. That result spreads silently into later calculations without any error. A test for the edge case forces us to decide what the right behavior is.
 
-## Daftar periksa tepi
+## An edge checklist
 
-Sebelum menulis tes, telusuri daftar singkat ini untuk tiap input:
+Before writing tests, walk through this short list for each input:
 
-- Kosong: daftar kosong, string kosong, objek tanpa isi.
-- Satu elemen: sering memicu kesalahan indeks.
-- Nol dan negatif: pembagian, akar, dan selisih.
-- Batas persis: nilai tepat di ambang, seperti stok 5 saat batasnya kurang dari 5.
-- Tipe tak terduga: `null`, `undefined`, string yang berisi angka.
+- Empty: an empty list, an empty string, an object with nothing in it.
+- A single element: often triggers off-by-one mistakes.
+- Zero and negatives: division, roots, and differences.
+- Exact boundaries: a value right at the threshold, like a stock of 5 when the limit is less than 5.
+- Unexpected types: `null`, `undefined`, a string that contains a number.
 
-Nggak semua item berlaku untuk setiap fungsi, tapi mengecek tiap butir hanya makan satu menit dan sering membuka bug.
+Not every item applies to every function, but checking each one takes a minute and often opens up a bug.
 
-## Menulis tesnya
+## Writing the tests
 
-Kita putuskan bahwa rata-rata daftar kosong ialah error yang jelas. Tes menjaganya, dan implementasi disesuaikan.
+We decide that the average of an empty list is a clear error. A test guards that decision, and the implementation is adjusted to match.
 
 ```js title="average.js"
 export function average(numbers) {
@@ -71,19 +71,19 @@ describe('average', () => {
 });
 ```
 
-Empat tes kecil, empat perilaku yang terdokumentasi. Setiap tes mengunci satu keputusan.
+Four small tests, four documented behaviors. Each test pins down one decision.
 
-## Batas persis
+## Exact boundaries
 
-Bug off-by-one hidup di ambang. Kalau aturannya "diskon berlaku mulai belanja 100.000", uji tiga nilai: tepat di bawah, tepat di ambang, dan di atas. Nilai di ambang paling penting, karena di situlah `>` dan `>=` bertukar tanpa ketahuan.
+Off-by-one bugs live at the threshold. If the rule is "the discount applies from 100,000 in spending", test three values: just below, exactly at the threshold, and above. The value at the threshold matters most, because that's where `>` and `>=` swap without anyone noticing.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent cenderung menulis tes dari input yang mulus. Minta ia menambahkan tes untuk input kosong, satu elemen, negatif, dan nilai tepat di ambang, lalu ubah `>=` menjadi `>` di kode dan pastikan salah satu tes gagal.
+<Aside type="tip" title="If an AI agent does the work">
+Agents tend to write tests from smooth input. Ask for tests with empty input, a single element, negatives, and the exact threshold value, then change `>=` to `>` in the code and make sure one of the tests fails.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Bug paling sering hidup di tepi: kosong, satu elemen, nol, negatif, dan ambang persis.
-- Keputusan perilaku untuk kasus batas sebaiknya eksplisit, bukan hasil kebetulan seperti `NaN`.
-- Uji nilai tepat di ambang, karena di situ `>` dan `>=` berbeda.
-- Ubah kodenya sedikit untuk membuktikan tesmu benar-benar bisa gagal.
+- Bugs most often live at the edges: empty, a single element, zero, negatives, and the exact threshold.
+- The behavior for edge cases should be an explicit decision, not an accident like `NaN`.
+- Test the value exactly at the threshold, because that's where `>` and `>=` differ.
+- Change the code slightly to prove your test can really fail.

@@ -1,23 +1,23 @@
 ---
-title: Tes yang Kadang Gagal (Flaky)
-description: Mengenali penyebab tes flaky seperti waktu, urutan, dan data bersama, memperbaikinya di akar, dan kenapa mengulang tes hingga hijau hanya menyembunyikan masalah.
+title: "Flaky Tests"
+description: "Recognize the causes of flaky tests such as time, ordering, and shared data, fix them at the root, and see why rerunning until green only hides the problem."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tes flaky ialah tes yang kadang lulus dan kadang gagal tanpa ada perubahan kode. Ia lebih merusak daripada tes yang selalu gagal, karena orang belajar mengabaikan warna merah. Setelah itu, tes yang gagal sungguhan ikut diabaikan.
+A flaky test is a test that sometimes passes and sometimes fails with no change to the code. It does more damage than a test that always fails, because people learn to ignore red. After that, tests that really fail get ignored too.
 
-![Ilustrasi untuk bab Tes yang Kadang Gagal (Flaky)](../../../assets/chapter-art/strategy-flaky-tests.svg)
+![Illustration for the chapter Flaky Tests](../../../assets/chapter-art/strategy-flaky-tests.svg)
 
-## Penyebab yang paling umum
+## The most common causes
 
-Hampir semua tes flaky punya akar dari daftar pendek. Pertama, waktu: tes bergantung pada jam sistem atau menunggu dengan `sleep`. Kedua, urutan: tes B hanya lulus kalau tes A jalan lebih dulu dan meninggalkan data. Ketiga, keadaan bersama: dua tes memakai berkas, port, atau baris database yang sama. Keempat, acak yang nggak dikunci. Kelima, jaringan sungguhan.
+Almost every flaky test traces back to a short list. First, time: the test depends on the system clock or waits with `sleep`. Second, order: test B only passes if test A runs first and leaves data behind. Third, shared state: two tests use the same file, port, or database row. Fourth, randomness that isn't pinned down. Fifth, the real network.
 
-## Contoh yang bergantung pada waktu
+## An example that depends on time
 
-Fungsi di bawah memutuskan apakah sebuah token sudah kedaluwarsa. Versi pertama membaca jam langsung, sehingga tesnya bergantung pada kapan ia dijalankan.
+The function below decides whether a token has expired. The first version reads the clock directly, so the test depends on when it runs.
 
 ```js
 function isExpired(token) {
@@ -28,19 +28,19 @@ const token = { expiresAt: Date.now() + 5 };
 console.log('segera:', isExpired(token));
 const wait = Date.now() + 10;
 while (Date.now() < wait) {}
-console.log('sesudah menunggu:', isExpired(token));
+console.log('after waiting:', isExpired(token));
 ```
 
 ```text
 segera: false
-sesudah menunggu: true
+after waiting: true
 ```
 
-Hasilnya benar di sini, tapi tes seperti ini bergantung pada kecepatan mesin dan butuh menunggu sungguhan. Di CI yang lambat, jeda 5 milidetik itu bisa sudah lewat sebelum pemeriksaan pertama, dan tes gagal secara acak.
+The result is correct here, but a test like this depends on machine speed and has to really wait. On a slow CI machine, that 5 millisecond gap may already have passed before the first check, and the test fails at random.
 
-## Menyuntikkan waktu
+## Injecting time
 
-Perbaikannya ialah menjadikan "sekarang" sebagai parameter. Tes memberi waktu yang tetap, dan nggak perlu menunggu.
+The fix is to make "now" a parameter. The test supplies a fixed time and doesn't need to wait.
 
 ```js
 function isExpired(token, now) {
@@ -59,25 +59,25 @@ false
 true
 ```
 
-Tiga pemeriksaan, nol menunggu, dan hasilnya selalu sama, termasuk batas persis di 1000. Prinsipnya berlaku luas: apa pun yang nondeterministik (waktu, acak, jaringan) ditarik keluar sebagai masukan yang bisa dikendalikan tes.
+Three checks, zero waiting, and the result is always the same, including the exact boundary at 1000. The principle applies widely: anything nondeterministic (time, randomness, the network) is pulled out as an input that the test can control.
 
-## Memburu flaky
+## Hunting flakiness
 
-Kalau sebuah tes dicurigai flaky, jalankan puluhan kali berturut-turut untuk memastikan, lalu jalankan sendirian dan bersama tes lain. Kalau lulus sendirian tapi gagal bersama, penyebabnya keadaan bersama atau urutan. Kalau gagal sendirian sesekali, penyebabnya waktu atau acak.
+If a test is suspected to be flaky, run it dozens of times in a row to confirm, then run it alone and together with other tests. If it passes alone but fails together, the cause is shared state or order. If it fails occasionally even alone, the cause is time or randomness.
 
-![Langkah memburu tes flaky](../../../assets/diagrams/flaky-hunt.svg)
+![Steps for hunting a flaky test](../../../assets/diagrams/flaky-hunt.svg)
 
-## Jangan hanya mengulang
+## Don't just rerun
 
-Banyak pipeline punya opsi mengulang tes yang gagal sampai hijau. Itu boleh sebagai tambalan sementara, tapi berbahaya sebagai kebijakan: bug asli yang muncul sesekali ikut tersembunyi. Kalau tim memakai ulang otomatis, catat tiap tes yang pernah diulang dan jadwalkan perbaikannya. Tes yang flaky terlalu lama sebaiknya dikarantina atau dihapus, bukan dibiarkan merusak kepercayaan.
+Many pipelines have an option to rerun failed tests until they go green. That's fine as a temporary patch, but dangerous as a policy: real bugs that appear only occasionally get hidden too. If the team uses automatic retries, record every test that was ever retried and schedule a fix. A test that stays flaky for too long should be quarantined or deleted, not left to erode trust.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent "memperbaiki" tes flaky dengan menambah `sleep` atau retry, tolak. Minta penyebabnya: apakah waktu, urutan, atau keadaan bersama, dan perbaikan yang menghilangkan sumber nondeterminismenya.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent "fixes" a flaky test by adding `sleep` or a retry, reject it. Ask for the cause: whether it is time, order, or shared state, and for a fix that removes the source of nondeterminism.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Tes flaky merusak kepercayaan pada seluruh suite, jadi cari akarnya.
-- Penyebab umum: waktu, urutan, keadaan bersama, acak, dan jaringan.
-- Suntikkan hal nondeterministik sebagai parameter supaya tes mengendalikannya.
-- Mengulang sampai hijau menyembunyikan bug, jadi jangan jadikan kebijakan.
+- Flaky tests erode trust in the whole suite, so find the root cause.
+- Common causes: time, order, shared state, randomness, and the network.
+- Inject nondeterministic things as parameters so the test controls them.
+- Rerunning until green hides bugs, so don't make it a policy.

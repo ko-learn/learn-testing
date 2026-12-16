@@ -1,19 +1,19 @@
 ---
-title: Menguji Kualitas Tes dengan Mutasi
-description: Memeriksa apakah tesmu benar-benar menangkap bug dengan mengubah kode sedikit secara sengaja, lalu melihat apakah ada tes yang gagal, dan kenapa cakupan tinggi bisa menipu.
+title: "Testing Test Quality with Mutation"
+description: "Check whether your tests really catch bugs by deliberately changing the code a little and seeing whether any test fails, and why high coverage can be deceiving."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Cakupan menjawab "baris mana yang dijalankan tes". Ia nggak menjawab "apakah tes akan gagal kalau kodenya salah". Pengujian mutasi menjawab pertanyaan kedua: ubah kode sedikit, lalu lihat apakah ada tes yang protes.
+Coverage answers "which lines did the tests run". It doesn't answer "would a test fail if the code were wrong". Mutation testing answers the second question: change the code slightly, then see whether any test complains.
 
-![Ilustrasi untuk bab Menguji Kualitas Tes dengan Mutasi](../../../assets/chapter-art/quality-mutation-thinking.svg)
+![Illustration for the chapter Testing Test Quality with Mutation](../../../assets/chapter-art/quality-mutation-thinking.svg)
 
-## Cakupan penuh, tes lemah
+## Full coverage, weak tests
 
-Fungsi di bawah memberi diskon 10 persen untuk belanja di atas 100.000. Tesnya menjalankan kedua cabang sehingga cakupannya 100 persen, tapi hampir nggak memeriksa apa pun.
+The function below gives a 10 percent discount on spending above 100,000. Its test runs both branches, so coverage is 100 percent, but it hardly checks anything.
 
 ```js
 function finalPrice(total) {
@@ -30,64 +30,64 @@ function weakTests(fn) {
   return results.every(Boolean);
 }
 
-console.log('tes lemah lulus:', weakTests(finalPrice));
+console.log('weak tests pass:', weakTests(finalPrice));
 ```
 
 ```text
-tes lemah lulus: true
+weak tests pass: true
 ```
 
-Tes itu hanya memeriksa bahwa hasilnya angka. Kodenya bisa salah sepenuhnya dan tes tetap hijau.
+That test only checks that the result is a number. The code could be entirely wrong and the test would stay green.
 
-## Mutan: bug yang disuntikkan
+## Mutants: injected bugs
 
-Mutan ialah salinan kode dengan satu perubahan kecil, seperti `>` menjadi `>=`, atau `0.9` menjadi `1.9`. Tesmu seharusnya gagal pada mutan itu. Kalau tes tetap lulus, mutannya selamat, dan itu bukti ada celah.
+A mutant is a copy of the code with one small change, like `>` becoming `>=`, or `0.9` becoming `1.9`. Your tests should fail on that mutant. If the tests still pass, the mutant survived, and that is proof of a gap.
 
-![Alur pengujian mutasi](../../../assets/diagrams/mutation-flow.svg)
+![Mutation testing flow](../../../assets/diagrams/mutation-flow.svg)
 
 ```js
 const original = (t) => (t > 100000 ? t * 0.9 : t);
 const mutants = {
-  'ganti > jadi >=': (t) => (t >= 100000 ? t * 0.9 : t),
-  'ganti 0.9 jadi 1.9': (t) => (t > 100000 ? t * 1.9 : t),
-  'hapus diskon': (t) => t,
+  'replace > with >=': (t) => (t >= 100000 ? t * 0.9 : t),
+  'change 0.9 to 1.9': (t) => (t > 100000 ? t * 1.9 : t),
+  'remove discount': (t) => t,
 };
 
 const weak = (fn) => typeof fn(150000) === 'number' && typeof fn(50000) === 'number';
 const strong = (fn) => fn(150000) === 135000 && fn(50000) === 50000 && fn(100000) === 100000;
 
 for (const [name, fn] of Object.entries(mutants)) {
-  console.log(name, '| lemah menangkap:', !weak(fn), '| kuat menangkap:', !strong(fn));
+  console.log(name, '| weak catches:', !weak(fn), '| strong catches:', !strong(fn));
 }
-console.log('asli lulus kuat:', strong(original));
+console.log('original passes strong:', strong(original));
 ```
 
 ```text
-ganti > jadi >= | lemah menangkap: false | kuat menangkap: true
-ganti 0.9 jadi 1.9 | lemah menangkap: false | kuat menangkap: true
-hapus diskon | lemah menangkap: false | kuat menangkap: true
-asli lulus kuat: true
+replace > with >= | weak catches: false | strong catches: true
+change 0.9 to 1.9 | weak catches: false | strong catches: true
+remove discount | weak catches: false | strong catches: true
+original passes strong: true
 ```
 
-Tes lemah nggak menangkap satu pun mutan. Tes kuat menangkap ketiganya, termasuk mutan batas `>=` berkat pemeriksaan di nilai tepat 100000. Itulah nilai kasus batas dari bab sebelumnya.
+The weak test catches none of the mutants. The strong test catches all three, including the `>=` boundary mutant, thanks to the check at exactly 100000. That is the edge-case value from the earlier chapter.
 
-## Cara pakai di proyek nyata
+## Using it in a real project
 
-Alat seperti Stryker (JavaScript) atau mutmut (Python) membuat mutan otomatis dan melaporkan skor mutasi, yaitu persentase mutan yang tertangkap. Menjalankannya lambat karena tiap mutan menjalankan ulang tes, jadi pakai pada modul penting saja, atau pada kode yang baru berubah.
+Tools like Stryker (JavaScript) or mutmut (Python) generate mutants automatically and report a mutation score, the percentage of mutants that were caught. Running them is slow because every mutant reruns the tests, so use them on important modules only, or on code that just changed.
 
-Nggak semua mutan selamat berarti bug. Ada yang setara dengan kode asli, misalnya mengubah kondisi yang memang nggak berpengaruh. Baca laporannya dengan kepala dingin dan fokus pada mutan yang jelas mengubah perilaku.
+Not every surviving mutant is a bug. Some are equivalent to the original code, for example changing a condition that has no effect anyway. Read the report calmly and focus on mutants that clearly change behavior.
 
-## Pelajaran praktis
+## A practical lesson
 
-Tanpa alat pun kamu bisa memakai cara berpikir ini: sebelum percaya sebuah tes, ubah satu baris di kode lalu lihat apakah tesnya gagal. Kalau nggak gagal, tes itu belum menjaga apa pun.
+Even without a tool you can use this way of thinking: before trusting a test, change one line of the code and see whether the test fails. If it doesn't, that test isn't protecting anything yet.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Setelah agent menulis tes, minta ia merusak satu baris logika dan menjalankan tes. Tes yang tetap hijau berarti hanya menjalankan kode tanpa memeriksa hasilnya. Minta skor mutasi untuk modul inti kalau alatnya tersedia.
+<Aside type="tip" title="If an AI agent does the work">
+After the agent writes tests, ask it to break one line of logic and run the tests. A test that stays green only runs the code without checking the result. If the tool is available, ask for the mutation score of the core modules.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Cakupan baris nggak membuktikan tes menangkap bug.
-- Mutan ialah bug kecil yang disuntikkan, dan tes yang baik gagal terhadapnya.
-- Alat mutasi melaporkan persentase mutan tertangkap, tapi lambat, jadi pilih modul penting.
-- Cara cepat tanpa alat: ubah satu baris dan lihat apakah ada tes yang gagal.
+- Line coverage doesn't prove the tests catch bugs.
+- A mutant is a small injected bug, and a good test fails against it.
+- Mutation tools report the percentage of mutants caught, but they're slow, so choose important modules.
+- A quick way without tools: change one line and see whether any test fails.

@@ -1,19 +1,19 @@
 ---
-title: Test Double
-description: Mengganti dependensi nyata seperti pengirim email dengan stub, spy, dan fake supaya tes cepat, deterministik, dan nggak punya efek samping.
+title: "Test Doubles"
+description: "Replace real dependencies such as an email sender with stubs, spies, and fakes so tests are fast, deterministic, and free of side effects."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kode yang kamu tes jarang berdiri sendiri. Ia mengirim email, membaca database, atau memanggil API pihak ketiga. Kamu nggak mau tesnya benar-benar mengirim email ke pelanggan. Test double ialah pengganti dependensi itu selama pengujian.
+The code you test rarely stands alone. It sends email, reads a database, or calls a third-party API. You don't want the test to really send an email to a customer. A test double is a stand-in for that dependency during testing.
 
-![Ilustrasi untuk bab Test Double](../../../assets/chapter-art/techniques-test-doubles.svg)
+![Illustration for the chapter Test Doubles](../../../assets/chapter-art/techniques-test-doubles.svg)
 
-## Memasukkan dependensi lewat parameter
+## Passing dependencies in as parameters
 
-Syarat pertama ialah kodenya bisa menerima penggantinya. Cara paling sederhana: terima dependensi sebagai parameter, bukan memanggilnya langsung dari dalam fungsi. Fungsi di bawah memeriksa stok dan memanggil `notify` kalau stoknya menipis. Ia nggak peduli apakah `notify` mengirim email, pesan chat, atau cuma mencatat.
+The first requirement is that the code can accept a replacement. The simplest way: take the dependency as a parameter, instead of calling it directly from inside the function. The function below checks stock and calls `notify` when stock runs low. It doesn't care whether `notify` sends an email, a chat message, or just logs.
 
 ```js title="stock.js"
 export function checkStock(item, quantity, notify) {
@@ -25,9 +25,9 @@ export function checkStock(item, quantity, notify) {
 }
 ```
 
-## Spy dan stub dengan mock.fn
+## Spies and stubs with mock.fn
 
-`mock.fn()` membuat fungsi tiruan yang mencatat setiap panggilannya. Fungsi seperti ini disebut spy, karena kamu bisa mengintip berapa kali ia dipanggil dan dengan argumen apa. Kalau kamu memberinya implementasi, misalnya selalu mengembalikan nilai tertentu, ia jadi stub. Tes di bawah memastikan notifikasi terkirim satu kali dengan pesan yang benar saat stok menipis, dan nggak terkirim sama sekali saat stok cukup. Pemeriksaan kedua sering terlupakan, padahal sama pentingnya.
+`mock.fn()` creates a fake function that records every call. A function like this is called a spy, because you can peek at how many times it was called and with which arguments. If you give it an implementation, for example one that always returns a certain value, it becomes a stub. The test below confirms that a notification is sent once, with the right message, when stock is low, and that nothing is sent at all when stock is fine. The second check is often forgotten, but it matters just as much.
 
 ```js title="stock.test.js"
 import { describe, it, mock } from 'node:test';
@@ -69,9 +69,9 @@ node --test --test-reporter=spec stock.test.js | sed -E 's/ \([0-9.]+ms\)//; /du
 ℹ todo 0
 ```
 
-## Fake: versi sederhana yang bekerja
+## Fakes: a simple version that works
 
-Jenis ketiga ialah fake, yaitu implementasi nyata yang disederhanakan. Contohnya penyimpanan data di memori sebagai pengganti database. Fake berguna kalau dependensinya punya perilaku yang perlu ikut diuji, misalnya menyimpan lalu membaca kembali.
+The third kind is a fake, a real implementation that has been simplified. An example is in-memory data storage in place of a database. Fakes are useful when the dependency has behavior that should be tested too, such as saving and then reading back.
 
 ```js
 class FakeUserStore {
@@ -98,17 +98,17 @@ true { id: 1, name: 'Sari W.' }
 false
 ```
 
-## Jangan berlebihan
+## Don't overdo it
 
-Tes yang memalsukan semuanya akhirnya hanya menguji bahwa kodenya memanggil tiruan sesuai skenario yang ditulis sendiri. Itu rapuh: refactor kecil yang nggak mengubah perilaku pun bisa membuat tesnya merah. Palsukan hanya batas ke dunia luar seperti jaringan, waktu, dan disk. Logika milikmu sendiri sebaiknya dijalankan sungguhan.
+A test that fakes everything ends up only testing that the code calls the stand-ins according to a scenario you wrote yourself. That is brittle: even a small refactor that doesn't change behavior can turn the test red. Fake only the boundaries to the outside world, like the network, time, and disk. Your own logic should run for real.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent senang membuat mock untuk apa saja. Saat meninjau, tanyakan apakah tes itu masih berarti kalau semua tiruannya dihapus. Kalau satu-satunya yang diperiksa ialah "fungsi tiruan dipanggil", tes itu nggak membuktikan perilaku yang berguna.
+<Aside type="tip" title="If an AI agent does the work">
+Agents love creating mocks for everything. When reviewing, ask whether the test still means anything if all the stand-ins are removed. If the only thing checked is "the fake function was called", the test doesn't prove any useful behavior.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Terima dependensi lewat parameter supaya mudah diganti saat tes.
-- Spy mencatat panggilan, stub mengembalikan nilai tetap, fake ialah implementasi sederhana.
-- Periksa juga bahwa sesuatu nggak dipanggil, bukan hanya bahwa ia dipanggil.
-- Palsukan batas ke dunia luar saja, jangan logika milikmu sendiri.
+- Take dependencies as parameters so they're easy to swap in tests.
+- A spy records calls, a stub returns fixed values, and a fake is a simple implementation.
+- Also check that something was not called, not just that it was.
+- Fake only the boundaries to the outside world, never your own logic.

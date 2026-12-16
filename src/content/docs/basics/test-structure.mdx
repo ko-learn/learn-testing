@@ -1,21 +1,21 @@
 ---
-title: Susunan Tes yang Rapi
-description: Pola arrange, act, assert, satu perilaku per tes, pengelompokan dengan describe, dan persiapan bersama lewat beforeEach.
+title: "Clean Test Structure"
+description: "The arrange, act, assert pattern, one behavior per test, grouping with describe, and shared setup with beforeEach."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tes yang sulit dibaca akan diabaikan, lalu dihapus, atau dibiarkan rusak. Susunan yang rapi membuat tes berfungsi sebagai dokumentasi: orang baru membacanya dan paham apa yang diharapkan dari kodenya.
+Tests that are hard to read get ignored, then deleted, or left broken. A clean structure makes tests work as documentation: a newcomer reads them and understands what the code is supposed to do.
 
-![Ilustrasi untuk bab Susunan Tes yang Rapi](../../../assets/chapter-art/basics-test-structure.svg)
+![Illustration for the chapter Clean Test Structure](../../../assets/chapter-art/basics-test-structure.svg)
 
 ## Arrange, act, assert
 
-Hampir semua tes yang bagus punya tiga bagian. Arrange menyiapkan data dan kondisi awal. Act memanggil kode yang diuji, idealnya satu kali. Assert memeriksa hasilnya. Pisahkan ketiganya dengan baris kosong supaya mata langsung menangkap strukturnya. Tes juga sebaiknya menguji satu perilaku. Kalau satu tes memuat lima assertion tentang lima hal berbeda, saat gagal kamu nggak tahu bagian mana yang rusak.
+Almost every good test has three parts. Arrange sets up the data and the starting state. Act calls the code under test, ideally once. Assert checks the result. Separate the three with blank lines so the eye catches the structure right away. A test should also check a single behavior. If one test holds five assertions about five different things, you won't know which part broke when it fails.
 
-Contoh berikut menguji keranjang belanja kecil. Perhatikan nama tesnya yang membaca seperti kalimat: "menjumlahkan harga kali jumlah ke total" langsung memberi tahu perilakunya, tanpa perlu membuka isi tes. Kalau suatu hari tes ini merah di CI, nama itu saja sudah menunjuk bagian yang rusak.
+The example below tests a small shopping cart. Notice that the test name reads like a sentence: "adds price times quantity to the total" tells you the behavior without opening the test body. If this test goes red in CI one day, the name alone points to the broken part.
 
 ```js title="cart.js"
 export class Cart {
@@ -81,19 +81,19 @@ node --test --test-reporter=spec cart.test.js | sed -E 's/ \([0-9.]+ms\)//; /dur
 ℹ todo 0
 ```
 
-## describe dan beforeEach
+## describe and beforeEach
 
-`describe` mengelompokkan tes yang berkaitan dan memberi hasil yang berlekuk rapi. `beforeEach` berjalan sebelum setiap tes di dalam grup, sehingga setiap tes mulai dengan keranjang baru. Itu penting: tes yang berbagi keadaan bisa saling memengaruhi, dan hasilnya bergantung pada urutan. Tes yang lulus sendirian tapi gagal bersama tes lain biasanya tanda keadaan yang bocor.
+`describe` groups related tests and gives neatly indented results. `beforeEach` runs before every test in the group, so each test starts with a fresh cart. That matters: tests that share state can affect each other, and the results then depend on the order. A test that passes alone but fails alongside other tests is usually a sign of leaking state.
 
-Biasakan juga menulis data tes yang kecil dan sengaja. Angka seperti 90000 dan 45000 membuat hasil gampang dihitung di kepala. Hindari data acak, karena tes yang kadang lulus dan kadang gagal lebih buruk daripada nggak ada tes sama sekali, karena tim akhirnya belajar mengabaikan tes yang merah. Kalau kamu perlu data yang bervariasi, pakai daftar tetap dan jalankan tes yang sama untuk tiap elemennya.
+Make a habit of writing small, deliberate test data too. Numbers like 90000 and 45000 make the result easy to work out in your head. Avoid random data, because a test that sometimes passes and sometimes fails is worse than no test at all: the team ends up learning to ignore red tests. If you need varied data, use a fixed list and run the same test for each element.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat meninjau tes buatan agent, baca nama tesnya saja lebih dulu. Kalau namanya nggak menjelaskan perilaku, seperti `test1` atau `works correctly`, minta ditulis ulang. Nama yang kabur biasanya tanda tesnya juga kabur.
+<Aside type="tip" title="If an AI agent does the work">
+When reviewing agent-written tests, read just the test names first. If a name doesn't describe a behavior, like `test1` or `works correctly`, ask for it to be rewritten. A vague name is usually a sign that the test is vague too.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Susun tes dalam tiga bagian: arrange, act, assert.
-- Satu tes menguji satu perilaku, dengan nama yang terbaca seperti kalimat.
-- Kelompokkan dengan `describe` dan siapkan keadaan baru di `beforeEach`.
-- Hindari data acak dan keadaan yang dibagi antar tes.
+- Structure tests in three parts: arrange, act, assert.
+- One test checks one behavior, with a name that reads like a sentence.
+- Group with `describe` and set up fresh state in `beforeEach`.
+- Avoid random data and state shared between tests.

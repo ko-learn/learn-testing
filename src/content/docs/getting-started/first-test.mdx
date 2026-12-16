@@ -1,19 +1,19 @@
 ---
-title: Tes Pertama dengan node:test
-description: Menulis dan menjalankan tes pertama dengan test runner bawaan Node.js, membaca hasilnya, dan menjalankan semua tes dengan satu perintah.
+title: "Your First Test with node:test"
+description: "Write and run your first test with the test runner built into Node.js, read the results, and run all tests with a single command."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Node.js sudah membawa test runner sendiri, jadi kamu nggak perlu memasang library apa pun untuk mulai. Modulnya bernama `node:test`, dan semua contoh di situs ini memakainya.
+Node.js ships with its own test runner, so you don't need to install any library to get started. The module is called `node:test`, and every example on this site uses it.
 
-![Ilustrasi untuk bab Tes Pertama dengan node:test](../../../assets/chapter-art/getting-started-first-test.svg)
+![Illustration for the chapter Your First Test with node:test](../../../assets/chapter-art/getting-started-first-test.svg)
 
-## File tes pertama
+## The first test file
 
-Tes ditulis dengan fungsi `test`, yang menerima nama dan fungsi berisi pemeriksaan. Nama yang baik menjelaskan perilaku, bukan nama fungsi: "gratis ongkir saat belanja 150 ribu", bukan "tes shippingCost". Biasakan menaruh kode yang dites di file terpisah dan mengimpornya, seperti yang kamu lakukan di aplikasi sungguhan.
+A test is written with the `test` function, which takes a name and a function containing the checks. A good name describes the behavior, not the function name: "free shipping when spending 150,000", not "test shippingCost". Get in the habit of putting the code under test in a separate file and importing it, just as you would in a real application.
 
 ```js title="shipping.js"
 export function shippingCost(subtotal) {
@@ -35,9 +35,9 @@ test('shipping costs 15000 below the threshold', () => {
 });
 ```
 
-## Menjalankan dan membaca hasilnya
+## Running it and reading the result
 
-Jalankan dengan `node --test`. Runner mencari file bernama `*.test.js` dan sejenisnya, menjalankan semuanya, lalu melaporkan hasilnya. Perintah di bawah juga membuang angka durasi dari output dengan `sed`, supaya hasilnya sama setiap kali dijalankan. Di terminalmu angka durasi akan tetap muncul.
+Run it with `node --test`. The runner looks for files named `*.test.js` and similar, runs them all, and reports the result. The command below also strips the duration numbers from the output with `sed`, so the result is the same every time. In your terminal the durations will still appear.
 
 ```bash
 echo '{"type":"module"}' > package.json
@@ -56,11 +56,11 @@ node --test --test-reporter=spec shipping.test.js | sed -E 's/ \([0-9.]+ms\)//; 
 ℹ todo 0
 ```
 
-Tanda centang berarti tes lulus. Ringkasan di bawahnya menghitung jumlah tes, yang lulus, dan yang gagal. Exit code perintahnya 0 kalau semua lulus dan 1 kalau ada yang gagal, dan itulah yang dipakai CI untuk menandai build merah atau hijau.
+A check mark means the test passed. The summary underneath counts the tests, the passes, and the failures. The command's exit code is 0 if everything passes and 1 if anything fails, and that's what CI uses to mark a build red or green.
 
-## Kalau ada yang gagal
+## When something fails
 
-Tes yang gagal menampilkan nilai yang diharapkan dan nilai yang didapat, plus baris kode yang memicunya. Contoh berikut sengaja mengubah batas jadi `>`, dan tes pertama langsung menangkapnya. Outputnya diringkas di sini karena stack trace berisi path komputermu.
+A failing test shows the expected value and the actual value, plus the line of code that triggered it. The example below deliberately changes the boundary to `>`, and the first test catches it right away. The output is shortened here because the stack trace contains paths from your computer.
 
 ```text title="Output"
 ✖ shipping is free from 150000
@@ -72,15 +72,15 @@ Tes yang gagal menampilkan nilai yang diharapkan dan nilai yang didapat, plus ba
 ℹ fail 1
 ```
 
-Biasakan membaca dua angka itu dari atas, sebelum baris stack trace yang panjang: nilai yang didapat dan nilai yang diharapkan. Dari situ biasanya kamu langsung tahu apakah kodenya yang salah atau tesnya yang salah.
+Get used to reading those two numbers from the top, before the long stack trace lines: the actual value and the expected value. From there you can usually tell right away whether the code is wrong or the test is wrong.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Minta agent menjalankan `node --test` setelah setiap perubahan dan menempelkan ringkasan hasilnya. Lebih baik lagi, jalankan sendiri dan lihat angka `pass` dan `fail`. Jumlah tes yang tiba-tiba berkurang biasanya tanda ada tes yang dihapus atau di-skip supaya hasilnya hijau.
+<Aside type="tip" title="If an AI agent does the work">
+Ask the agent to run `node --test` after every change and paste a summary of the result. Better still, run it yourself and look at the `pass` and `fail` numbers. A suddenly smaller test count is usually a sign that a test was deleted or skipped to make the result green.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `node:test` bawaan Node.js, jadi nggak perlu library tambahan.
-- Beri nama tes dengan perilaku yang diharapkan.
-- `node --test` menemukan dan menjalankan file `*.test.js`.
-- Exit code 1 berarti ada tes yang gagal, dan itu yang dibaca CI.
+- `node:test` is built into Node.js, so no extra library is needed.
+- Name tests after the behavior you expect.
+- `node --test` finds and runs `*.test.js` files.
+- Exit code 1 means a test failed, and that's what CI reads.

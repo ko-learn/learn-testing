@@ -1,17 +1,17 @@
 ---
 title: Learn Testing
-description: "Belajar tes otomatis dalam bahasa Indonesia dengan node:test: assertion, test double, TDD, coverage, tes yang menyesatkan, dan CI, supaya kamu bisa memverifikasi kode buatan AI."
+description: "Learn automated testing in English with node:test: assertions, test doubles, TDD, coverage, misleading tests, and CI, so you can verify code written by AI."
 template: splash
 hero:
-  tagline: Tes ialah cara paling murah untuk memeriksa kode, termasuk kode buatan AI agent. Semua contoh jalan di Node.js tanpa library tambahan.
+  tagline: Tests are the cheapest way to check code, including code written by an AI agent. Every example runs on Node.js with no extra library.
   image:
     file: ../../assets/hero.svg
     alt: ""
   actions:
-    - text: Mulai belajar
+    - text: Start learning
       link: getting-started/why-test/
       icon: right-arrow
-    - text: Langsung ke TDD
+    - text: Jump to TDD
       link: strategy/tdd/
       variant: minimal
 ---
@@ -19,31 +19,31 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>16</strong><span>bab pendek</span></div>
-	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>42</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>16</strong><span>short chapters</span></div>
+	<div><strong>6</strong><span>sections</span></div>
+	<div><strong>42</strong><span>code blocks to try</span></div>
 </div>
 
-## Isi materi
+## What is inside
 
 <div class="home-chapters">
 
 <section class="chap" data-section="getting-started" data-total="2">
 <img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Mulai
+### Getting started
 
-<p class="chap__desc">Kenapa tes penting dan cara menulis tes pertama dengan node:test.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__desc">Why tests matter and how to write your first test with node:test.</p>
+<p class="chap__meta">2 chapters · about 5 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 2 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
-<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Getting started chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Getting started</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="getting-started/why-test/" title="Perbedaan mengecek kode dengan mata dan dengan tes otomatis, kenapa tes jadi makin penting saat kode ditulis AI agent, dan assertion paling sederhana.">Kenapa Menulis Tes</a><small>3 mnt</small></li>
-<li><a href="getting-started/first-test/" title="Menulis dan menjalankan tes pertama dengan test runner bawaan Node.js, membaca hasilnya, dan menjalankan semua tes dengan satu perintah.">Tes Pertama dengan node:test</a><small>3 mnt</small></li>
+<li><a href="getting-started/why-test/" title="The difference between checking code by eye and with automated tests, why tests matter more when an AI agent writes the code, and the simplest assertion.">Why Write Tests</a><small>3 min</small></li>
+<li><a href="getting-started/first-test/" title="Write and run your first test with the test runner built into Node.js, read the results, and run all tests with a single command.">Your First Test with node:test</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -53,20 +53,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="basics" data-total="3">
 <img class="chap__art" src="sections/basics.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Dasar
+### Basics
 
-<p class="chap__desc">Assertion dan susunan tes yang gampang dibaca.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Assertions and a test structure that is easy to read.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Dasar">
-<form method="dialog" class="chap__dialog-head"><strong>Dasar</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Basics chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Basics</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="basics/assertions/" title="Assertion yang paling sering dipakai di node:assert, yaitu equal, deepEqual, throws, rejects, dan match, serta cara membaca pesan saat assertion gagal.">Assertion</a><small>3 mnt</small></li>
-<li><a href="basics/test-structure/" title="Pola arrange, act, assert, satu perilaku per tes, pengelompokan dengan describe, dan persiapan bersama lewat beforeEach.">Susunan Tes yang Rapi</a><small>3 mnt</small></li>
-<li><a href="basics/edge-cases/" title="Menemukan bug di tepi input, seperti nol, string kosong, dan angka negatif, dengan daftar periksa sederhana dan tes yang menjaga tiap batas tetap aman.">Kasus Batas dan Input Aneh</a><small>3 mnt</small></li>
+<li><a href="basics/assertions/" title="The most common assertions in node:assert, namely equal, deepEqual, throws, rejects, and match, and how to read the message when an assertion fails.">Assertions</a><small>3 min</small></li>
+<li><a href="basics/test-structure/" title="The arrange, act, assert pattern, one behavior per test, grouping with describe, and shared setup with beforeEach.">Clean Test Structure</a><small>3 min</small></li>
+<li><a href="basics/edge-cases/" title="Find bugs at the edges of input, such as zero, empty strings, and negative numbers, with a simple checklist and tests that keep every boundary safe.">Edge Cases and Odd Input</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -76,20 +76,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="techniques" data-total="3">
 <img class="chap__art" src="sections/techniques.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Teknik
+### Techniques
 
-<p class="chap__desc">Test double, kode async, dan waktu yang dipalsukan.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Test doubles, async code, and faked time.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Teknik">
-<form method="dialog" class="chap__dialog-head"><strong>Teknik</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Techniques chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Techniques</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="techniques/test-doubles/" title="Mengganti dependensi nyata seperti pengirim email dengan stub, spy, dan fake supaya tes cepat, deterministik, dan nggak punya efek samping.">Test Double</a><small>3 mnt</small></li>
-<li><a href="techniques/async-time/" title="Menguji kode async dengan async test, dan memalsukan jam serta timer dengan mock.timers supaya tes nggak perlu menunggu dan hasilnya selalu sama.">Async dan Waktu</a><small>3 mnt</small></li>
-<li><a href="techniques/property-testing/" title="Menguji sifat yang selalu benar untuk banyak input acak, bukan beberapa contoh tetap, dengan generator sederhana yang bisa direproduksi lewat seed.">Tes Berbasis Properti</a><small>3 mnt</small></li>
+<li><a href="techniques/test-doubles/" title="Replace real dependencies such as an email sender with stubs, spies, and fakes so tests are fast, deterministic, and free of side effects.">Test Doubles</a><small>3 min</small></li>
+<li><a href="techniques/async-time/" title="Test async code with async tests, and fake the clock and timers with mock.timers so tests never have to wait and always give the same result.">Async Code and Time</a><small>3 min</small></li>
+<li><a href="techniques/property-testing/" title="Test properties that are always true across many random inputs, instead of a few fixed examples, with a simple generator that can be reproduced through a seed.">Property-Based Testing</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -99,20 +99,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="strategy" data-total="3">
 <img class="chap__art" src="sections/strategy.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Strategi
+### Strategy
 
-<p class="chap__desc">Piramida tes dan TDD sebagai spesifikasi untuk agent.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">The test pyramid and TDD as a specification for agents.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Strategi">
-<form method="dialog" class="chap__dialog-head"><strong>Strategi</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Strategy chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Strategy</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="strategy/test-pyramid/" title="Perbedaan tes unit, integrasi, dan end-to-end, kenapa jumlahnya sebaiknya berbentuk piramida, dan contoh tes integrasi terhadap server HTTP lokal.">Piramida Tes</a><small>3 mnt</small></li>
-<li><a href="strategy/tdd/" title="Alur red, green, refactor, dan cara memakai tes yang ditulis lebih dulu sebagai spesifikasi yang bisa dijalankan saat meminta agent membuat kode.">TDD dan Spesifikasi untuk Agent</a><small>3 mnt</small></li>
-<li><a href="strategy/flaky-tests/" title="Mengenali penyebab tes flaky seperti waktu, urutan, dan data bersama, memperbaikinya di akar, dan kenapa mengulang tes hingga hijau hanya menyembunyikan masalah.">Tes yang Kadang Gagal (Flaky)</a><small>3 mnt</small></li>
+<li><a href="strategy/test-pyramid/" title="The difference between unit, integration, and end-to-end tests, why their numbers should form a pyramid, and an example integration test against a local HTTP server.">The Test Pyramid</a><small>3 min</small></li>
+<li><a href="strategy/tdd/" title="The red, green, refactor loop, and how to use tests written first as an executable specification when you ask an agent to write code.">TDD and Specifications for Agents</a><small>3 min</small></li>
+<li><a href="strategy/flaky-tests/" title="Recognize the causes of flaky tests such as time, ordering, and shared data, fix them at the root, and see why rerunning until green only hides the problem.">Flaky Tests</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -122,20 +122,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="quality" data-total="3">
 <img class="chap__art" src="sections/quality.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Kualitas
+### Quality
 
-<p class="chap__desc">Coverage, tes yang lolos karena alasan salah, dan mutation testing sederhana.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Coverage, tests that pass for the wrong reason, and simple mutation testing.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Kualitas">
-<form method="dialog" class="chap__dialog-head"><strong>Kualitas</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Quality chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Quality</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="quality/coverage/" title="Membaca laporan coverage bawaan Node.js, kenapa line coverage 100 persen belum berarti semua cabang teruji, dan cara memakai angka coverage dengan bijak.">Coverage</a><small>3 mnt</small></li>
-<li><a href="quality/misleading-tests/" title="Pola tes yang lulus padahal nggak membuktikan apa pun, dan mutation testing sederhana untuk memeriksa apakah tes benar-benar bisa menangkap kode yang rusak.">Tes yang Menyesatkan</a><small>3 mnt</small></li>
-<li><a href="quality/mutation-thinking/" title="Memeriksa apakah tesmu benar-benar menangkap bug dengan mengubah kode sedikit secara sengaja, lalu melihat apakah ada tes yang gagal, dan kenapa cakupan tinggi bisa menipu.">Menguji Kualitas Tes dengan Mutasi</a><small>3 mnt</small></li>
+<li><a href="quality/coverage/" title="Read the coverage report built into Node.js, learn why 100 percent line coverage doesn't mean every branch is tested, and use coverage numbers wisely.">Coverage</a><small>3 min</small></li>
+<li><a href="quality/misleading-tests/" title="Patterns of tests that pass without proving anything, and simple mutation testing to check whether your tests can really catch broken code.">Misleading Tests</a><small>3 min</small></li>
+<li><a href="quality/mutation-thinking/" title="Check whether your tests really catch bugs by deliberately changing the code a little and seeing whether any test fails, and why high coverage can be deceiving.">Testing Test Quality with Mutation</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -145,19 +145,19 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="automation" data-total="2">
 <img class="chap__art" src="sections/automation.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Otomatis
+### Automation
 
-<p class="chap__desc">Menjalankan tes di GitHub Actions dan meninjau tes buatan agent.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__desc">Running tests on GitHub Actions and reviewing tests written by agents.</p>
+<p class="chap__meta">2 chapters · about 5 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 2 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Otomatis">
-<form method="dialog" class="chap__dialog-head"><strong>Otomatis</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Automation chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Automation</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="automation/github-actions/" title="Cara membuat workflow GitHub Actions yang menjalankan tes di setiap push dan pull request, plus script npm test dan penemuan file tes otomatis.">Menjalankan Tes di GitHub Actions</a><small>3 mnt</small></li>
-<li><a href="automation/review-agent-tests/" title="Daftar periksa untuk menilai tes yang ditulis AI agent, dan skrip kecil yang mendeteksi tes tanpa assertion, tes yang di-skip, dan assertion yang terlalu longgar.">Meninjau Tes Buatan Agent</a><small>3 mnt</small></li>
+<li><a href="automation/github-actions/" title="How to write a GitHub Actions workflow that runs your tests on every push and pull request, plus the npm test script and automatic test file discovery.">Running Tests on GitHub Actions</a><small>3 min</small></li>
+<li><a href="automation/review-agent-tests/" title="A checklist for judging tests written by an AI agent, and a small script that detects tests without assertions, skipped tests, and assertions that are too loose.">Reviewing Tests Written by Agents</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -170,11 +170,11 @@ import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-sample__text">
 
-## Seperti ini isi babnya
+## What a chapter looks like
 
-Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
+Every chapter has examples you can run, with their output.
 
-<a class="sample-link" href="getting-started/first-test/">Dari bab Tes Pertamamu</a>
+<a class="sample-link" href="getting-started/first-test/">From the chapter Your First Test</a>
 
 </div>
 
@@ -182,52 +182,52 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 </div>
 
-## Cocok untuk siapa
+## Who this is for
 
 <div class="fit">
-<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Developer yang ingin yakin pada kodenya</li><li>Yang sering menerima kode dari AI agent</li><li>Pemula yang belum pernah menulis tes</li></ul></div>
-<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>JavaScript dasar dan Node.js 22 ke atas</li><li>Nggak perlu library tes tambahan</li><li>Terminal untuk menjalankan node</li></ul></div>
-<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Bisa menulis tes yang jelas</li><li>Bisa memakai tes sebagai spesifikasi untuk agent</li><li>Bisa mengenali tes yang menipu</li></ul></div>
+<div><Icon name="open-book" /><strong>Good for</strong><ul><li>Developers who want to be sure of their code</li><li>Anyone who often receives code from an AI agent</li><li>Beginners who have never written a test</li></ul></div>
+<div><Icon name="setting" /><strong>What you need</strong><ul><li>Basic JavaScript and Node.js 22 or later</li><li>No extra test library</li><li>A terminal to run node</li></ul></div>
+<div><Icon name="approve-check" /><strong>When you finish</strong><ul><li>You can write clear tests</li><li>You can use tests as a specification for agents</li><li>You can spot tests that mislead</li></ul></div>
 </div>
 
-## Jalur belajar
+## Learning path
 
 <ol class="path">
-<li><strong>Mulai</strong><span><a href="getting-started/why-test/">Kenapa Menulis Tes</a><a href="getting-started/first-test/">Tes Pertama dengan node:test</a></span></li>
-<li><strong>Dasar</strong><span><a href="basics/assertions/">Assertion</a><a href="basics/test-structure/">Susunan Tes yang Rapi</a><a href="basics/edge-cases/">Kasus Batas dan Input Aneh</a></span></li>
-<li><strong>Teknik</strong><span><a href="techniques/test-doubles/">Test Double</a><a href="techniques/async-time/">Async dan Waktu</a><a href="techniques/property-testing/">Tes Berbasis Properti</a></span></li>
-<li><strong>Strategi</strong><span><a href="strategy/test-pyramid/">Piramida Tes</a><a href="strategy/tdd/">TDD dan Spesifikasi untuk Agent</a><a href="strategy/flaky-tests/">Tes yang Kadang Gagal (Flaky)</a></span></li>
-<li><strong>Kualitas</strong><span><a href="quality/coverage/">Coverage</a><a href="quality/misleading-tests/">Tes yang Menyesatkan</a><a href="quality/mutation-thinking/">Menguji Kualitas Tes dengan Mutasi</a></span></li>
-<li><strong>Otomatis</strong><span><a href="automation/github-actions/">Menjalankan Tes di GitHub Actions</a><a href="automation/review-agent-tests/">Meninjau Tes Buatan Agent</a></span></li>
+<li><strong>Getting started</strong><span><a href="getting-started/why-test/">Why Write Tests</a><a href="getting-started/first-test/">Your First Test with node:test</a></span></li>
+<li><strong>Basics</strong><span><a href="basics/assertions/">Assertions</a><a href="basics/test-structure/">Clean Test Structure</a><a href="basics/edge-cases/">Edge Cases and Odd Input</a></span></li>
+<li><strong>Techniques</strong><span><a href="techniques/test-doubles/">Test Doubles</a><a href="techniques/async-time/">Async Code and Time</a><a href="techniques/property-testing/">Property-Based Testing</a></span></li>
+<li><strong>Strategy</strong><span><a href="strategy/test-pyramid/">The Test Pyramid</a><a href="strategy/tdd/">TDD and Specifications for Agents</a><a href="strategy/flaky-tests/">Flaky Tests</a></span></li>
+<li><strong>Quality</strong><span><a href="quality/coverage/">Coverage</a><a href="quality/misleading-tests/">Misleading Tests</a><a href="quality/mutation-thinking/">Testing Test Quality with Mutation</a></span></li>
+<li><strong>Automation</strong><span><a href="automation/github-actions/">Running Tests on GitHub Actions</a><a href="automation/review-agent-tests/">Reviewing Tests Written by Agents</a></span></li>
 </ol>
 
-## Cara belajar di sini
+## How learning works here
 
 <div class="how">
-<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 3 menit per bab</span></div>
-<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
-<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
-<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
+<div><Icon name="document" /><strong>Short chapters</strong><span>About 3 minutes each</span></div>
+<div><Icon name="laptop" /><strong>Runnable</strong><span>Examples run on your computer</span></div>
+<div><Icon name="approve-check" /><strong>Output checked</strong><span>Compare results line by line</span></div>
+<div><Icon name="star" /><strong>Progress saved</strong><span>Finished chapters get a tick in your browser</span></div>
 </div>
 
-## Pertanyaan umum
+## FAQ
 
 <div class="faq">
 <details>
-<summary>Perlu Jest atau Vitest?</summary>
-<p>Nggak. Contoh memakai node:test bawaan Node.js, dan konsepnya sama di library lain.</p>
+<summary>Do I need Jest or Vitest?</summary>
+<p>No. The examples use node:test, which is built into Node.js, and the concepts are the same in other libraries.</p>
 </details>
 <details>
-<summary>Kenapa fokus ke agent?</summary>
-<p>Agent bisa menulis kode yang tampak benar tapi salah. Tes mengubah kata "kayaknya benar" jadi bukti.</p>
+<summary>Why the focus on agents?</summary>
+<p>Agents can write code that looks right but is wrong. Tests turn "looks right" into evidence.</p>
 </details>
 <details>
-<summary>Apakah ada tes front-end?</summary>
-<p>Belum. Bagian ini fokus ke logika dan API, yang berlaku di mana saja.</p>
+<summary>Are there front-end tests?</summary>
+<p>Not yet. This site focuses on logic and APIs, which apply everywhere.</p>
 </details>
 </div>
 
 <div class="cta">
-<div><strong>Mulai dari bab 1</strong><span>Kenapa Menulis Tes</span></div>
-<a href="getting-started/why-test/">Buka bab</a>
+<div><strong>Start with chapter 1</strong><span></span></div>
+<a href="getting-started/why-test/">Why Write Tests</a>
 </div>

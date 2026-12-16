@@ -1,19 +1,19 @@
 ---
-title: Kenapa Menulis Tes
-description: Perbedaan mengecek kode dengan mata dan dengan tes otomatis, kenapa tes jadi makin penting saat kode ditulis AI agent, dan assertion paling sederhana.
+title: "Why Write Tests"
+description: "The difference between checking code by eye and with automated tests, why tests matter more when an AI agent writes the code, and the simplest assertion."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kamu menulis fungsi, menjalankannya sekali dengan satu input, hasilnya masuk akal, lalu lanjut. Itu pengujian juga, tapi hasilnya hilang begitu terminal ditutup. Tes otomatis menyimpan pemeriksaan itu supaya bisa diulang kapan saja.
+You write a function, run it once with one input, the result looks sensible, and you move on. That is testing too, but the result is gone as soon as you close the terminal. An automated test saves that check so it can be repeated at any time.
 
-![Ilustrasi untuk bab Kenapa Menulis Tes](../../../assets/chapter-art/getting-started-why-test.svg)
+![Illustration for the chapter Why Write Tests](../../../assets/chapter-art/getting-started-why-test.svg)
 
-## Dari mengecek manual ke assertion
+## From manual checking to assertions
 
-Bayangkan fungsi yang menghitung ongkos kirim: gratis kalau belanja minimal 150 ribu, selain itu 15 ribu. Cara manual ialah memanggilnya lewat `console.log` dan membandingkan hasilnya di kepala. Cara otomatis ialah menulis harapanmu sebagai kode. Fungsi `assert` dari Node melempar error kalau harapannya meleset dan diam kalau benar.
+Imagine a function that calculates shipping cost: free when spending at least 150,000, otherwise 15,000. The manual way is to call it with `console.log` and compare the result in your head. The automated way is to write your expectations as code. Node's `assert` function throws an error when an expectation is missed and stays quiet when it holds.
 
 ```js
 import assert from 'node:assert/strict';
@@ -31,11 +31,11 @@ console.log('all checks passed');
 all checks passed
 ```
 
-Kalau salah satu harapan meleset, program berhenti dengan pesan yang menunjukkan nilai yang diharapkan dan nilai yang didapat. Kamu nggak perlu membaca output dan menilai sendiri, komputer yang menilai.
+If one of the expectations is missed, the program stops with a message showing the expected value and the actual value. You don't need to read the output and judge for yourself, because the computer does the judging.
 
-## Batas yang sering terlewat
+## The boundary that's easy to miss
 
-Perhatikan bahwa dua pemeriksaan di atas belum menyentuh tepi: apa yang terjadi tepat di 150000? Operator `>=` memutuskan batas itu masuk gratis. Satu karakter yang salah, `>` bukan `>=`, mengubah perilaku untuk semua pelanggan yang belanja tepat segitu. Tes yang baik memeriksa nilai di sekitar batas, bukan hanya nilai yang jauh di kiri dan kanan.
+Notice that the two checks above don't touch the edge yet: what happens exactly at 150000? The `>=` operator decides that the boundary counts as free. One wrong character, `>` instead of `>=`, changes the behavior for every customer who spends exactly that amount. A good test checks values around the boundary, not just values far to the left and right.
 
 ```js
 import assert from 'node:assert/strict';
@@ -54,19 +54,19 @@ console.log('boundary checks passed');
 boundary checks passed
 ```
 
-## Tes dan agent
+## Tests and agents
 
-Saat AI agent menulis kode, kamu menerima banyak perubahan dalam waktu singkat. Membaca semuanya baris demi baris nggak realistis, dan agent bisa menulis kode yang tampak benar tapi salah di kasus tepi. Tes menjawab dua kebutuhan sekaligus. Sebagai spesifikasi, tes menjelaskan ke agent apa yang kamu mau dengan contoh yang bisa dijalankan. Sebagai bukti, tes memberi tahu kamu apakah hasil kerjanya memenuhi harapan itu.
+When an AI agent writes code, you receive many changes in a short time. Reading all of them line by line isn't realistic, and an agent can write code that looks right but is wrong at the edges. Tests answer two needs at once. As a specification, a test tells the agent what you want with examples that can be run. As evidence, a test tells you whether its work meets that expectation.
 
-Karena itu proyek yang rajin dites jauh lebih nyaman dikerjakan bersama agent. Agent bisa menjalankan tes, melihat yang gagal, dan memperbaiki sendiri, sementara kamu tinggal memeriksa apakah tesnya mewakili kebutuhan yang benar.
+That's why a well-tested project is much more comfortable to work on with an agent. The agent can run the tests, see which ones fail, and fix them itself, while you only check whether the tests represent the right requirements.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Sebelum meminta agent mengubah kode, jalankan tes yang ada dan pastikan semuanya lulus. Dengan begitu, kalau ada yang gagal sesudahnya, kamu tahu itu akibat perubahan agent dan bukan masalah lama.
+<Aside type="tip" title="If an AI agent does the work">
+Before asking an agent to change code, run the existing tests and make sure they all pass. That way, if something fails afterward, you know it came from the agent's change and not from an old problem.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Tes otomatis menyimpan pemeriksaan supaya bisa diulang kapan saja.
-- `assert` melempar error saat harapan meleset, jadi komputer yang menilai.
-- Periksa nilai di sekitar batas, bukan hanya nilai yang jauh.
-- Tes menjadi spesifikasi dan bukti saat bekerja bersama AI agent.
+- Automated tests save checks so they can be repeated at any time.
+- `assert` throws an error when an expectation is missed, so the computer does the judging.
+- Check values around the boundary, not only values far from it.
+- Tests become both specification and evidence when you work with an AI agent.

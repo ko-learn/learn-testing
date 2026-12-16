@@ -1,6 +1,6 @@
 # Learn Testing
 
-An Indonesian-language website: Tes otomatis. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: Tes otomatis. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-testing/.
 
@@ -23,12 +23,12 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Kenapa Menulis Tes, Tes Pertama dengan node:test |
-| `basics/` | Assertion, Susunan Tes yang Rapi, Kasus Batas dan Input Aneh |
-| `techniques/` | Test Double, Async dan Waktu, Tes Berbasis Properti |
-| `strategy/` | Piramida Tes, TDD dan Spesifikasi untuk Agent, Tes yang Kadang Gagal (Flaky) |
-| `quality/` | Coverage, Tes yang Menyesatkan, Menguji Kualitas Tes dengan Mutasi |
-| `automation/` | Menjalankan Tes di GitHub Actions, Meninjau Tes Buatan Agent |
+| `getting-started/` | Why Write Tests, Your First Test with node:test |
+| `basics/` | Assertions, Clean Test Structure, Edge Cases and Odd Input |
+| `techniques/` | Test Doubles, Async Code and Time, Property-Based Testing |
+| `strategy/` | The Test Pyramid, TDD and Specifications for Agents, Flaky Tests |
+| `quality/` | Coverage, Misleading Tests, Testing Test Quality with Mutation |
+| `automation/` | Running Tests on GitHub Actions, Reviewing Tests Written by Agents |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 

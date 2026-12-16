@@ -1,25 +1,25 @@
 ---
-title: Piramida Tes
-description: Perbedaan tes unit, integrasi, dan end-to-end, kenapa jumlahnya sebaiknya berbentuk piramida, dan contoh tes integrasi terhadap server HTTP lokal.
+title: "The Test Pyramid"
+description: "The difference between unit, integration, and end-to-end tests, why their numbers should form a pyramid, and an example integration test against a local HTTP server."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Nggak semua tes sama. Ada yang memeriksa satu fungsi dalam sekejap, ada yang menjalankan seluruh aplikasi dan butuh beberapa detik. Memilih campuran yang tepat menentukan apakah suite-mu terasa membantu atau menyebalkan.
+Not all tests are the same. Some check a single function in an instant, and some run the whole application and take a few seconds. Choosing the right mix decides whether your suite feels helpful or annoying.
 
-![Ilustrasi untuk bab Piramida Tes](../../../assets/chapter-art/strategy-test-pyramid.svg)
+![Illustration for the chapter The Test Pyramid](../../../assets/chapter-art/strategy-test-pyramid.svg)
 
-## Tiga lapis
+## Three layers
 
-Tes unit memeriksa satu fungsi atau kelas secara terpisah. Ia cepat, murah, dan menunjuk langsung ke sumber masalah, tapi nggak membuktikan bahwa bagian-bagiannya bekerja sama. Tes integrasi menjalankan beberapa bagian sekaligus, misalnya handler HTTP bersama logika di baliknya. Tes end-to-end menjalankan aplikasi seperti pengguna sungguhan, lewat browser atau klien nyata, dan paling meyakinkan tapi paling lambat dan paling rapuh.
+A unit test checks a single function or class in isolation. It is fast, cheap, and points straight at the source of a problem, but it doesn't prove that the parts work together. An integration test runs several parts at once, for example an HTTP handler together with the logic behind it. An end-to-end test runs the application like a real user, through a browser or a real client, and is the most convincing but also the slowest and the most fragile.
 
-Bentuk piramida berarti banyak tes unit di dasar, lebih sedikit tes integrasi di tengah, dan segelintir tes end-to-end di puncak. Kalau terbalik, suite jadi lambat dan sering merah karena hal sepele seperti elemen yang berpindah tempat. Kamu juga jadi malas menjalankannya.
+A pyramid shape means many unit tests at the base, fewer integration tests in the middle, and a handful of end-to-end tests at the top. If it's upside down, the suite becomes slow and often red over trivial things like an element that moved. You also stop wanting to run it.
 
-## Tes integrasi dengan server lokal
+## An integration test with a local server
 
-Contoh berikut menguji API kecil: satu endpoint yang mengembalikan harga produk. Server dinyalakan di port lokal sebelum tes dan dimatikan sesudahnya, lalu tes memanggilnya dengan `fetch` seperti klien sungguhan. Nggak ada tiruan di sini, jadi yang diuji ialah routing, status code, dan format JSON sekaligus.
+The example below tests a small API: one endpoint that returns a product's price. The server is started on a local port before the tests and shut down afterward, and the tests call it with `fetch` like a real client. There are no mocks here, so routing, status codes, and the JSON format are all tested together.
 
 ```js title="api.js"
 import http from 'node:http';
@@ -83,19 +83,19 @@ node --test --test-reporter=spec api.test.js | sed -E 's/ \([0-9.]+ms\)//; /dura
 ℹ todo 0
 ```
 
-Perhatikan `before` dan `after`. Server dinyalakan sekali untuk seluruh grup dan selalu dimatikan sesudahnya. Kalau server dibiarkan menyala, proses tes nggak pernah selesai.
+Notice `before` and `after`. The server starts once for the whole group and is always shut down afterward. If the server is left running, the test process never finishes.
 
-## Memilih lapisan yang tepat
+## Choosing the right layer
 
-Mulai dari pertanyaan: di mana bug ini paling mungkin bersembunyi? Aturan bisnis seperti perhitungan diskon cocok untuk tes unit. Kontrak antar bagian, seperti bentuk respons API, cocok untuk tes integrasi. Alur penting yang menyentuh semuanya, seperti mendaftar lalu login, cukup satu atau dua tes end-to-end.
+Start with a question: where is this bug most likely to hide? Business rules like a discount calculation suit unit tests. Contracts between parts, like the shape of an API response, suit integration tests. A key flow that touches everything, like signing up and then logging in, needs just one or two end-to-end tests.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent menambah fitur, minta tes di lapisan yang paling murah yang masih membuktikan perilakunya. Hitung hasilnya: kalau semua tes baru berupa end-to-end padahal logikanya sederhana, suite-mu akan melambat tanpa alasan.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent adds a feature, ask for tests at the cheapest layer that still proves the behavior. Count the results: if all the new tests are end-to-end even though the logic is simple, your suite will slow down for no reason.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Tes unit cepat dan terarah, integrasi menguji kerja sama, end-to-end paling meyakinkan tapi paling rapuh.
-- Banyak tes unit, lebih sedikit integrasi, dan segelintir end-to-end.
-- Nyalakan server di `before` dan matikan di `after`.
-- Pilih lapisan berdasarkan di mana bug paling mungkin bersembunyi.
+- Unit tests are fast and focused, integration tests check cooperation, and end-to-end tests are the most convincing but the most fragile.
+- Many unit tests, fewer integration tests, and a handful of end-to-end tests.
+- Start the server in `before` and shut it down in `after`.
+- Choose a layer based on where the bug is most likely to hide.

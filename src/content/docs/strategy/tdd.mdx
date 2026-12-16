@@ -1,21 +1,21 @@
 ---
-title: TDD dan Spesifikasi untuk Agent
-description: Alur red, green, refactor, dan cara memakai tes yang ditulis lebih dulu sebagai spesifikasi yang bisa dijalankan saat meminta agent membuat kode.
+title: "TDD and Specifications for Agents"
+description: "The red, green, refactor loop, and how to use tests written first as an executable specification when you ask an agent to write code."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Test-driven development, atau TDD, membalik urutan biasa: tes ditulis sebelum kode. Awalnya terasa aneh dan lambat, tapi di era AI agent urutan ini justru berguna sekali, karena tes yang kamu tulis menjadi spesifikasi yang nggak bisa disalahartikan.
+Test-driven development, or TDD, reverses the usual order: the test is written before the code. At first it feels strange and slow, but in the era of AI agents this order is very useful, because the tests you write become a specification that can't be misread.
 
-![Ilustrasi untuk bab TDD dan Spesifikasi untuk Agent](../../../assets/chapter-art/strategy-tdd.svg)
+![Illustration for the chapter TDD and Specifications for Agents](../../../assets/chapter-art/strategy-tdd.svg)
 
 ## Red, green, refactor
 
-Siklusnya tiga langkah. Red: tulis tes untuk perilaku yang belum ada dan lihat ia gagal. Melihat tes merah itu penting, karena membuktikan tesnya memang bisa gagal. Green: tulis kode paling sederhana yang membuat tes lulus, tanpa memikirkan keindahan. Refactor: rapikan kodenya sambil menjaga tes tetap hijau.
+The cycle has three steps. Red: write a test for behavior that doesn't exist yet and watch it fail. Seeing the red test matters, because it proves the test can fail. Green: write the simplest code that makes the test pass, without worrying about elegance. Refactor: tidy the code while keeping the tests green.
 
-Contoh berikut membuat fungsi `slugify`, yang mengubah judul jadi bagian URL. Tesnya ditulis lebih dulu, dan di sinilah kamu menentukan perilaku yang kamu mau, termasuk kasus tepi seperti spasi berlebih dan karakter khusus.
+The example below builds a `slugify` function, which turns a title into a URL segment. The tests are written first, and this is where you decide the behavior you want, including edge cases like extra spaces and special characters.
 
 ```js title="slugify.test.js"
 import { test } from 'node:test';
@@ -35,7 +35,7 @@ test('drops characters that are not letters, numbers, or spaces', () => {
 });
 ```
 
-Saat dijalankan sebelum `slugify.js` ada, tesnya merah. Itu yang kita mau pada langkah pertama. Outputnya diringkas karena memuat path komputermu.
+When run before `slugify.js` exists, the tests are red. That's what we want in the first step. The output is shortened because it contains paths from your computer.
 
 ```text title="Output"
 ✖ lowercases and joins words with dashes
@@ -45,9 +45,9 @@ Saat dijalankan sebelum `slugify.js` ada, tesnya merah. Itu yang kita mau pada l
 ℹ fail 3
 ```
 
-## Menjadi hijau
+## Going green
 
-Sekarang tulis implementasi paling sederhana yang membuat ketiga tes lulus.
+Now write the simplest implementation that makes all three tests pass.
 
 ```js title="slugify.js"
 export function slugify(text) {
@@ -78,19 +78,19 @@ node --test --test-reporter=spec slugify.test.js | sed -E 's/ \([0-9.]+ms\)//; /
 ℹ todo 0
 ```
 
-## TDD dengan agent
+## TDD with an agent
 
-Alur ini cocok dengan cara kerja agent. Kamu menulis tes, yang berisi keputusan desain dan kasus tepi, lalu meminta agent membuat kode yang membuatnya lulus. Agent punya target yang jelas dan bisa memeriksa dirinya sendiri dengan menjalankan tes. Kamu cukup meninjau tesnya, yang pendek dan mudah dibaca, bukan seluruh implementasi.
+This flow fits how agents work. You write the tests, which hold the design decisions and the edge cases, then ask the agent to write code that makes them pass. The agent has a clear target and can check itself by running the tests. You only need to review the tests, which are short and easy to read, not the whole implementation.
 
-Hasil akhirnya juga lebih mudah ditinjau: tes pendek yang kamu baca sendiri, ditambah bukti bahwa kodenya lulus. Tambahkan satu aturan: agent dilarang mengubah file tes. Kalau ia merasa tesnya salah, ia harus berhenti dan bertanya. Tanpa aturan itu, cara termudah bagi agent agar tes lulus ialah mengubah tesnya.
+The end result is also easier to review: short tests that you read yourself, plus proof that the code passes. Add one rule: the agent must not change the test files. If it thinks a test is wrong, it must stop and ask. Without that rule, the easiest way for an agent to make a test pass is to change the test.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Setelah agent selesai, jalankan `git diff --stat -- "*.test.js"` untuk memastikan file tes nggak berubah, kecuali kamu memintanya. Perubahan di tes yang kamu tulis perlu penjelasan.
+<Aside type="tip" title="If an AI agent does the work">
+After the agent finishes, run `git diff --stat -- "*.test.js"` to confirm the test files haven't changed, unless you asked for it. A change to a test you wrote needs an explanation.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- TDD menulis tes lebih dulu, lalu kode: red, green, refactor.
-- Lihat tes merah dulu, supaya yakin tesnya bisa gagal.
-- Tes yang ditulis lebih dulu jadi spesifikasi yang tegas untuk agent.
-- Larang agent mengubah file tes tanpa persetujuanmu.
+- TDD writes the test first, then the code: red, green, refactor.
+- Watch the test go red first, so you know it can fail.
+- A test written first becomes a firm specification for the agent.
+- Forbid the agent from changing test files without your approval.

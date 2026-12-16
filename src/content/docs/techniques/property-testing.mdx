@@ -1,23 +1,23 @@
 ---
-title: Tes Berbasis Properti
-description: Menguji sifat yang selalu benar untuk banyak input acak, bukan beberapa contoh tetap, dengan generator sederhana yang bisa direproduksi lewat seed.
+title: "Property-Based Testing"
+description: "Test properties that are always true across many random inputs, instead of a few fixed examples, with a simple generator that can be reproduced through a seed."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tes biasa memeriksa contoh yang kamu pikirkan. Tes berbasis properti memeriksa aturan yang harus benar untuk semua input, lalu mencobanya dengan ratusan input acak. Cara ini menemukan kasus yang nggak pernah terpikir olehmu.
+Ordinary tests check the examples you thought of. Property-based tests check a rule that must hold for every input, then try it with hundreds of random inputs. This finds cases you never thought of.
 
-![Ilustrasi untuk bab Tes Berbasis Properti](../../../assets/chapter-art/techniques-property-testing.svg)
+![Illustration for the chapter Property-Based Testing](../../../assets/chapter-art/techniques-property-testing.svg)
 
-## Dari contoh ke sifat
+## From examples to properties
 
-Ambil fungsi pengurutan. Tes contoh memeriksa `[3,1,2]` menjadi `[1,2,3]`. Tes properti bertanya: apa yang selalu benar setelah mengurutkan? Hasilnya selalu berurutan naik, panjangnya sama dengan input, dan isinya sama persis hanya dalam urutan lain. Tiga sifat itu berlaku untuk daftar apa pun.
+Take a sorting function. An example test checks that `[3,1,2]` becomes `[1,2,3]`. A property test asks: what is always true after sorting? The result is always in ascending order, its length equals the input's, and it contains exactly the same elements, only in a different order. Those three properties hold for any list.
 
-## Generator acak yang bisa diulang
+## A random generator you can repeat
 
-Acak murni bikin tes yang gagal nggak bisa direproduksi. Solusinya generator dengan seed tetap, sehingga urutan "acak" selalu sama untuk seed yang sama.
+Pure randomness makes a failing test impossible to reproduce. The solution is a generator with a fixed seed, so the "random" sequence is always the same for the same seed.
 
 ```js
 function makeRandom(seed) {
@@ -43,11 +43,11 @@ console.log(randomList(rand));
 [ -3 ]
 ```
 
-Dengan seed 42, dua daftar itu selalu sama di setiap jalan. Kalau sebuah properti gagal, kamu bisa mengulang persis input yang menyebabkannya.
+With seed 42, those two lists are the same on every run. If a property fails, you can replay exactly the input that caused it.
 
-## Memeriksa tiga sifat
+## Checking three properties
 
-Kita uji fungsi `sortNumbers` dengan 200 daftar acak. Untuk tiap daftar, tiga sifat diperiksa.
+We test the `sortNumbers` function with 200 random lists. For each list, three properties are checked.
 
 ```js
 function sortNumbers(list) {
@@ -75,33 +75,33 @@ for (let i = 0; i < 200; i++) {
 
   if (!(ordered && sameLength && sameItems)) {
     failures++;
-    console.log('gagal untuk', input);
+    console.log('failed for', input);
   }
 }
-console.log('selesai, gagal:', failures);
+console.log('done, failures:', failures);
 ```
 
 ```text
-selesai, gagal: 0
+done, failures: 0
 ```
 
-Nol kegagalan dari 200 input, termasuk daftar kosong dan satu elemen yang muncul secara alami. Kalau kita sengaja merusak fungsinya, misalnya mengurutkan sebagai teks, properti "berurutan naik" langsung gagal pada angka negatif atau dua digit.
+Zero failures out of 200 inputs, including empty lists and single elements that appear naturally. If we deliberately break the function, for example by sorting as text, the "ascending order" property fails right away on negative numbers or two-digit numbers.
 
-## Properti yang berguna
+## Useful properties
 
-Beberapa pola properti yang sering berlaku: pembalikan (encode lalu decode mengembalikan data awal), idempoten (menjalankan dua kali sama dengan sekali, seperti membersihkan spasi), dan invarian (jumlah total nggak berubah setelah dipindahkan antar-akun). Mencari properti ini juga memaksamu memahami apa yang sebenarnya dijanjikan fungsi itu.
+A few property patterns that often apply: round trips (encode then decode returns the original data), idempotence (running twice equals running once, like trimming whitespace), and invariants (the total doesn't change after moving money between accounts). Looking for these properties also forces you to understand what the function actually promises.
 
-## Kapan memakainya
+## When to use it
 
-Properti cocok untuk fungsi murni dengan aturan jelas: parser, pengurutan, perhitungan uang, konversi. Kurang cocok untuk kode yang penuh efek samping. Jangan menggantikan tes contoh, karena contoh tetap berguna sebagai dokumentasi. Pustaka seperti fast-check menambahkan penyusutan otomatis, yaitu mengecilkan input gagal menjadi yang paling sederhana.
+Properties suit pure functions with clear rules: parsers, sorting, money calculations, conversions. They suit code full of side effects less well. Don't replace example tests with them, because examples are still useful as documentation. Libraries like fast-check add automatic shrinking, which reduces a failing input to the simplest one.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Minta agent menyebutkan sifat yang diuji dalam satu kalimat, lalu rusak fungsinya sengaja dan pastikan sifat itu gagal. Periksa juga bahwa seed dicatat, supaya kegagalan bisa diulang.
+<Aside type="tip" title="If an AI agent does the work">
+Ask the agent to state the property being tested in one sentence, then deliberately break the function and make sure the property fails. Also check that the seed is recorded, so failures can be replayed.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Tes properti memeriksa aturan yang berlaku untuk banyak input, bukan beberapa contoh.
-- Generator dengan seed tetap membuat kegagalan bisa direproduksi.
-- Pola umum: pembalikan, idempoten, dan invarian.
-- Cocok untuk fungsi murni, dan melengkapi tes contoh, bukan menggantinya.
+- Property tests check a rule that holds for many inputs, not a few examples.
+- A generator with a fixed seed makes failures reproducible.
+- Common patterns: round trips, idempotence, and invariants.
+- They suit pure functions, and they complement example tests rather than replace them.

@@ -1,19 +1,19 @@
 ---
-title: Coverage
-description: Membaca laporan coverage bawaan Node.js, kenapa line coverage 100 persen belum berarti semua cabang teruji, dan cara memakai angka coverage dengan bijak.
+title: "Coverage"
+description: "Read the coverage report built into Node.js, learn why 100 percent line coverage doesn't mean every branch is tested, and use coverage numbers wisely."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Coverage mengukur bagian kode mana yang dijalankan saat tes berlangsung. Angkanya menggoda untuk dikejar, tapi artinya sering disalahpahami. Coverage memberi tahu apa yang belum disentuh tes, bukan apa yang sudah terbukti benar.
+Coverage measures which parts of the code run while the tests run. The number is tempting to chase, but its meaning is often misunderstood. Coverage tells you what the tests haven't touched, not what has been proven correct.
 
-![Ilustrasi untuk bab Coverage](../../../assets/chapter-art/quality-coverage.svg)
+![Illustration for the chapter Coverage](../../../assets/chapter-art/quality-coverage.svg)
 
-## Membaca laporan
+## Reading the report
 
-Node.js bisa menghasilkan laporan coverage dengan flag `--experimental-test-coverage`. Fungsi di bawah mengubah skor jadi nilai huruf. Dua tesnya hanya memeriksa nilai tertinggi dan terendah.
+Node.js can produce a coverage report with the `--experimental-test-coverage` flag. The function below turns a score into a letter grade. Its two tests only check the highest and lowest grades.
 
 ```js title="grade.js"
 export function grade(score) {
@@ -58,11 +58,11 @@ node --test --test-reporter=spec --experimental-test-coverage grade.test.js | se
 ℹ end of coverage report
 ```
 
-## Line 100 persen, tapi ada yang bolong
+## 100 percent of lines, but with a hole
 
-Lihat kolom `line %`: 100 persen, seolah semua baris sudah teruji. Tapi kolom `branch %` hanya 80. Alasannya, baris `if (score >= 60) return 'B';` dihitung sudah dijalankan karena kondisinya dievaluasi, padahal nilai B nggak pernah dikembalikan. Kalau kamu salah menulis `return 'B'` jadi `return 'D'`, semua tes tetap hijau.
+Look at the `line %` column: 100 percent, as if every line were tested. But the `branch %` column is only 80. The reason is that the line `if (score >= 60) return 'B';` counts as executed because its condition was evaluated, even though the grade B was never returned. If you mistakenly wrote `return 'D'` instead of `return 'B'`, every test would stay green.
 
-Karena itu perhatikan branch coverage, bukan hanya line coverage. Branch coverage menghitung setiap jalur keputusan: kondisi benar dan kondisi salah. Menambah satu tes menutup celahnya.
+That's why you should watch branch coverage, not just line coverage. Branch coverage counts every decision path: the condition being true and the condition being false. Adding one test closes the gap.
 
 ```js title="grade-b.test.js"
 import { test } from 'node:test';
@@ -82,19 +82,19 @@ node --test --test-reporter=spec --experimental-test-coverage grade-b.test.js | 
 ℹ grade.js  | 100.00 |   100.00 |  100.00 |
 ```
 
-Sekarang semua kolom penuh. Perhatikan juga bahwa 100 persen belum menjamin tesnya bagus. Tes tanpa assertion pun menaikkan coverage, karena kodenya tetap dijalankan. Bab berikutnya membahas masalah itu.
+Now every column is full. Notice too that 100 percent doesn't guarantee good tests. Even a test with no assertions raises coverage, because the code still runs. The next chapter covers that problem.
 
-## Memakai angka dengan bijak
+## Using the numbers wisely
 
-Pakai coverage sebagai peta, bukan target. Kolom `uncovered lines` menunjukkan bagian yang sama sekali belum disentuh, dan itu tempat yang layak dilihat. Menetapkan syarat "coverage minimal 90 persen" di CI sering mendorong orang, dan agent, menulis tes asal-asalan demi angka. Lebih baik tetapkan bahwa coverage nggak boleh turun dari angka sebelumnya, dan tinjau tes baru dengan mata.
+Use coverage as a map, not a target. The `uncovered lines` column shows the parts nothing has touched, and those are worth a look. Requiring "at least 90 percent coverage" in CI often pushes people, and agents, to write sloppy tests just for the number. It's better to require that coverage never drops below its previous value, and to review new tests with your own eyes.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent melaporkan coverage naik, buka tesnya. Cari tes yang memanggil fungsi tanpa assertion atau yang hanya memeriksa bahwa hasilnya "ada". Coverage yang naik tanpa assertion bermakna cuma menambah angka.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent reports that coverage went up, open the tests. Look for tests that call a function without an assertion or that only check that the result "exists". Coverage that rises without meaningful assertions only adds to the number.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Coverage mengukur kode yang dijalankan, bukan kode yang terbukti benar.
-- Line coverage bisa 100 persen sementara cabang belum teruji, jadi lihat branch coverage.
-- Tes tanpa assertion tetap menaikkan coverage.
-- Pakai coverage sebagai peta area yang belum tersentuh, bukan sebagai target angka.
+- Coverage measures the code that ran, not the code that was proven correct.
+- Line coverage can be 100 percent while branches are untested, so look at branch coverage.
+- A test without assertions still raises coverage.
+- Use coverage as a map of untouched areas, not as a numeric target.

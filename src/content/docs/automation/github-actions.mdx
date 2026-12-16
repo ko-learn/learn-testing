@@ -1,19 +1,19 @@
 ---
-title: Menjalankan Tes di GitHub Actions
-description: Cara membuat workflow GitHub Actions yang menjalankan tes di setiap push dan pull request, plus script npm test dan penemuan file tes otomatis.
+title: "Running Tests on GitHub Actions"
+description: "How to write a GitHub Actions workflow that runs your tests on every push and pull request, plus the npm test script and automatic test file discovery."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tes yang hanya dijalankan kalau kamu ingat akan dilupakan. Continuous integration, atau CI, menjalankan tes otomatis di setiap perubahan. Dengan begitu kode yang merusak tes nggak bisa lolos diam-diam, termasuk kode dari AI agent.
+Tests that only run when you remember them will be forgotten. Continuous integration, or CI, runs your tests automatically on every change. That way code that breaks the tests can't slip through quietly, including code from an AI agent.
 
-![Ilustrasi untuk bab Menjalankan Tes di GitHub Actions](../../../assets/chapter-art/automation-github-actions.svg)
+![Illustration for the chapter Running Tests on GitHub Actions](../../../assets/chapter-art/automation-github-actions.svg)
 
-## Menyiapkan perintah tes
+## Setting up the test command
 
-Langkah pertama ialah satu perintah yang menjalankan semua tes. Konvensinya `npm test`, yang membaca skrip `test` di `package.json`. Runner Node menemukan file bernama `*.test.js` atau `*.test.mjs` sendiri, jadi kamu cukup menulis `node --test`. Contoh berikut membuat dua file tes di folder berbeda dan menjalankan semuanya tanpa menyebut satu pun namanya.
+The first step is a single command that runs every test. By convention that is `npm test`, which reads the `test` script in `package.json`. The Node runner finds files named `*.test.js` or `*.test.mjs` on its own, so all you need to write is `node --test`. The example below creates two test files in different folders and runs them all without naming either one.
 
 ```bash
 mkdir -p src
@@ -47,11 +47,11 @@ node --test --test-reporter=spec | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
 ℹ todo 0
 ```
 
-Exit code dari `node --test` yang dipakai CI: 0 untuk hijau, bukan nol untuk merah.
+The exit code of `node --test` is what CI uses: 0 for green, non-zero for red.
 
-## File workflow
+## The workflow file
 
-Workflow GitHub Actions ditulis dalam YAML dan disimpan di `.github/workflows/`. Isinya menjawab tiga pertanyaan: kapan jalan, di mesin apa, dan langkah apa saja. Contoh ini menjalankan tes di setiap push ke cabang `main` dan setiap pull request. Blok ini ditandai sebagai contoh karena hanya berjalan di server GitHub.
+A GitHub Actions workflow is written in YAML and stored in `.github/workflows/`. It answers three questions: when to run, on which machine, and which steps to take. This example runs the tests on every push to the `main` branch and on every pull request. The block is labeled as an example because it only runs on GitHub's servers.
 
 ```yaml title="GitHub Actions"
 name: Test
@@ -74,19 +74,19 @@ jobs:
       - run: npm test
 ```
 
-Langkah `npm ci` memasang dependensi persis sesuai `package-lock.json`, jadi hasilnya sama di semua mesin. Setelah workflow ada di repo, setiap pull request menampilkan tanda centang hijau atau silang merah di GitHub. Kamu bisa menjadikannya syarat merge lewat branch protection.
+The `npm ci` step installs dependencies exactly as pinned in `package-lock.json`, so the result is the same on every machine. Once the workflow is in the repo, every pull request shows a green check or a red cross on GitHub. You can make it a requirement for merging with branch protection.
 
-## Menjaga CI tetap berguna
+## Keeping CI useful
 
-CI hanya berguna kalau dipercaya. Tes yang kadang merah tanpa sebab, atau suite yang butuh dua puluh menit, akan diabaikan. Jaga supaya cepat dan stabil: pisahkan tes lambat ke workflow terpisah, dan perbaiki tes flaky secepatnya, bukan sekadar menjalankan ulang sampai hijau.
+CI is only useful if people trust it. Tests that turn red for no reason, or a suite that takes twenty minutes, will get ignored. Keep it fast and stable: move slow tests into a separate workflow, and fix flaky tests quickly instead of rerunning until they go green.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent membuat pull request, jangan hanya lihat ringkasannya. Buka tab Checks dan pastikan workflow benar-benar berjalan dan lulus. Waspadai perubahan pada file di `.github/workflows/`, karena agent yang melonggarkan CI supaya lulus itu masalah yang sulit terlihat.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent opens a pull request, don't just read its summary. Open the Checks tab and confirm the workflow really ran and passed. Watch for changes to files in `.github/workflows/`, because an agent that loosens CI to make it pass is a hard problem to spot.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- CI menjalankan tes otomatis di setiap push dan pull request.
-- `node --test` menemukan file `*.test.js` sendiri dan mengembalikan exit code untuk CI.
-- Workflow YAML menentukan kapan jalan, di mesin apa, dan langkahnya.
-- Jaga CI cepat dan stabil, dan tinjau perubahan pada file workflow.
+- CI runs your tests automatically on every push and pull request.
+- `node --test` finds `*.test.js` files on its own and returns an exit code for CI.
+- The YAML workflow defines when to run, on which machine, and the steps.
+- Keep CI fast and stable, and review any change to workflow files.

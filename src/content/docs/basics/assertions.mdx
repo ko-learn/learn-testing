@@ -1,19 +1,19 @@
 ---
-title: Assertion
-description: Assertion yang paling sering dipakai di node:assert, yaitu equal, deepEqual, throws, rejects, dan match, serta cara membaca pesan saat assertion gagal.
+title: "Assertions"
+description: "The most common assertions in node:assert, namely equal, deepEqual, throws, rejects, and match, and how to read the message when an assertion fails."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Assertion ialah kalimat "aku yakin nilai ini begini" yang ditulis dalam kode. Kalau yakinmu salah, program berhenti dan memberi tahu. Modul `node:assert/strict` menyediakan kumpulan assertion yang cukup untuk hampir semua kebutuhan.
+An assertion is the sentence "I'm sure this value is like this", written in code. If you're wrong, the program stops and tells you. The `node:assert/strict` module provides enough assertions for almost everything you need.
 
-![Ilustrasi untuk bab Assertion](../../../assets/chapter-art/basics-assertions.svg)
+![Illustration for the chapter Assertions](../../../assets/chapter-art/basics-assertions.svg)
 
-## Membandingkan nilai
+## Comparing values
 
-Untuk angka, string, dan boolean, pakai `assert.equal`. Untuk objek dan array, pakai `assert.deepEqual`, yang membandingkan isinya, bukan alamat memorinya. Versi `strict` memakai perbandingan ketat, jadi `1` dan `'1'` dianggap beda. Itu bagus, karena banyak bug berasal dari tipe yang tercampur.
+For numbers, strings, and booleans, use `assert.equal`. For objects and arrays, use `assert.deepEqual`, which compares their contents, not their memory addresses. The `strict` version uses strict comparison, so `1` and `'1'` count as different. That's good, because many bugs come from mixed-up types.
 
 ```js
 import assert from 'node:assert/strict';
@@ -29,9 +29,9 @@ console.log('value assertions passed');
 value assertions passed
 ```
 
-## Error dan promise yang ditolak
+## Errors and rejected promises
 
-Kadang yang kamu uji justru kegagalan: fungsi harus melempar error kalau inputnya salah. `assert.throws` menerima fungsi dan pola error yang diharapkan. Untuk kode async, pakai `assert.rejects`. Menyebut pesan atau jenis errornya penting. Kalau kamu cuma menulis "harus error", tes tetap lulus walau errornya karena alasan lain, misalnya salah ketik nama variabel.
+Sometimes what you test is the failure itself: a function must throw an error when its input is wrong. `assert.throws` takes a function and the error pattern you expect. For async code, use `assert.rejects`. Naming the message or kind of error matters. If you only write "should error", the test still passes even when the error comes from something else, such as a typo in a variable name.
 
 ```js
 import assert from 'node:assert/strict';
@@ -54,9 +54,9 @@ console.log('error assertions passed');
 error assertions passed
 ```
 
-## Membaca pesan yang gagal
+## Reading a failure message
 
-Saat assertion gagal, pesan error menunjukkan perbedaannya. Contoh berikut menangkap error itu supaya kamu bisa melihat isinya tanpa program berhenti.
+When an assertion fails, the error message shows the difference. The example below catches that error so you can see its contents without the program stopping.
 
 ```js
 import assert from 'node:assert/strict';
@@ -79,19 +79,19 @@ Expected values to be strictly deep-equal:
   }
 ```
 
-Baris yang diawali tanda minus dan plus menunjukkan nilai yang diharapkan dan yang didapat. Biasakan mencari baris itu lebih dulu sebelum membaca stack trace.
+The lines that start with a minus and a plus show the expected and the actual value. Get used to looking for those lines first, before reading the stack trace.
 
-Satu lagi yang berguna ialah `assert.match`, yang mencocokkan teks dengan ekspresi reguler. Pakai itu saat sebagian teks memang berubah-ubah, seperti tanggal atau nomor pesanan, sehingga kamu cukup memeriksa bagian yang penting tanpa menyalin seluruh kalimat.
+One more useful tool is `assert.match`, which matches text against a regular expression. Use it when part of the text really does vary, such as a date or an order number, so you only check the part that matters without copying the whole sentence.
 
-Pilih assertion yang paling spesifik. `assert.equal(result, 5)` memberi pesan yang jelas, tapi `assert.ok(result === 5)` hanya bilang "nilainya false" tanpa menyebut nilai sebenarnya.
+Pick the most specific assertion. `assert.equal(result, 5)` gives a clear message, but `assert.ok(result === 5)` only says "the value is false" without naming the actual value.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Waspadai tes buatan agent yang hanya memakai `assert.ok` atau `assert.ok(result)`. Assertion seperti itu lolos untuk hampir semua nilai selain kosong. Minta nilai yang diharapkan ditulis eksplisit dengan `assert.equal` atau `assert.deepEqual`.
+<Aside type="tip" title="If an AI agent does the work">
+Watch out for agent-written tests that only use `assert.ok` or `assert.ok(result)`. An assertion like that passes for almost any value except an empty one. Ask for the expected value to be written explicitly with `assert.equal` or `assert.deepEqual`.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Pakai `equal` untuk nilai sederhana dan `deepEqual` untuk objek dan array.
-- Versi `strict` membedakan tipe, jadi bug tipe cepat ketahuan.
-- `throws` dan `rejects` menguji kegagalan, dan sebutkan jenis atau pesan errornya.
-- Pilih assertion yang spesifik supaya pesan gagalnya informatif.
+- Use `equal` for simple values and `deepEqual` for objects and arrays.
+- The `strict` version distinguishes types, so type bugs show up quickly.
+- `throws` and `rejects` test failures, so name the kind or message of the error.
+- Choose a specific assertion so the failure message is informative.
