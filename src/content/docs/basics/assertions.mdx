@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Assertion ialah kalimat "aku yakin nilai ini begini" yang ditulis dalam kode. Kalau yakinmu salah, program berhenti dan memberi tahu. Modul `node:assert/strict` menyediakan kumpulan assertion yang cukup untuk hampir semua kebutuhan.
 
+![Ilustrasi untuk bab Assertion](../../../assets/chapter-art/basics-assertions.svg)
+
 ## Membandingkan nilai
 
 Untuk angka, string, dan boolean, pakai `assert.equal`. Untuk objek dan array, pakai `assert.deepEqual`, yang membandingkan isinya, bukan alamat memorinya. Versi `strict` memakai perbandingan ketat, jadi `1` dan `'1'` dianggap beda. Itu bagus, karena banyak bug berasal dari tipe yang tercampur.

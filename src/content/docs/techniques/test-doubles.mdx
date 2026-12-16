@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Kode yang kamu tes jarang berdiri sendiri. Ia mengirim email, membaca database, atau memanggil API pihak ketiga. Kamu nggak mau tesnya benar-benar mengirim email ke pelanggan. Test double ialah pengganti dependensi itu selama pengujian.
 
+![Ilustrasi untuk bab Test Double](../../../assets/chapter-art/techniques-test-doubles.svg)
+
 ## Memasukkan dependensi lewat parameter
 
 Syarat pertama ialah kodenya bisa menerima penggantinya. Cara paling sederhana: terima dependensi sebagai parameter, bukan memanggilnya langsung dari dalam fungsi. Fungsi di bawah memeriksa stok dan memanggil `notify` kalau stoknya menipis. Ia nggak peduli apakah `notify` mengirim email, pesan chat, atau cuma mencatat.

@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Tes yang sulit dibaca akan diabaikan, lalu dihapus, atau dibiarkan rusak. Susunan yang rapi membuat tes berfungsi sebagai dokumentasi: orang baru membacanya dan paham apa yang diharapkan dari kodenya.
 
+![Ilustrasi untuk bab Susunan Tes yang Rapi](../../../assets/chapter-art/basics-test-structure.svg)
+
 ## Arrange, act, assert
 
 Hampir semua tes yang bagus punya tiga bagian. Arrange menyiapkan data dan kondisi awal. Act memanggil kode yang diuji, idealnya satu kali. Assert memeriksa hasilnya. Pisahkan ketiganya dengan baris kosong supaya mata langsung menangkap strukturnya. Tes juga sebaiknya menguji satu perilaku. Kalau satu tes memuat lima assertion tentang lima hal berbeda, saat gagal kamu nggak tahu bagian mana yang rusak.

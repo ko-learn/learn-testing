@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Tes yang hanya dijalankan kalau kamu ingat akan dilupakan. Continuous integration, atau CI, menjalankan tes otomatis di setiap perubahan. Dengan begitu kode yang merusak tes nggak bisa lolos diam-diam, termasuk kode dari AI agent.
 
+![Ilustrasi untuk bab Menjalankan Tes di GitHub Actions](../../../assets/chapter-art/automation-github-actions.svg)
+
 ## Menyiapkan perintah tes
 
 Langkah pertama ialah satu perintah yang menjalankan semua tes. Konvensinya `npm test`, yang membaca skrip `test` di `package.json`. Runner Node menemukan file bernama `*.test.js` atau `*.test.mjs` sendiri, jadi kamu cukup menulis `node --test`. Contoh berikut membuat dua file tes di folder berbeda dan menjalankan semuanya tanpa menyebut satu pun namanya.

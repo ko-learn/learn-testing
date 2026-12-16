@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Dua hal membuat tes jadi lambat dan nggak stabil: menunggu dan jam sistem. Tes yang memanggil `setTimeout` selama tiga detik membuat suite lambat. Tes yang bergantung pada jam sekarang lulus hari ini dan gagal besok. Keduanya bisa dihindari.
 
+![Ilustrasi untuk bab Async dan Waktu](../../../assets/chapter-art/techniques-async-time.svg)
+
 ## Tes async
 
 Fungsi tes boleh `async`. Runner menunggu promise-nya selesai, dan kalau promise ditolak, tesnya gagal. Kesalahan klasik ialah lupa `await`: tesnya selesai sebelum assertion dijalankan, dan hasilnya hijau padahal nggak memeriksa apa pun. Selalu tulis `await` di depan panggilan async dan di depan `assert.rejects`.

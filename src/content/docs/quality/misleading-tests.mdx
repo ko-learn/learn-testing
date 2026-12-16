@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Tes yang hijau bisa berbohong. Ada tes yang lulus karena benar-benar memeriksa perilaku, dan ada yang lulus karena nggak memeriksa apa pun. Dari luar keduanya tampak sama, padahal nilainya jauh berbeda.
 
+![Ilustrasi untuk bab Tes yang Menyesatkan](../../../assets/chapter-art/quality-misleading-tests.svg)
+
 ## Pola tes yang lulus tanpa bukti
 
 Beberapa pola muncul berulang, terutama di tes yang ditulis tergesa-gesa atau oleh agent. Tes tanpa assertion hanya memanggil fungsi dan berharap nggak meledak. Tautologi membandingkan hasil dengan dirinya sendiri, misalnya `assert.equal(total(x), total(x))`. Tes yang memeriksa mock hanya membuktikan bahwa tiruan dipanggil, bukan bahwa hasilnya benar. Lalu ada assertion yang terlalu longgar, seperti `assert.ok(result)`, yang lolos untuk hampir semua nilai.

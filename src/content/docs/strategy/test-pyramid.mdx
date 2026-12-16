@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Nggak semua tes sama. Ada yang memeriksa satu fungsi dalam sekejap, ada yang menjalankan seluruh aplikasi dan butuh beberapa detik. Memilih campuran yang tepat menentukan apakah suite-mu terasa membantu atau menyebalkan.
 
+![Ilustrasi untuk bab Piramida Tes](../../../assets/chapter-art/strategy-test-pyramid.svg)
+
 ## Tiga lapis
 
 Tes unit memeriksa satu fungsi atau kelas secara terpisah. Ia cepat, murah, dan menunjuk langsung ke sumber masalah, tapi nggak membuktikan bahwa bagian-bagiannya bekerja sama. Tes integrasi menjalankan beberapa bagian sekaligus, misalnya handler HTTP bersama logika di baliknya. Tes end-to-end menjalankan aplikasi seperti pengguna sungguhan, lewat browser atau klien nyata, dan paling meyakinkan tapi paling lambat dan paling rapuh.
