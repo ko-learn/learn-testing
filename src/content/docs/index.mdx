@@ -19,9 +19,9 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>16</strong><span>bab pendek</span></div>
 	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>33</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>42</strong><span>blok kode untuk dicoba</span></div>
 </div>
 
 ## Isi materi
@@ -50,15 +50,15 @@ import { Icon } from '@astrojs/starlight/components';
 
 </section>
 
-<section class="chap" data-section="basics" data-total="2">
+<section class="chap" data-section="basics" data-total="3">
 <img class="chap__art" src="sections/basics.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Dasar
 
 <p class="chap__desc">Assertion dan susunan tes yang gampang dibaca.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Dasar">
 <form method="dialog" class="chap__dialog-head"><strong>Dasar</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -66,21 +66,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="basics/assertions/" title="Assertion yang paling sering dipakai di node:assert, yaitu equal, deepEqual, throws, rejects, dan match, serta cara membaca pesan saat assertion gagal.">Assertion</a><small>3 mnt</small></li>
 <li><a href="basics/test-structure/" title="Pola arrange, act, assert, satu perilaku per tes, pengelompokan dengan describe, dan persiapan bersama lewat beforeEach.">Susunan Tes yang Rapi</a><small>3 mnt</small></li>
+<li><a href="basics/edge-cases/" title="Menemukan bug di tepi input, seperti nol, string kosong, dan angka negatif, dengan daftar periksa sederhana dan tes yang menjaga tiap batas tetap aman.">Kasus Batas dan Input Aneh</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="techniques" data-total="2">
+<section class="chap" data-section="techniques" data-total="3">
 <img class="chap__art" src="sections/techniques.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Teknik
 
 <p class="chap__desc">Test double, kode async, dan waktu yang dipalsukan.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Teknik">
 <form method="dialog" class="chap__dialog-head"><strong>Teknik</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -88,21 +89,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="techniques/test-doubles/" title="Mengganti dependensi nyata seperti pengirim email dengan stub, spy, dan fake supaya tes cepat, deterministik, dan nggak punya efek samping.">Test Double</a><small>3 mnt</small></li>
 <li><a href="techniques/async-time/" title="Menguji kode async dengan async test, dan memalsukan jam serta timer dengan mock.timers supaya tes nggak perlu menunggu dan hasilnya selalu sama.">Async dan Waktu</a><small>3 mnt</small></li>
+<li><a href="techniques/property-testing/" title="Menguji sifat yang selalu benar untuk banyak input acak, bukan beberapa contoh tetap, dengan generator sederhana yang bisa direproduksi lewat seed.">Tes Berbasis Properti</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="strategy" data-total="2">
+<section class="chap" data-section="strategy" data-total="3">
 <img class="chap__art" src="sections/strategy.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Strategi
 
 <p class="chap__desc">Piramida tes dan TDD sebagai spesifikasi untuk agent.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Strategi">
 <form method="dialog" class="chap__dialog-head"><strong>Strategi</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -110,21 +112,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="strategy/test-pyramid/" title="Perbedaan tes unit, integrasi, dan end-to-end, kenapa jumlahnya sebaiknya berbentuk piramida, dan contoh tes integrasi terhadap server HTTP lokal.">Piramida Tes</a><small>3 mnt</small></li>
 <li><a href="strategy/tdd/" title="Alur red, green, refactor, dan cara memakai tes yang ditulis lebih dulu sebagai spesifikasi yang bisa dijalankan saat meminta agent membuat kode.">TDD dan Spesifikasi untuk Agent</a><small>3 mnt</small></li>
+<li><a href="strategy/flaky-tests/" title="Mengenali penyebab tes flaky seperti waktu, urutan, dan data bersama, memperbaikinya di akar, dan kenapa mengulang tes hingga hijau hanya menyembunyikan masalah.">Tes yang Kadang Gagal (Flaky)</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="quality" data-total="2">
+<section class="chap" data-section="quality" data-total="3">
 <img class="chap__art" src="sections/quality.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Kualitas
 
 <p class="chap__desc">Coverage, tes yang lolos karena alasan salah, dan mutation testing sederhana.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Kualitas">
 <form method="dialog" class="chap__dialog-head"><strong>Kualitas</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -132,6 +135,7 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="quality/coverage/" title="Membaca laporan coverage bawaan Node.js, kenapa line coverage 100 persen belum berarti semua cabang teruji, dan cara memakai angka coverage dengan bijak.">Coverage</a><small>3 mnt</small></li>
 <li><a href="quality/misleading-tests/" title="Pola tes yang lulus padahal nggak membuktikan apa pun, dan mutation testing sederhana untuk memeriksa apakah tes benar-benar bisa menangkap kode yang rusak.">Tes yang Menyesatkan</a><small>3 mnt</small></li>
+<li><a href="quality/mutation-thinking/" title="Memeriksa apakah tesmu benar-benar menangkap bug dengan mengubah kode sedikit secara sengaja, lalu melihat apakah ada tes yang gagal, dan kenapa cakupan tinggi bisa menipu.">Menguji Kualitas Tes dengan Mutasi</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
@@ -190,10 +194,10 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 <ol class="path">
 <li><strong>Mulai</strong><span><a href="getting-started/why-test/">Kenapa Menulis Tes</a><a href="getting-started/first-test/">Tes Pertama dengan node:test</a></span></li>
-<li><strong>Dasar</strong><span><a href="basics/assertions/">Assertion</a><a href="basics/test-structure/">Susunan Tes yang Rapi</a></span></li>
-<li><strong>Teknik</strong><span><a href="techniques/test-doubles/">Test Double</a><a href="techniques/async-time/">Async dan Waktu</a></span></li>
-<li><strong>Strategi</strong><span><a href="strategy/test-pyramid/">Piramida Tes</a><a href="strategy/tdd/">TDD dan Spesifikasi untuk Agent</a></span></li>
-<li><strong>Kualitas</strong><span><a href="quality/coverage/">Coverage</a><a href="quality/misleading-tests/">Tes yang Menyesatkan</a></span></li>
+<li><strong>Dasar</strong><span><a href="basics/assertions/">Assertion</a><a href="basics/test-structure/">Susunan Tes yang Rapi</a><a href="basics/edge-cases/">Kasus Batas dan Input Aneh</a></span></li>
+<li><strong>Teknik</strong><span><a href="techniques/test-doubles/">Test Double</a><a href="techniques/async-time/">Async dan Waktu</a><a href="techniques/property-testing/">Tes Berbasis Properti</a></span></li>
+<li><strong>Strategi</strong><span><a href="strategy/test-pyramid/">Piramida Tes</a><a href="strategy/tdd/">TDD dan Spesifikasi untuk Agent</a><a href="strategy/flaky-tests/">Tes yang Kadang Gagal (Flaky)</a></span></li>
+<li><strong>Kualitas</strong><span><a href="quality/coverage/">Coverage</a><a href="quality/misleading-tests/">Tes yang Menyesatkan</a><a href="quality/mutation-thinking/">Menguji Kualitas Tes dengan Mutasi</a></span></li>
 <li><strong>Otomatis</strong><span><a href="automation/github-actions/">Menjalankan Tes di GitHub Actions</a><a href="automation/review-agent-tests/">Meninjau Tes Buatan Agent</a></span></li>
 </ol>
 

@@ -24,10 +24,10 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 | Folder | Topics |
 |---|---|
 | `getting-started/` | Kenapa Menulis Tes, Tes Pertama dengan node:test |
-| `basics/` | Assertion, Susunan Tes yang Rapi |
-| `techniques/` | Test Double, Async dan Waktu |
-| `strategy/` | Piramida Tes, TDD dan Spesifikasi untuk Agent |
-| `quality/` | Coverage, Tes yang Menyesatkan |
+| `basics/` | Assertion, Susunan Tes yang Rapi, Kasus Batas dan Input Aneh |
+| `techniques/` | Test Double, Async dan Waktu, Tes Berbasis Properti |
+| `strategy/` | Piramida Tes, TDD dan Spesifikasi untuk Agent, Tes yang Kadang Gagal (Flaky) |
+| `quality/` | Coverage, Tes yang Menyesatkan, Menguji Kualitas Tes dengan Mutasi |
 | `automation/` | Menjalankan Tes di GitHub Actions, Meninjau Tes Buatan Agent |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.

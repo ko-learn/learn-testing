@@ -1,0 +1,89 @@
+---
+title: Kasus Batas dan Input Aneh
+description: Menemukan bug di tepi input, seperti nol, string kosong, dan angka negatif, dengan daftar periksa sederhana dan tes yang menjaga tiap batas tetap aman.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kebanyakan bug nggak muncul pada input yang wajar. Mereka muncul di tepi: daftar kosong, angka nol, string yang cuma berisi spasi. Menguji tepi ialah cara termurah menangkap bug yang paling sering lolos.
+
+![Ilustrasi untuk bab Kasus Batas dan Input Aneh](../../../assets/chapter-art/basics-edge-cases.svg)
+
+## Fungsi yang terlihat benar
+
+Fungsi di bawah menghitung rata-rata. Dengan data normal ia bekerja, tapi apa yang terjadi pada daftar kosong?
+
+```js title="average.js"
+export function average(numbers) {
+  const total = numbers.reduce((sum, n) => sum + n, 0);
+  return total / numbers.length;
+}
+```
+
+Daftar kosong menghasilkan `0 / 0`, yaitu `NaN`. Hasil itu menyebar diam-diam ke perhitungan berikutnya tanpa error. Tes untuk kasus batas memaksa kita memutuskan perilaku yang benar.
+
+## Daftar periksa tepi
+
+Sebelum menulis tes, telusuri daftar singkat ini untuk tiap input:
+
+- Kosong: daftar kosong, string kosong, objek tanpa isi.
+- Satu elemen: sering memicu kesalahan indeks.
+- Nol dan negatif: pembagian, akar, dan selisih.
+- Batas persis: nilai tepat di ambang, seperti stok 5 saat batasnya kurang dari 5.
+- Tipe tak terduga: `null`, `undefined`, string yang berisi angka.
+
+Nggak semua item berlaku untuk setiap fungsi, tapi mengecek tiap butir hanya makan satu menit dan sering membuka bug.
+
+## Menulis tesnya
+
+Kita putuskan bahwa rata-rata daftar kosong ialah error yang jelas. Tes menjaganya, dan implementasi disesuaikan.
+
+```js title="average.js"
+export function average(numbers) {
+  if (numbers.length === 0) {
+    throw new Error('Cannot average an empty list');
+  }
+  const total = numbers.reduce((sum, n) => sum + n, 0);
+  return total / numbers.length;
+}
+```
+
+```js title="average.test.js"
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { average } from './average.js';
+
+describe('average', () => {
+  it('averages normal values', () => {
+    assert.equal(average([2, 4, 6]), 4);
+  });
+  it('handles a single element', () => {
+    assert.equal(average([7]), 7);
+  });
+  it('handles negatives', () => {
+    assert.equal(average([-2, 2]), 0);
+  });
+  it('rejects an empty list', () => {
+    assert.throws(() => average([]), /empty list/);
+  });
+});
+```
+
+Empat tes kecil, empat perilaku yang terdokumentasi. Setiap tes mengunci satu keputusan.
+
+## Batas persis
+
+Bug off-by-one hidup di ambang. Kalau aturannya "diskon berlaku mulai belanja 100.000", uji tiga nilai: tepat di bawah, tepat di ambang, dan di atas. Nilai di ambang paling penting, karena di situlah `>` dan `>=` bertukar tanpa ketahuan.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent cenderung menulis tes dari input yang mulus. Minta ia menambahkan tes untuk input kosong, satu elemen, negatif, dan nilai tepat di ambang, lalu ubah `>=` menjadi `>` di kode dan pastikan salah satu tes gagal.
+</Aside>
+
+## Ringkasan
+
+- Bug paling sering hidup di tepi: kosong, satu elemen, nol, negatif, dan ambang persis.
+- Keputusan perilaku untuk kasus batas sebaiknya eksplisit, bukan hasil kebetulan seperti `NaN`.
+- Uji nilai tepat di ambang, karena di situ `>` dan `>=` berbeda.
+- Ubah kodenya sedikit untuk membuktikan tesmu benar-benar bisa gagal.

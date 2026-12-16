@@ -1,0 +1,81 @@
+---
+title: Tes yang Kadang Gagal (Flaky)
+description: Mengenali penyebab tes flaky seperti waktu, urutan, dan data bersama, memperbaikinya di akar, dan kenapa mengulang tes hingga hijau hanya menyembunyikan masalah.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Tes flaky ialah tes yang kadang lulus dan kadang gagal tanpa ada perubahan kode. Ia lebih merusak daripada tes yang selalu gagal, karena orang belajar mengabaikan warna merah. Setelah itu, tes yang gagal sungguhan ikut diabaikan.
+
+![Ilustrasi untuk bab Tes yang Kadang Gagal (Flaky)](../../../assets/chapter-art/strategy-flaky-tests.svg)
+
+## Penyebab yang paling umum
+
+Hampir semua tes flaky punya akar dari daftar pendek. Pertama, waktu: tes bergantung pada jam sistem atau menunggu dengan `sleep`. Kedua, urutan: tes B hanya lulus kalau tes A jalan lebih dulu dan meninggalkan data. Ketiga, keadaan bersama: dua tes memakai berkas, port, atau baris database yang sama. Keempat, acak yang nggak dikunci. Kelima, jaringan sungguhan.
+
+## Contoh yang bergantung pada waktu
+
+Fungsi di bawah memutuskan apakah sebuah token sudah kedaluwarsa. Versi pertama membaca jam langsung, sehingga tesnya bergantung pada kapan ia dijalankan.
+
+```js
+function isExpired(token) {
+  return Date.now() > token.expiresAt;
+}
+
+const token = { expiresAt: Date.now() + 5 };
+console.log('segera:', isExpired(token));
+const wait = Date.now() + 10;
+while (Date.now() < wait) {}
+console.log('sesudah menunggu:', isExpired(token));
+```
+
+```text
+segera: false
+sesudah menunggu: true
+```
+
+Hasilnya benar di sini, tapi tes seperti ini bergantung pada kecepatan mesin dan butuh menunggu sungguhan. Di CI yang lambat, jeda 5 milidetik itu bisa sudah lewat sebelum pemeriksaan pertama, dan tes gagal secara acak.
+
+## Menyuntikkan waktu
+
+Perbaikannya ialah menjadikan "sekarang" sebagai parameter. Tes memberi waktu yang tetap, dan nggak perlu menunggu.
+
+```js
+function isExpired(token, now) {
+  return now > token.expiresAt;
+}
+
+const token = { expiresAt: 1000 };
+console.log(isExpired(token, 999));
+console.log(isExpired(token, 1000));
+console.log(isExpired(token, 1001));
+```
+
+```text
+false
+false
+true
+```
+
+Tiga pemeriksaan, nol menunggu, dan hasilnya selalu sama, termasuk batas persis di 1000. Prinsipnya berlaku luas: apa pun yang nondeterministik (waktu, acak, jaringan) ditarik keluar sebagai masukan yang bisa dikendalikan tes.
+
+## Memburu flaky
+
+Kalau sebuah tes dicurigai flaky, jalankan puluhan kali berturut-turut untuk memastikan, lalu jalankan sendirian dan bersama tes lain. Kalau lulus sendirian tapi gagal bersama, penyebabnya keadaan bersama atau urutan. Kalau gagal sendirian sesekali, penyebabnya waktu atau acak.
+
+## Jangan hanya mengulang
+
+Banyak pipeline punya opsi mengulang tes yang gagal sampai hijau. Itu boleh sebagai tambalan sementara, tapi berbahaya sebagai kebijakan: bug asli yang muncul sesekali ikut tersembunyi. Kalau tim memakai ulang otomatis, catat tiap tes yang pernah diulang dan jadwalkan perbaikannya. Tes yang flaky terlalu lama sebaiknya dikarantina atau dihapus, bukan dibiarkan merusak kepercayaan.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent "memperbaiki" tes flaky dengan menambah `sleep` atau retry, tolak. Minta penyebabnya: apakah waktu, urutan, atau keadaan bersama, dan perbaikan yang menghilangkan sumber nondeterminismenya.
+</Aside>
+
+## Ringkasan
+
+- Tes flaky merusak kepercayaan pada seluruh suite, jadi cari akarnya.
+- Penyebab umum: waktu, urutan, keadaan bersama, acak, dan jaringan.
+- Suntikkan hal nondeterministik sebagai parameter supaya tes mengendalikannya.
+- Mengulang sampai hijau menyembunyikan bug, jadi jangan jadikan kebijakan.
