@@ -1,0 +1,94 @@
+---
+title: TDD dan Spesifikasi untuk Agent
+description: Alur red, green, refactor, dan cara memakai tes yang ditulis lebih dulu sebagai spesifikasi yang bisa dijalankan saat meminta agent membuat kode.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Test-driven development, atau TDD, membalik urutan biasa: tes ditulis sebelum kode. Awalnya terasa aneh dan lambat, tapi di era AI agent urutan ini justru berguna sekali, karena tes yang kamu tulis menjadi spesifikasi yang nggak bisa disalahartikan.
+
+## Red, green, refactor
+
+Siklusnya tiga langkah. Red: tulis tes untuk perilaku yang belum ada dan lihat ia gagal. Melihat tes merah itu penting, karena membuktikan tesnya memang bisa gagal. Green: tulis kode paling sederhana yang membuat tes lulus, tanpa memikirkan keindahan. Refactor: rapikan kodenya sambil menjaga tes tetap hijau.
+
+Contoh berikut membuat fungsi `slugify`, yang mengubah judul jadi bagian URL. Tesnya ditulis lebih dulu, dan di sinilah kamu menentukan perilaku yang kamu mau, termasuk kasus tepi seperti spasi berlebih dan karakter khusus.
+
+```js title="slugify.test.js"
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { slugify } from './slugify.js';
+
+test('lowercases and joins words with dashes', () => {
+  assert.equal(slugify('Belajar Testing'), 'belajar-testing');
+});
+
+test('collapses extra spaces', () => {
+  assert.equal(slugify('  Kopi   Gayo  '), 'kopi-gayo');
+});
+
+test('drops characters that are not letters, numbers, or spaces', () => {
+  assert.equal(slugify('Rp 90.000, murah!'), 'rp-90000-murah');
+});
+```
+
+Saat dijalankan sebelum `slugify.js` ada, tesnya merah. Itu yang kita mau pada langkah pertama. Outputnya diringkas karena memuat path komputermu.
+
+```text title="Output"
+✖ lowercases and joins words with dashes
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module './slugify.js'
+ℹ tests 3
+ℹ pass 0
+ℹ fail 3
+```
+
+## Menjadi hijau
+
+Sekarang tulis implementasi paling sederhana yang membuat ketiga tes lulus.
+
+```js title="slugify.js"
+export function slugify(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, '')
+    .trim()
+    .split(/\s+/)
+    .join('-');
+}
+```
+
+```bash
+echo '{"type":"module"}' > package.json
+node --test --test-reporter=spec slugify.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+✔ lowercases and joins words with dashes
+✔ collapses extra spaces
+✔ drops characters that are not letters, numbers, or spaces
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+## TDD dengan agent
+
+Alur ini cocok dengan cara kerja agent. Kamu menulis tes, yang berisi keputusan desain dan kasus tepi, lalu meminta agent membuat kode yang membuatnya lulus. Agent punya target yang jelas dan bisa memeriksa dirinya sendiri dengan menjalankan tes. Kamu cukup meninjau tesnya, yang pendek dan mudah dibaca, bukan seluruh implementasi.
+
+Hasil akhirnya juga lebih mudah ditinjau: tes pendek yang kamu baca sendiri, ditambah bukti bahwa kodenya lulus. Tambahkan satu aturan: agent dilarang mengubah file tes. Kalau ia merasa tesnya salah, ia harus berhenti dan bertanya. Tanpa aturan itu, cara termudah bagi agent agar tes lulus ialah mengubah tesnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Setelah agent selesai, jalankan `git diff --stat -- "*.test.js"` untuk memastikan file tes nggak berubah, kecuali kamu memintanya. Perubahan di tes yang kamu tulis perlu penjelasan.
+</Aside>
+
+## Ringkasan
+
+- TDD menulis tes lebih dulu, lalu kode: red, green, refactor.
+- Lihat tes merah dulu, supaya yakin tesnya bisa gagal.
+- Tes yang ditulis lebih dulu jadi spesifikasi yang tegas untuk agent.
+- Larang agent mengubah file tes tanpa persetujuanmu.

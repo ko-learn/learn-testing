@@ -1,0 +1,95 @@
+---
+title: Assertion
+description: Assertion yang paling sering dipakai di node:assert, yaitu equal, deepEqual, throws, rejects, dan match, serta cara membaca pesan saat assertion gagal.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Assertion ialah kalimat "aku yakin nilai ini begini" yang ditulis dalam kode. Kalau yakinmu salah, program berhenti dan memberi tahu. Modul `node:assert/strict` menyediakan kumpulan assertion yang cukup untuk hampir semua kebutuhan.
+
+## Membandingkan nilai
+
+Untuk angka, string, dan boolean, pakai `assert.equal`. Untuk objek dan array, pakai `assert.deepEqual`, yang membandingkan isinya, bukan alamat memorinya. Versi `strict` memakai perbandingan ketat, jadi `1` dan `'1'` dianggap beda. Itu bagus, karena banyak bug berasal dari tipe yang tercampur.
+
+```js
+import assert from 'node:assert/strict';
+
+assert.equal(2 + 2, 4);
+assert.deepEqual({ id: 1, tags: ['a', 'b'] }, { id: 1, tags: ['a', 'b'] });
+assert.notEqual('5', 5);
+assert.ok([1, 2, 3].includes(2));
+console.log('value assertions passed');
+```
+
+```text
+value assertions passed
+```
+
+## Error dan promise yang ditolak
+
+Kadang yang kamu uji justru kegagalan: fungsi harus melempar error kalau inputnya salah. `assert.throws` menerima fungsi dan pola error yang diharapkan. Untuk kode async, pakai `assert.rejects`. Menyebut pesan atau jenis errornya penting. Kalau kamu cuma menulis "harus error", tes tetap lulus walau errornya karena alasan lain, misalnya salah ketik nama variabel.
+
+```js
+import assert from 'node:assert/strict';
+
+function parseAge(text) {
+  const age = Number(text);
+  if (!Number.isInteger(age) || age < 0) throw new RangeError(`invalid age: ${text}`);
+  return age;
+}
+
+assert.equal(parseAge('30'), 30);
+assert.throws(() => parseAge('-1'), RangeError);
+assert.throws(() => parseAge('abc'), { name: 'RangeError', message: /invalid age/ });
+
+await assert.rejects(async () => parseAge('x'), /invalid age: x/);
+console.log('error assertions passed');
+```
+
+```text
+error assertions passed
+```
+
+## Membaca pesan yang gagal
+
+Saat assertion gagal, pesan error menunjukkan perbedaannya. Contoh berikut menangkap error itu supaya kamu bisa melihat isinya tanpa program berhenti.
+
+```js
+import assert from 'node:assert/strict';
+
+try {
+  assert.deepEqual({ name: 'Sari', role: 'admin' }, { name: 'Sari', role: 'user' });
+} catch (error) {
+  console.log(error.message);
+}
+```
+
+```text
+Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    name: 'Sari',
++   role: 'admin'
+-   role: 'user'
+  }
+```
+
+Baris yang diawali tanda minus dan plus menunjukkan nilai yang diharapkan dan yang didapat. Biasakan mencari baris itu lebih dulu sebelum membaca stack trace.
+
+Satu lagi yang berguna ialah `assert.match`, yang mencocokkan teks dengan ekspresi reguler. Pakai itu saat sebagian teks memang berubah-ubah, seperti tanggal atau nomor pesanan, sehingga kamu cukup memeriksa bagian yang penting tanpa menyalin seluruh kalimat.
+
+Pilih assertion yang paling spesifik. `assert.equal(result, 5)` memberi pesan yang jelas, tapi `assert.ok(result === 5)` hanya bilang "nilainya false" tanpa menyebut nilai sebenarnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Waspadai tes buatan agent yang hanya memakai `assert.ok` atau `assert.ok(result)`. Assertion seperti itu lolos untuk hampir semua nilai selain kosong. Minta nilai yang diharapkan ditulis eksplisit dengan `assert.equal` atau `assert.deepEqual`.
+</Aside>
+
+## Ringkasan
+
+- Pakai `equal` untuk nilai sederhana dan `deepEqual` untuk objek dan array.
+- Versi `strict` membedakan tipe, jadi bug tipe cepat ketahuan.
+- `throws` dan `rejects` menguji kegagalan, dan sebutkan jenis atau pesan errornya.
+- Pilih assertion yang spesifik supaya pesan gagalnya informatif.

@@ -1,0 +1,79 @@
+---
+title: Meninjau Tes Buatan Agent
+description: Daftar periksa untuk menilai tes yang ditulis AI agent, dan skrip kecil yang mendeteksi tes tanpa assertion, tes yang di-skip, dan assertion yang terlalu longgar.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Agent menulis tes dengan cepat, dan jumlahnya sering mengesankan. Tapi tes yang banyak belum tentu tes yang berguna. Meninjau tes buatan agent ialah keterampilan tersendiri, dan sebagian bisa kamu otomatiskan.
+
+## Lima pertanyaan saat meninjau
+
+Pertama, apakah setiap tes punya assertion yang memeriksa nilai tertentu? Kedua, apakah nama tes menjelaskan perilaku yang diharapkan? Ketiga, apakah kasus tepi tercakup: nol, kosong, batas atas, dan input salah? Keempat, apakah tes memeriksa hasil, atau hanya memeriksa bahwa tiruan dipanggil? Kelima, apakah ada tes yang di-skip, dihapus, atau dilonggarkan dibanding versi sebelumnya?
+
+Pertanyaan kelima paling mudah dicek dengan `git diff`, dan bagi agent itulah jalan pintas paling menggoda saat tes sulit dibuat lulus. Dua pertanyaan pertama bisa dibantu skrip, karena polanya mudah dikenali lewat teks.
+
+## Memindai tes yang mencurigakan
+
+Skrip di bawah membaca teks file tes dan menandai tiga masalah: tes tanpa assertion, tes yang di-skip dengan `skip` atau `todo`, dan assertion longgar seperti `assert.ok(result)`. Pemindai sederhana seperti ini nggak sempurna, tapi cukup untuk menunjuk tempat yang perlu dibaca manusia. Sumbernya ditulis sebagai string supaya contohnya mandiri.
+
+```js
+const source = `
+test('adds items', () => {
+  const cart = new Cart();
+  cart.add('Gayo', 90000);
+});
+
+test('totals the cart', () => {
+  const cart = new Cart();
+  cart.add('Gayo', 90000);
+  assert.equal(cart.total, 90000);
+});
+
+test.skip('applies discount', () => {
+  assert.equal(discount(100000), 90000);
+});
+
+test('returns something', () => {
+  assert.ok(discount(100000));
+});
+`;
+
+const blocks = source.split(/\n(?=test[.(])/).map((b) => b.trim()).filter(Boolean);
+
+for (const block of blocks) {
+  const name = block.match(/test(?:\.\w+)?\('([^']+)'/)[1];
+  const problems = [];
+  if (/^test\.(skip|todo)/.test(block)) problems.push('skipped');
+  if (!/assert\./.test(block)) problems.push('no assertion');
+  const loose = block.match(/assert\.ok\((.*)\);/);
+  if (loose && !/[=<>]/.test(loose[1])) problems.push('loose assertion');
+  console.log(problems.length ? `CHECK  ${name}: ${problems.join(', ')}` : `ok     ${name}`);
+}
+```
+
+```text
+CHECK  adds items: no assertion
+ok     totals the cart
+CHECK  applies discount: skipped
+CHECK  returns something: loose assertion
+```
+
+Dari empat tes, tiga ditandai. Tes pertama memanggil `add` tapi nggak memeriksa apa pun. Tes ketiga di-skip, jadi perilakunya sama sekali nggak dijaga. Tes keempat hanya memeriksa bahwa hasilnya "ada". Tes kedua contoh yang baik: ia memeriksa total dengan nilai yang jelas.
+
+## Menjadikannya kebiasaan
+
+Jalankan pemeriksaan semacam ini di CI, atau minta agent menjalankannya sebelum melapor selesai. Tambahkan aturan di file instruksi proyek, misalnya "setiap tes harus punya assertion yang memeriksa nilai, dan jangan men-skip tes tanpa izin". Aturan tertulis memberi agent batas yang jelas dan memberimu alasan menolak pekerjaan yang melanggarnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Jalankan `git diff -U0 -- "*.test.*"` dan cari baris yang dihapus atau yang bertambah `.skip`, `.todo`, atau `only`. Satu `test.only` yang tertinggal membuat runner mengabaikan tes lain, dan hasil hijau jadi menyesatkan.
+</Aside>
+
+## Ringkasan
+
+- Jumlah tes yang banyak belum berarti tes yang berguna.
+- Tinjau lima hal: assertion, nama, kasus tepi, hasil versus tiruan, dan tes yang di-skip atau dilonggarkan.
+- Pindai teks tes untuk menandai tes tanpa assertion dan assertion longgar.
+- Tulis aturan tes di file instruksi proyek supaya agent punya batas yang jelas.

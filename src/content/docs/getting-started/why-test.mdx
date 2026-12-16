@@ -1,0 +1,70 @@
+---
+title: Kenapa Menulis Tes
+description: Perbedaan mengecek kode dengan mata dan dengan tes otomatis, kenapa tes jadi makin penting saat kode ditulis AI agent, dan assertion paling sederhana.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kamu menulis fungsi, menjalankannya sekali dengan satu input, hasilnya masuk akal, lalu lanjut. Itu pengujian juga, tapi hasilnya hilang begitu terminal ditutup. Tes otomatis menyimpan pemeriksaan itu supaya bisa diulang kapan saja.
+
+## Dari mengecek manual ke assertion
+
+Bayangkan fungsi yang menghitung ongkos kirim: gratis kalau belanja minimal 150 ribu, selain itu 15 ribu. Cara manual ialah memanggilnya lewat `console.log` dan membandingkan hasilnya di kepala. Cara otomatis ialah menulis harapanmu sebagai kode. Fungsi `assert` dari Node melempar error kalau harapannya meleset dan diam kalau benar.
+
+```js
+import assert from 'node:assert/strict';
+
+function shippingCost(subtotal) {
+  return subtotal >= 150000 ? 0 : 15000;
+}
+
+assert.equal(shippingCost(200000), 0);
+assert.equal(shippingCost(50000), 15000);
+console.log('all checks passed');
+```
+
+```text
+all checks passed
+```
+
+Kalau salah satu harapan meleset, program berhenti dengan pesan yang menunjukkan nilai yang diharapkan dan nilai yang didapat. Kamu nggak perlu membaca output dan menilai sendiri, komputer yang menilai.
+
+## Batas yang sering terlewat
+
+Perhatikan bahwa dua pemeriksaan di atas belum menyentuh tepi: apa yang terjadi tepat di 150000? Operator `>=` memutuskan batas itu masuk gratis. Satu karakter yang salah, `>` bukan `>=`, mengubah perilaku untuk semua pelanggan yang belanja tepat segitu. Tes yang baik memeriksa nilai di sekitar batas, bukan hanya nilai yang jauh di kiri dan kanan.
+
+```js
+import assert from 'node:assert/strict';
+
+function shippingCost(subtotal) {
+  return subtotal >= 150000 ? 0 : 15000;
+}
+
+for (const [subtotal, expected] of [[149999, 15000], [150000, 0], [150001, 0]]) {
+  assert.equal(shippingCost(subtotal), expected);
+}
+console.log('boundary checks passed');
+```
+
+```text
+boundary checks passed
+```
+
+## Tes dan agent
+
+Saat AI agent menulis kode, kamu menerima banyak perubahan dalam waktu singkat. Membaca semuanya baris demi baris nggak realistis, dan agent bisa menulis kode yang tampak benar tapi salah di kasus tepi. Tes menjawab dua kebutuhan sekaligus. Sebagai spesifikasi, tes menjelaskan ke agent apa yang kamu mau dengan contoh yang bisa dijalankan. Sebagai bukti, tes memberi tahu kamu apakah hasil kerjanya memenuhi harapan itu.
+
+Karena itu proyek yang rajin dites jauh lebih nyaman dikerjakan bersama agent. Agent bisa menjalankan tes, melihat yang gagal, dan memperbaiki sendiri, sementara kamu tinggal memeriksa apakah tesnya mewakili kebutuhan yang benar.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Sebelum meminta agent mengubah kode, jalankan tes yang ada dan pastikan semuanya lulus. Dengan begitu, kalau ada yang gagal sesudahnya, kamu tahu itu akibat perubahan agent dan bukan masalah lama.
+</Aside>
+
+## Ringkasan
+
+- Tes otomatis menyimpan pemeriksaan supaya bisa diulang kapan saja.
+- `assert` melempar error saat harapan meleset, jadi komputer yang menilai.
+- Periksa nilai di sekitar batas, bukan hanya nilai yang jauh.
+- Tes menjadi spesifikasi dan bukti saat bekerja bersama AI agent.

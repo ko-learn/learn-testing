@@ -1,0 +1,99 @@
+---
+title: Piramida Tes
+description: Perbedaan tes unit, integrasi, dan end-to-end, kenapa jumlahnya sebaiknya berbentuk piramida, dan contoh tes integrasi terhadap server HTTP lokal.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Nggak semua tes sama. Ada yang memeriksa satu fungsi dalam sekejap, ada yang menjalankan seluruh aplikasi dan butuh beberapa detik. Memilih campuran yang tepat menentukan apakah suite-mu terasa membantu atau menyebalkan.
+
+## Tiga lapis
+
+Tes unit memeriksa satu fungsi atau kelas secara terpisah. Ia cepat, murah, dan menunjuk langsung ke sumber masalah, tapi nggak membuktikan bahwa bagian-bagiannya bekerja sama. Tes integrasi menjalankan beberapa bagian sekaligus, misalnya handler HTTP bersama logika di baliknya. Tes end-to-end menjalankan aplikasi seperti pengguna sungguhan, lewat browser atau klien nyata, dan paling meyakinkan tapi paling lambat dan paling rapuh.
+
+Bentuk piramida berarti banyak tes unit di dasar, lebih sedikit tes integrasi di tengah, dan segelintir tes end-to-end di puncak. Kalau terbalik, suite jadi lambat dan sering merah karena hal sepele seperti elemen yang berpindah tempat. Kamu juga jadi malas menjalankannya.
+
+## Tes integrasi dengan server lokal
+
+Contoh berikut menguji API kecil: satu endpoint yang mengembalikan harga produk. Server dinyalakan di port lokal sebelum tes dan dimatikan sesudahnya, lalu tes memanggilnya dengan `fetch` seperti klien sungguhan. Nggak ada tiruan di sini, jadi yang diuji ialah routing, status code, dan format JSON sekaligus.
+
+```js title="api.js"
+import http from 'node:http';
+
+const prices = { gayo: 90000, toraja: 110000 };
+
+export function createServer() {
+  return http.createServer((req, res) => {
+    const name = new URL(req.url, 'http://x').pathname.replace('/price/', '');
+    if (name in prices) {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ name, price: prices[name] }));
+    } else {
+      res.writeHead(404, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: 'not found' }));
+    }
+  });
+}
+```
+
+```js title="api.test.js"
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from './api.js';
+
+describe('GET /price/:name', () => {
+  const server = createServer();
+  before(() => new Promise((resolve) => server.listen(7001, '127.0.0.1', resolve)));
+  after(() => new Promise((resolve) => server.close(resolve)));
+
+  it('returns the price of a known product', async () => {
+    const res = await fetch('http://127.0.0.1:7001/price/gayo');
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { name: 'gayo', price: 90000 });
+  });
+
+  it('returns 404 for an unknown product', async () => {
+    const res = await fetch('http://127.0.0.1:7001/price/unknown');
+    assert.equal(res.status, 404);
+    assert.deepEqual(await res.json(), { error: 'not found' });
+  });
+});
+```
+
+```bash
+echo '{"type":"module"}' > package.json
+node --test --test-reporter=spec api.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+▶ GET /price/:name
+  ✔ returns the price of a known product
+  ✔ returns 404 for an unknown product
+✔ GET /price/:name
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+Perhatikan `before` dan `after`. Server dinyalakan sekali untuk seluruh grup dan selalu dimatikan sesudahnya. Kalau server dibiarkan menyala, proses tes nggak pernah selesai.
+
+## Memilih lapisan yang tepat
+
+Mulai dari pertanyaan: di mana bug ini paling mungkin bersembunyi? Aturan bisnis seperti perhitungan diskon cocok untuk tes unit. Kontrak antar bagian, seperti bentuk respons API, cocok untuk tes integrasi. Alur penting yang menyentuh semuanya, seperti mendaftar lalu login, cukup satu atau dua tes end-to-end.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent menambah fitur, minta tes di lapisan yang paling murah yang masih membuktikan perilakunya. Hitung hasilnya: kalau semua tes baru berupa end-to-end padahal logikanya sederhana, suite-mu akan melambat tanpa alasan.
+</Aside>
+
+## Ringkasan
+
+- Tes unit cepat dan terarah, integrasi menguji kerja sama, end-to-end paling meyakinkan tapi paling rapuh.
+- Banyak tes unit, lebih sedikit integrasi, dan segelintir end-to-end.
+- Nyalakan server di `before` dan matikan di `after`.
+- Pilih lapisan berdasarkan di mana bug paling mungkin bersembunyi.

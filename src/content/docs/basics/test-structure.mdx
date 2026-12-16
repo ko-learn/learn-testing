@@ -1,0 +1,97 @@
+---
+title: Susunan Tes yang Rapi
+description: Pola arrange, act, assert, satu perilaku per tes, pengelompokan dengan describe, dan persiapan bersama lewat beforeEach.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Tes yang sulit dibaca akan diabaikan, lalu dihapus, atau dibiarkan rusak. Susunan yang rapi membuat tes berfungsi sebagai dokumentasi: orang baru membacanya dan paham apa yang diharapkan dari kodenya.
+
+## Arrange, act, assert
+
+Hampir semua tes yang bagus punya tiga bagian. Arrange menyiapkan data dan kondisi awal. Act memanggil kode yang diuji, idealnya satu kali. Assert memeriksa hasilnya. Pisahkan ketiganya dengan baris kosong supaya mata langsung menangkap strukturnya. Tes juga sebaiknya menguji satu perilaku. Kalau satu tes memuat lima assertion tentang lima hal berbeda, saat gagal kamu nggak tahu bagian mana yang rusak.
+
+Contoh berikut menguji keranjang belanja kecil. Perhatikan nama tesnya yang membaca seperti kalimat: "menjumlahkan harga kali jumlah ke total" langsung memberi tahu perilakunya, tanpa perlu membuka isi tes. Kalau suatu hari tes ini merah di CI, nama itu saja sudah menunjuk bagian yang rusak.
+
+```js title="cart.js"
+export class Cart {
+  #items = [];
+  add(name, price, qty = 1) {
+    this.#items.push({ name, price, qty });
+  }
+  get total() {
+    return this.#items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  }
+  get count() {
+    return this.#items.reduce((sum, item) => sum + item.qty, 0);
+  }
+}
+```
+
+```js title="cart.test.js"
+import { describe, it, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { Cart } from './cart.js';
+
+describe('Cart', () => {
+  let cart;
+  beforeEach(() => {
+    cart = new Cart();
+  });
+
+  it('starts empty', () => {
+    assert.equal(cart.count, 0);
+    assert.equal(cart.total, 0);
+  });
+
+  it('adds the price times the quantity to the total', () => {
+    cart.add('Gayo 250g', 90000, 2);
+    assert.equal(cart.total, 180000);
+  });
+
+  it('counts all units across items', () => {
+    cart.add('Gayo 250g', 90000, 2);
+    cart.add('Filter V60', 45000);
+    assert.equal(cart.count, 3);
+  });
+});
+```
+
+```bash
+echo '{"type":"module"}' > package.json
+node --test --test-reporter=spec cart.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+▶ Cart
+  ✔ starts empty
+  ✔ adds the price times the quantity to the total
+  ✔ counts all units across items
+✔ Cart
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+## describe dan beforeEach
+
+`describe` mengelompokkan tes yang berkaitan dan memberi hasil yang berlekuk rapi. `beforeEach` berjalan sebelum setiap tes di dalam grup, sehingga setiap tes mulai dengan keranjang baru. Itu penting: tes yang berbagi keadaan bisa saling memengaruhi, dan hasilnya bergantung pada urutan. Tes yang lulus sendirian tapi gagal bersama tes lain biasanya tanda keadaan yang bocor.
+
+Biasakan juga menulis data tes yang kecil dan sengaja. Angka seperti 90000 dan 45000 membuat hasil gampang dihitung di kepala. Hindari data acak, karena tes yang kadang lulus dan kadang gagal lebih buruk daripada nggak ada tes sama sekali, karena tim akhirnya belajar mengabaikan tes yang merah. Kalau kamu perlu data yang bervariasi, pakai daftar tetap dan jalankan tes yang sama untuk tiap elemennya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat meninjau tes buatan agent, baca nama tesnya saja lebih dulu. Kalau namanya nggak menjelaskan perilaku, seperti `test1` atau `works correctly`, minta ditulis ulang. Nama yang kabur biasanya tanda tesnya juga kabur.
+</Aside>
+
+## Ringkasan
+
+- Susun tes dalam tiga bagian: arrange, act, assert.
+- Satu tes menguji satu perilaku, dengan nama yang terbaca seperti kalimat.
+- Kelompokkan dengan `describe` dan siapkan keadaan baru di `beforeEach`.
+- Hindari data acak dan keadaan yang dibagi antar tes.

@@ -1,0 +1,90 @@
+---
+title: Menjalankan Tes di GitHub Actions
+description: Cara membuat workflow GitHub Actions yang menjalankan tes di setiap push dan pull request, plus script npm test dan penemuan file tes otomatis.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Tes yang hanya dijalankan kalau kamu ingat akan dilupakan. Continuous integration, atau CI, menjalankan tes otomatis di setiap perubahan. Dengan begitu kode yang merusak tes nggak bisa lolos diam-diam, termasuk kode dari AI agent.
+
+## Menyiapkan perintah tes
+
+Langkah pertama ialah satu perintah yang menjalankan semua tes. Konvensinya `npm test`, yang membaca skrip `test` di `package.json`. Runner Node menemukan file bernama `*.test.js` atau `*.test.mjs` sendiri, jadi kamu cukup menulis `node --test`. Contoh berikut membuat dua file tes di folder berbeda dan menjalankan semuanya tanpa menyebut satu pun namanya.
+
+```bash
+mkdir -p src
+echo '{"type":"module","scripts":{"test":"node --test"}}' > package.json
+cat > src/math.js <<'EOF'
+export const double = (n) => n * 2;
+EOF
+cat > src/math.test.js <<'EOF'
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { double } from './math.js';
+test('doubles', () => assert.equal(double(4), 8));
+EOF
+cat > greeting.test.js <<'EOF'
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+test('greets', () => assert.equal(`Hi ${'Sari'}`, 'Hi Sari'));
+EOF
+node --test --test-reporter=spec | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+✔ greets
+✔ doubles
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+Exit code dari `node --test` yang dipakai CI: 0 untuk hijau, bukan nol untuk merah.
+
+## File workflow
+
+Workflow GitHub Actions ditulis dalam YAML dan disimpan di `.github/workflows/`. Isinya menjawab tiga pertanyaan: kapan jalan, di mesin apa, dan langkah apa saja. Contoh ini menjalankan tes di setiap push ke cabang `main` dan setiap pull request. Blok ini ditandai sebagai contoh karena hanya berjalan di server GitHub.
+
+```yaml title="GitHub Actions"
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+```
+
+Langkah `npm ci` memasang dependensi persis sesuai `package-lock.json`, jadi hasilnya sama di semua mesin. Setelah workflow ada di repo, setiap pull request menampilkan tanda centang hijau atau silang merah di GitHub. Kamu bisa menjadikannya syarat merge lewat branch protection.
+
+## Menjaga CI tetap berguna
+
+CI hanya berguna kalau dipercaya. Tes yang kadang merah tanpa sebab, atau suite yang butuh dua puluh menit, akan diabaikan. Jaga supaya cepat dan stabil: pisahkan tes lambat ke workflow terpisah, dan perbaiki tes flaky secepatnya, bukan sekadar menjalankan ulang sampai hijau.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent membuat pull request, jangan hanya lihat ringkasannya. Buka tab Checks dan pastikan workflow benar-benar berjalan dan lulus. Waspadai perubahan pada file di `.github/workflows/`, karena agent yang melonggarkan CI supaya lulus itu masalah yang sulit terlihat.
+</Aside>
+
+## Ringkasan
+
+- CI menjalankan tes otomatis di setiap push dan pull request.
+- `node --test` menemukan file `*.test.js` sendiri dan mengembalikan exit code untuk CI.
+- Workflow YAML menentukan kapan jalan, di mesin apa, dan langkahnya.
+- Jaga CI cepat dan stabil, dan tinjau perubahan pada file workflow.

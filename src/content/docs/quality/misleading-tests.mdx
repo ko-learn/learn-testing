@@ -1,0 +1,69 @@
+---
+title: Tes yang Menyesatkan
+description: Pola tes yang lulus padahal nggak membuktikan apa pun, dan mutation testing sederhana untuk memeriksa apakah tes benar-benar bisa menangkap kode yang rusak.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Tes yang hijau bisa berbohong. Ada tes yang lulus karena benar-benar memeriksa perilaku, dan ada yang lulus karena nggak memeriksa apa pun. Dari luar keduanya tampak sama, padahal nilainya jauh berbeda.
+
+## Pola tes yang lulus tanpa bukti
+
+Beberapa pola muncul berulang, terutama di tes yang ditulis tergesa-gesa atau oleh agent. Tes tanpa assertion hanya memanggil fungsi dan berharap nggak meledak. Tautologi membandingkan hasil dengan dirinya sendiri, misalnya `assert.equal(total(x), total(x))`. Tes yang memeriksa mock hanya membuktikan bahwa tiruan dipanggil, bukan bahwa hasilnya benar. Lalu ada assertion yang terlalu longgar, seperti `assert.ok(result)`, yang lolos untuk hampir semua nilai.
+
+Semua pola itu punya akibat sama: kode bisa rusak total dan tes tetap hijau. Cara paling jujur untuk menangkapnya bukan membaca tes, tapi mencoba merusak kodenya.
+
+## Mutation testing sederhana
+
+Idenya: ubah kode sedikit, misalnya mengganti `>=` dengan `>`, lalu jalankan tes. Kalau tesnya benar-benar menjaga perilaku, ia harus gagal. Kode yang diubah disebut mutan. Mutan yang membuat tes gagal dianggap terbunuh, dan mutan yang lolos menunjukkan celah.
+
+Skrip di bawah membuat versi benar dan dua mutan dari fungsi diskon, lalu menjalankan dua rangkaian tes terhadap semuanya. Rangkaian lemah hanya memeriksa bahwa hasilnya ada. Rangkaian kuat memeriksa nilai di sekitar batas.
+
+```js
+const original = (total) => (total >= 100000 ? total * 0.9 : total);
+const mutants = {
+  'changed >= to >': (total) => (total > 100000 ? total * 0.9 : total),
+  'changed 0.9 to 0.8': (total) => (total >= 100000 ? total * 0.8 : total),
+};
+
+const weakSuite = (fn) => fn(200000) !== undefined && fn(50000) !== undefined;
+const strongSuite = (fn) => fn(200000) === 180000 && fn(50000) === 50000 && fn(100000) === 90000;
+
+function report(name, suite) {
+  console.log(`${name}: original ${suite(original) ? 'passes' : 'FAILS'}`);
+  for (const [label, mutant] of Object.entries(mutants)) {
+    console.log(`  ${label}: ${suite(mutant) ? 'survived (gap!)' : 'killed'}`);
+  }
+}
+
+report('weak suite', weakSuite);
+report('strong suite', strongSuite);
+```
+
+```text
+weak suite: original passes
+  changed >= to >: survived (gap!)
+  changed 0.9 to 0.8: survived (gap!)
+strong suite: original passes
+  changed >= to >: killed
+  changed 0.9 to 0.8: killed
+```
+
+Rangkaian lemah meloloskan kedua mutan, jadi tes yang tampak hijau itu nggak menjaga apa-apa. Rangkaian kuat membunuh keduanya, terutama berkat nilai tepat di batas 100000. Alat mutation testing sungguhan mengotomatiskan proses ini di seluruh kodebase, tapi kamu bisa meniru idenya secara manual kapan saja.
+
+## Mutasi manual saat meninjau
+
+Kamu nggak perlu alat khusus. Saat meninjau tes buatan agent, pilih satu fungsi penting, ubah satu operator atau konstanta di kodenya, lalu jalankan `node --test`. Kalau tesnya tetap hijau, kamu menemukan celah dalam satu menit. Kembalikan perubahan dengan `git checkout` atau `git restore` setelahnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Setelah agent menulis tes untuk fungsi baru, rusakkan fungsinya dengan sengaja: balikkan satu kondisi atau ubah satu angka. Tes yang bagus harus merah. Kalau tetap hijau, minta agent menambah assertion yang memeriksa nilai tepat, bukan sekadar kehadiran hasil.
+</Aside>
+
+## Ringkasan
+
+- Tes hijau belum tentu membuktikan perilaku.
+- Waspadai tes tanpa assertion, tautologi, tes yang hanya memeriksa mock, dan assertion yang longgar.
+- Mutation testing mengubah kode sedikit dan memeriksa apakah tes gagal.
+- Mutasi manual satu operator sudah cukup untuk menguji tes buatan agent.

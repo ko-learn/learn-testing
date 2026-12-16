@@ -1,0 +1,84 @@
+---
+title: Tes Pertama dengan node:test
+description: Menulis dan menjalankan tes pertama dengan test runner bawaan Node.js, membaca hasilnya, dan menjalankan semua tes dengan satu perintah.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Node.js sudah membawa test runner sendiri, jadi kamu nggak perlu memasang library apa pun untuk mulai. Modulnya bernama `node:test`, dan semua contoh di situs ini memakainya.
+
+## File tes pertama
+
+Tes ditulis dengan fungsi `test`, yang menerima nama dan fungsi berisi pemeriksaan. Nama yang baik menjelaskan perilaku, bukan nama fungsi: "gratis ongkir saat belanja 150 ribu", bukan "tes shippingCost". Biasakan menaruh kode yang dites di file terpisah dan mengimpornya, seperti yang kamu lakukan di aplikasi sungguhan.
+
+```js title="shipping.js"
+export function shippingCost(subtotal) {
+  return subtotal >= 150000 ? 0 : 15000;
+}
+```
+
+```js title="shipping.test.js"
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { shippingCost } from './shipping.js';
+
+test('shipping is free from 150000', () => {
+  assert.equal(shippingCost(150000), 0);
+});
+
+test('shipping costs 15000 below the threshold', () => {
+  assert.equal(shippingCost(149999), 15000);
+});
+```
+
+## Menjalankan dan membaca hasilnya
+
+Jalankan dengan `node --test`. Runner mencari file bernama `*.test.js` dan sejenisnya, menjalankan semuanya, lalu melaporkan hasilnya. Perintah di bawah juga membuang angka durasi dari output dengan `sed`, supaya hasilnya sama setiap kali dijalankan. Di terminalmu angka durasi akan tetap muncul.
+
+```bash
+echo '{"type":"module"}' > package.json
+node --test --test-reporter=spec shipping.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+✔ shipping is free from 150000
+✔ shipping costs 15000 below the threshold
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+Tanda centang berarti tes lulus. Ringkasan di bawahnya menghitung jumlah tes, yang lulus, dan yang gagal. Exit code perintahnya 0 kalau semua lulus dan 1 kalau ada yang gagal, dan itulah yang dipakai CI untuk menandai build merah atau hijau.
+
+## Kalau ada yang gagal
+
+Tes yang gagal menampilkan nilai yang diharapkan dan nilai yang didapat, plus baris kode yang memicunya. Contoh berikut sengaja mengubah batas jadi `>`, dan tes pertama langsung menangkapnya. Outputnya diringkas di sini karena stack trace berisi path komputermu.
+
+```text title="Output"
+✖ shipping is free from 150000
+  AssertionError: Expected values to be strictly equal:
+  15000 !== 0
+✔ shipping costs 15000 below the threshold
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+```
+
+Biasakan membaca dua angka itu dari atas, sebelum baris stack trace yang panjang: nilai yang didapat dan nilai yang diharapkan. Dari situ biasanya kamu langsung tahu apakah kodenya yang salah atau tesnya yang salah.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Minta agent menjalankan `node --test` setelah setiap perubahan dan menempelkan ringkasan hasilnya. Lebih baik lagi, jalankan sendiri dan lihat angka `pass` dan `fail`. Jumlah tes yang tiba-tiba berkurang biasanya tanda ada tes yang dihapus atau di-skip supaya hasilnya hijau.
+</Aside>
+
+## Ringkasan
+
+- `node:test` bawaan Node.js, jadi nggak perlu library tambahan.
+- Beri nama tes dengan perilaku yang diharapkan.
+- `node --test` menemukan dan menjalankan file `*.test.js`.
+- Exit code 1 berarti ada tes yang gagal, dan itu yang dibaca CI.

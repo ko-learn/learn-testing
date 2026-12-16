@@ -1,0 +1,112 @@
+---
+title: Test Double
+description: Mengganti dependensi nyata seperti pengirim email dengan stub, spy, dan fake supaya tes cepat, deterministik, dan nggak punya efek samping.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kode yang kamu tes jarang berdiri sendiri. Ia mengirim email, membaca database, atau memanggil API pihak ketiga. Kamu nggak mau tesnya benar-benar mengirim email ke pelanggan. Test double ialah pengganti dependensi itu selama pengujian.
+
+## Memasukkan dependensi lewat parameter
+
+Syarat pertama ialah kodenya bisa menerima penggantinya. Cara paling sederhana: terima dependensi sebagai parameter, bukan memanggilnya langsung dari dalam fungsi. Fungsi di bawah memeriksa stok dan memanggil `notify` kalau stoknya menipis. Ia nggak peduli apakah `notify` mengirim email, pesan chat, atau cuma mencatat.
+
+```js title="stock.js"
+export function checkStock(item, quantity, notify) {
+  if (quantity < 5) {
+    notify(`Low stock: ${item} (${quantity} left)`);
+    return 'low';
+  }
+  return 'ok';
+}
+```
+
+## Spy dan stub dengan mock.fn
+
+`mock.fn()` membuat fungsi tiruan yang mencatat setiap panggilannya. Fungsi seperti ini disebut spy, karena kamu bisa mengintip berapa kali ia dipanggil dan dengan argumen apa. Kalau kamu memberinya implementasi, misalnya selalu mengembalikan nilai tertentu, ia jadi stub. Tes di bawah memastikan notifikasi terkirim satu kali dengan pesan yang benar saat stok menipis, dan nggak terkirim sama sekali saat stok cukup. Pemeriksaan kedua sering terlupakan, padahal sama pentingnya.
+
+```js title="stock.test.js"
+import { describe, it, mock } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkStock } from './stock.js';
+
+describe('checkStock', () => {
+  it('notifies once when the quantity is below 5', () => {
+    const notify = mock.fn();
+    assert.equal(checkStock('Gayo', 3, notify), 'low');
+    assert.equal(notify.mock.callCount(), 1);
+    assert.deepEqual(notify.mock.calls[0].arguments, ['Low stock: Gayo (3 left)']);
+  });
+
+  it('stays quiet when the stock is enough', () => {
+    const notify = mock.fn();
+    assert.equal(checkStock('Gayo', 20, notify), 'ok');
+    assert.equal(notify.mock.callCount(), 0);
+  });
+});
+```
+
+```bash
+echo '{"type":"module"}' > package.json
+node --test --test-reporter=spec stock.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+▶ checkStock
+  ✔ notifies once when the quantity is below 5
+  ✔ stays quiet when the stock is enough
+✔ checkStock
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+## Fake: versi sederhana yang bekerja
+
+Jenis ketiga ialah fake, yaitu implementasi nyata yang disederhanakan. Contohnya penyimpanan data di memori sebagai pengganti database. Fake berguna kalau dependensinya punya perilaku yang perlu ikut diuji, misalnya menyimpan lalu membaca kembali.
+
+```js
+class FakeUserStore {
+  #users = new Map();
+  save(user) { this.#users.set(user.id, user); }
+  find(id) { return this.#users.get(id) ?? null; }
+}
+
+function rename(store, id, name) {
+  const user = store.find(id);
+  if (!user) return false;
+  store.save({ ...user, name });
+  return true;
+}
+
+const store = new FakeUserStore();
+store.save({ id: 1, name: 'Sari' });
+console.log(rename(store, 1, 'Sari W.'), store.find(1));
+console.log(rename(store, 99, 'Nobody'));
+```
+
+```text
+true { id: 1, name: 'Sari W.' }
+false
+```
+
+## Jangan berlebihan
+
+Tes yang memalsukan semuanya akhirnya hanya menguji bahwa kodenya memanggil tiruan sesuai skenario yang ditulis sendiri. Itu rapuh: refactor kecil yang nggak mengubah perilaku pun bisa membuat tesnya merah. Palsukan hanya batas ke dunia luar seperti jaringan, waktu, dan disk. Logika milikmu sendiri sebaiknya dijalankan sungguhan.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent senang membuat mock untuk apa saja. Saat meninjau, tanyakan apakah tes itu masih berarti kalau semua tiruannya dihapus. Kalau satu-satunya yang diperiksa ialah "fungsi tiruan dipanggil", tes itu nggak membuktikan perilaku yang berguna.
+</Aside>
+
+## Ringkasan
+
+- Terima dependensi lewat parameter supaya mudah diganti saat tes.
+- Spy mencatat panggilan, stub mengembalikan nilai tetap, fake ialah implementasi sederhana.
+- Periksa juga bahwa sesuatu nggak dipanggil, bukan hanya bahwa ia dipanggil.
+- Palsukan batas ke dunia luar saja, jangan logika milikmu sendiri.

@@ -1,0 +1,98 @@
+---
+title: Coverage
+description: Membaca laporan coverage bawaan Node.js, kenapa line coverage 100 persen belum berarti semua cabang teruji, dan cara memakai angka coverage dengan bijak.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Coverage mengukur bagian kode mana yang dijalankan saat tes berlangsung. Angkanya menggoda untuk dikejar, tapi artinya sering disalahpahami. Coverage memberi tahu apa yang belum disentuh tes, bukan apa yang sudah terbukti benar.
+
+## Membaca laporan
+
+Node.js bisa menghasilkan laporan coverage dengan flag `--experimental-test-coverage`. Fungsi di bawah mengubah skor jadi nilai huruf. Dua tesnya hanya memeriksa nilai tertinggi dan terendah.
+
+```js title="grade.js"
+export function grade(score) {
+  if (score >= 80) return 'A';
+  if (score >= 60) return 'B';
+  return 'C';
+}
+```
+
+```js title="grade.test.js"
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { grade } from './grade.js';
+
+test('90 is an A', () => assert.equal(grade(90), 'A'));
+test('10 is a C', () => assert.equal(grade(10), 'C'));
+```
+
+```bash
+echo '{"type":"module"}' > package.json
+node --test --test-reporter=spec --experimental-test-coverage grade.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+```
+
+```text
+✔ 90 is an A
+✔ 10 is a C
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ grade.js  | 100.00 |    80.00 |  100.00 |
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |    80.00 |  100.00 |
+ℹ ----------------------------------------------------------
+ℹ end of coverage report
+```
+
+## Line 100 persen, tapi ada yang bolong
+
+Lihat kolom `line %`: 100 persen, seolah semua baris sudah teruji. Tapi kolom `branch %` hanya 80. Alasannya, baris `if (score >= 60) return 'B';` dihitung sudah dijalankan karena kondisinya dievaluasi, padahal nilai B nggak pernah dikembalikan. Kalau kamu salah menulis `return 'B'` jadi `return 'D'`, semua tes tetap hijau.
+
+Karena itu perhatikan branch coverage, bukan hanya line coverage. Branch coverage menghitung setiap jalur keputusan: kondisi benar dan kondisi salah. Menambah satu tes menutup celahnya.
+
+```js title="grade-b.test.js"
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { grade } from './grade.js';
+
+test('90 is an A', () => assert.equal(grade(90), 'A'));
+test('70 is a B', () => assert.equal(grade(70), 'B'));
+test('10 is a C', () => assert.equal(grade(10), 'C'));
+```
+
+```bash
+node --test --test-reporter=spec --experimental-test-coverage grade-b.test.js | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d' | grep 'grade.js'
+```
+
+```text
+ℹ grade.js  | 100.00 |   100.00 |  100.00 |
+```
+
+Sekarang semua kolom penuh. Perhatikan juga bahwa 100 persen belum menjamin tesnya bagus. Tes tanpa assertion pun menaikkan coverage, karena kodenya tetap dijalankan. Bab berikutnya membahas masalah itu.
+
+## Memakai angka dengan bijak
+
+Pakai coverage sebagai peta, bukan target. Kolom `uncovered lines` menunjukkan bagian yang sama sekali belum disentuh, dan itu tempat yang layak dilihat. Menetapkan syarat "coverage minimal 90 persen" di CI sering mendorong orang, dan agent, menulis tes asal-asalan demi angka. Lebih baik tetapkan bahwa coverage nggak boleh turun dari angka sebelumnya, dan tinjau tes baru dengan mata.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent melaporkan coverage naik, buka tesnya. Cari tes yang memanggil fungsi tanpa assertion atau yang hanya memeriksa bahwa hasilnya "ada". Coverage yang naik tanpa assertion bermakna cuma menambah angka.
+</Aside>
+
+## Ringkasan
+
+- Coverage mengukur kode yang dijalankan, bukan kode yang terbukti benar.
+- Line coverage bisa 100 persen sementara cabang belum teruji, jadi lihat branch coverage.
+- Tes tanpa assertion tetap menaikkan coverage.
+- Pakai coverage sebagai peta area yang belum tersentuh, bukan sebagai target angka.
