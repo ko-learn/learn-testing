@@ -65,6 +65,8 @@ Tiga pemeriksaan, nol menunggu, dan hasilnya selalu sama, termasuk batas persis 
 
 Kalau sebuah tes dicurigai flaky, jalankan puluhan kali berturut-turut untuk memastikan, lalu jalankan sendirian dan bersama tes lain. Kalau lulus sendirian tapi gagal bersama, penyebabnya keadaan bersama atau urutan. Kalau gagal sendirian sesekali, penyebabnya waktu atau acak.
 
+![Langkah memburu tes flaky](../../../assets/diagrams/flaky-hunt.svg)
+
 ## Jangan hanya mengulang
 
 Banyak pipeline punya opsi mengulang tes yang gagal sampai hijau. Itu boleh sebagai tambalan sementara, tapi berbahaya sebagai kebijakan: bug asli yang muncul sesekali ikut tersembunyi. Kalau tim memakai ulang otomatis, catat tiap tes yang pernah diulang dan jadwalkan perbaikannya. Tes yang flaky terlalu lama sebaiknya dikarantina atau dihapus, bukan dibiarkan merusak kepercayaan.

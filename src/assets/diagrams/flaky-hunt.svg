@@ -1,0 +1,57 @@
+<svg width="1077pt" height="665pt"
+ viewBox="0.00 0.00 1077.00 665.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 636.66)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="509.74" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Sendirian lulus, bersama gagal: keadaan bersama</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M154.57,-378.73C154.57,-378.73 12.39,-378.73 12.39,-378.73 6.39,-378.73 0.39,-372.73 0.39,-366.73 0.39,-366.73 0.39,-275.53 0.39,-275.53 0.39,-269.53 6.39,-263.53 12.39,-263.53 12.39,-263.53 154.57,-263.53 154.57,-263.53 160.57,-263.53 166.57,-269.53 166.57,-275.53 166.57,-275.53 166.57,-366.73 166.57,-366.73 166.57,-372.73 160.57,-378.73 154.57,-378.73"/>
+<text xml:space="preserve" text-anchor="middle" x="83.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Tes gagal</text>
+<text xml:space="preserve" text-anchor="middle" x="83.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sesekali</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M369.09,-378.73C369.09,-378.73 231.88,-378.73 231.88,-378.73 225.88,-378.73 219.88,-372.73 219.88,-366.73 219.88,-366.73 219.88,-275.53 219.88,-275.53 219.88,-269.53 225.88,-263.53 231.88,-263.53 231.88,-263.53 369.09,-263.53 369.09,-263.53 375.09,-263.53 381.09,-269.53 381.09,-275.53 381.09,-275.53 381.09,-366.73 381.09,-366.73 381.09,-372.73 375.09,-378.73 369.09,-378.73"/>
+<text xml:space="preserve" text-anchor="middle" x="300.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Ulang 50</text>
+<text xml:space="preserve" text-anchor="middle" x="300.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">kali</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M167.92,-321.13C179.1,-321.13 190.65,-321.13 202.04,-321.13"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="202.03,-325.33 214.03,-321.13 202.03,-316.93 202.03,-325.33"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M583.67,-378.73C583.67,-378.73 447.3,-378.73 447.3,-378.73 441.3,-378.73 435.3,-372.73 435.3,-366.73 435.3,-366.73 435.3,-275.53 435.3,-275.53 435.3,-269.53 441.3,-263.53 447.3,-263.53 447.3,-263.53 583.67,-263.53 583.67,-263.53 589.67,-263.53 595.67,-269.53 595.67,-275.53 595.67,-275.53 595.67,-366.73 595.67,-366.73 595.67,-372.73 589.67,-378.73 583.67,-378.73"/>
+<text xml:space="preserve" text-anchor="middle" x="515.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Jalankan</text>
+<text xml:space="preserve" text-anchor="middle" x="515.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sendirian</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M382.31,-321.13C393.83,-321.13 405.78,-321.13 417.56,-321.13"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="417.52,-325.33 429.52,-321.13 417.52,-316.93 417.52,-325.33"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M803.16,-378.73C803.16,-378.73 661.81,-378.73 661.81,-378.73 655.81,-378.73 649.81,-372.73 649.81,-366.73 649.81,-366.73 649.81,-275.53 649.81,-275.53 649.81,-269.53 655.81,-263.53 661.81,-263.53 661.81,-263.53 803.16,-263.53 803.16,-263.53 809.16,-263.53 815.16,-269.53 815.16,-275.53 815.16,-275.53 815.16,-366.73 815.16,-366.73 815.16,-372.73 809.16,-378.73 803.16,-378.73"/>
+<text xml:space="preserve" text-anchor="middle" x="732.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Temukan</text>
+<text xml:space="preserve" text-anchor="middle" x="732.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">penyebab</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M597.15,-321.13C608.57,-321.13 620.42,-321.13 632.14,-321.13"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="632.03,-325.33 644.03,-321.13 632.03,-316.93 632.03,-325.33"/>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M1007.67,-378.73C1007.67,-378.73 881.3,-378.73 881.3,-378.73 875.3,-378.73 869.3,-372.73 869.3,-366.73 869.3,-366.73 869.3,-275.53 869.3,-275.53 869.3,-269.53 875.3,-263.53 881.3,-263.53 881.3,-263.53 1007.67,-263.53 1007.67,-263.53 1013.67,-263.53 1019.67,-269.53 1019.67,-275.53 1019.67,-275.53 1019.67,-366.73 1019.67,-366.73 1019.67,-372.73 1013.67,-378.73 1007.67,-378.73"/>
+<text xml:space="preserve" text-anchor="middle" x="944.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Perbaiki</text>
+<text xml:space="preserve" text-anchor="middle" x="944.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">akar</text>
+</g>
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M816.48,-321.13C828.01,-321.13 839.92,-321.13 851.6,-321.13"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="851.37,-325.33 863.37,-321.13 851.37,-316.93 851.37,-325.33"/>
+</g>
+</g>
+</svg>

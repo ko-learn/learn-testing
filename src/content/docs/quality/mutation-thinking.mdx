@@ -43,6 +43,8 @@ Tes itu hanya memeriksa bahwa hasilnya angka. Kodenya bisa salah sepenuhnya dan 
 
 Mutan ialah salinan kode dengan satu perubahan kecil, seperti `>` menjadi `>=`, atau `0.9` menjadi `1.9`. Tesmu seharusnya gagal pada mutan itu. Kalau tes tetap lulus, mutannya selamat, dan itu bukti ada celah.
 
+![Alur pengujian mutasi](../../../assets/diagrams/mutation-flow.svg)
+
 ```js
 const original = (t) => (t > 100000 ? t * 0.9 : t);
 const mutants = {
