@@ -13,7 +13,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Learn Testing',
-			description: "Learn automated testing in English with node:test: assertions, test doubles, TDD, coverage, misleading tests, and CI, so you can verify code written by AI.",
+			description: "Learn automated testing with node:test: assertions, test doubles, TDD, coverage, misleading tests, and CI, so you can verify code written by AI.",
 			defaultLocale: 'root',
 			locales: { root: { label: 'English', lang: 'en' } },
 			lastUpdated: false,

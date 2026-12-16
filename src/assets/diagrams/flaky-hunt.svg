@@ -1,57 +1,55 @@
-<svg width="1077pt" height="665pt"
- viewBox="0.00 0.00 1077.00 665.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 636.66)">
+<svg width="1194pt" height="731pt"
+ viewBox="0.00 0.00 1194.00 731.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 702.33)">
 <title>G</title>
-<text xml:space="preserve" text-anchor="middle" x="509.74" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Sendirian lulus, bersama gagal: keadaan bersama</text>
+<text xml:space="preserve" text-anchor="middle" x="568.12" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Passes alone, fails together: shared state</text>
 <g id="node1" class="node">
 <title>n0</title>
-<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M154.57,-378.73C154.57,-378.73 12.39,-378.73 12.39,-378.73 6.39,-378.73 0.39,-372.73 0.39,-366.73 0.39,-366.73 0.39,-275.53 0.39,-275.53 0.39,-269.53 6.39,-263.53 12.39,-263.53 12.39,-263.53 154.57,-263.53 154.57,-263.53 160.57,-263.53 166.57,-269.53 166.57,-275.53 166.57,-275.53 166.57,-366.73 166.57,-366.73 166.57,-372.73 160.57,-378.73 154.57,-378.73"/>
-<text xml:space="preserve" text-anchor="middle" x="83.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Tes gagal</text>
-<text xml:space="preserve" text-anchor="middle" x="83.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sesekali</text>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M200.25,-411.57C200.25,-411.57 12.22,-411.57 12.22,-411.57 6.22,-411.57 0.22,-405.57 0.22,-399.57 0.22,-399.57 0.22,-308.37 0.22,-308.37 0.22,-302.37 6.22,-296.37 12.22,-296.37 12.22,-296.37 200.25,-296.37 200.25,-296.37 206.25,-296.37 212.25,-302.37 212.25,-308.37 212.25,-308.37 212.25,-399.57 212.25,-399.57 212.25,-405.57 206.25,-411.57 200.25,-411.57"/>
+<text xml:space="preserve" text-anchor="middle" x="106.23" y="-362.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Test fails</text>
+<text xml:space="preserve" text-anchor="middle" x="106.23" y="-326.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">now and then</text>
 </g>
 <g id="node2" class="node">
 <title>n1</title>
-<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M369.09,-378.73C369.09,-378.73 231.88,-378.73 231.88,-378.73 225.88,-378.73 219.88,-372.73 219.88,-366.73 219.88,-366.73 219.88,-275.53 219.88,-275.53 219.88,-269.53 225.88,-263.53 231.88,-263.53 231.88,-263.53 369.09,-263.53 369.09,-263.53 375.09,-263.53 381.09,-269.53 381.09,-275.53 381.09,-275.53 381.09,-366.73 381.09,-366.73 381.09,-372.73 375.09,-378.73 369.09,-378.73"/>
-<text xml:space="preserve" text-anchor="middle" x="300.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Ulang 50</text>
-<text xml:space="preserve" text-anchor="middle" x="300.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">kali</text>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M424.83,-411.57C424.83,-411.57 277.64,-411.57 277.64,-411.57 271.64,-411.57 265.64,-405.57 265.64,-399.57 265.64,-399.57 265.64,-308.37 265.64,-308.37 265.64,-302.37 271.64,-296.37 277.64,-296.37 277.64,-296.37 424.83,-296.37 424.83,-296.37 430.83,-296.37 436.83,-302.37 436.83,-308.37 436.83,-308.37 436.83,-399.57 436.83,-399.57 436.83,-405.57 430.83,-411.57 424.83,-411.57"/>
+<text xml:space="preserve" text-anchor="middle" x="351.23" y="-362.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Repeat 50</text>
+<text xml:space="preserve" text-anchor="middle" x="351.23" y="-326.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">times</text>
 </g>
 <g id="edge1" class="edge">
 <title>n0&#45;&gt;n1</title>
-<path fill="none" stroke="#369b27" stroke-width="3" d="M167.92,-321.13C179.1,-321.13 190.65,-321.13 202.04,-321.13"/>
-<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="202.03,-325.33 214.03,-321.13 202.03,-316.93 202.03,-325.33"/>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M213.46,-353.97C224.87,-353.97 236.47,-353.97 247.84,-353.97"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="247.74,-358.17 259.74,-353.97 247.74,-349.77 247.74,-358.17"/>
 </g>
 <g id="node3" class="node">
 <title>n2</title>
-<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M583.67,-378.73C583.67,-378.73 447.3,-378.73 447.3,-378.73 441.3,-378.73 435.3,-372.73 435.3,-366.73 435.3,-366.73 435.3,-275.53 435.3,-275.53 435.3,-269.53 441.3,-263.53 447.3,-263.53 447.3,-263.53 583.67,-263.53 583.67,-263.53 589.67,-263.53 595.67,-269.53 595.67,-275.53 595.67,-275.53 595.67,-366.73 595.67,-366.73 595.67,-372.73 589.67,-378.73 583.67,-378.73"/>
-<text xml:space="preserve" text-anchor="middle" x="515.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Jalankan</text>
-<text xml:space="preserve" text-anchor="middle" x="515.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sendirian</text>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M676.76,-393.57C676.76,-393.57 503.71,-393.57 503.71,-393.57 497.71,-393.57 491.71,-387.57 491.71,-381.57 491.71,-381.57 491.71,-326.37 491.71,-326.37 491.71,-320.37 497.71,-314.37 503.71,-314.37 503.71,-314.37 676.76,-314.37 676.76,-314.37 682.76,-314.37 688.76,-320.37 688.76,-326.37 688.76,-326.37 688.76,-381.57 688.76,-381.57 688.76,-387.57 682.76,-393.57 676.76,-393.57"/>
+<text xml:space="preserve" text-anchor="middle" x="590.23" y="-344.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Run it alone</text>
 </g>
 <g id="edge2" class="edge">
 <title>n1&#45;&gt;n2</title>
-<path fill="none" stroke="#369b27" stroke-width="3" d="M382.31,-321.13C393.83,-321.13 405.78,-321.13 417.56,-321.13"/>
-<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="417.52,-325.33 429.52,-321.13 417.52,-316.93 417.52,-325.33"/>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M438.13,-353.97C449.79,-353.97 461.9,-353.97 473.97,-353.97"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="473.81,-358.17 485.81,-353.97 473.81,-349.77 473.81,-358.17"/>
 </g>
 <g id="node4" class="node">
 <title>n3</title>
-<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M803.16,-378.73C803.16,-378.73 661.81,-378.73 661.81,-378.73 655.81,-378.73 649.81,-372.73 649.81,-366.73 649.81,-366.73 649.81,-275.53 649.81,-275.53 649.81,-269.53 655.81,-263.53 661.81,-263.53 661.81,-263.53 803.16,-263.53 803.16,-263.53 809.16,-263.53 815.16,-269.53 815.16,-275.53 815.16,-275.53 815.16,-366.73 815.16,-366.73 815.16,-372.73 809.16,-378.73 803.16,-378.73"/>
-<text xml:space="preserve" text-anchor="middle" x="732.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Temukan</text>
-<text xml:space="preserve" text-anchor="middle" x="732.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">penyebab</text>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M880.02,-411.57C880.02,-411.57 754.45,-411.57 754.45,-411.57 748.45,-411.57 742.45,-405.57 742.45,-399.57 742.45,-399.57 742.45,-308.37 742.45,-308.37 742.45,-302.37 748.45,-296.37 754.45,-296.37 754.45,-296.37 880.02,-296.37 880.02,-296.37 886.02,-296.37 892.02,-302.37 892.02,-308.37 892.02,-308.37 892.02,-399.57 892.02,-399.57 892.02,-405.57 886.02,-411.57 880.02,-411.57"/>
+<text xml:space="preserve" text-anchor="middle" x="817.23" y="-362.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Find the</text>
+<text xml:space="preserve" text-anchor="middle" x="817.23" y="-326.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">cause</text>
 </g>
 <g id="edge3" class="edge">
 <title>n2&#45;&gt;n3</title>
-<path fill="none" stroke="#369b27" stroke-width="3" d="M597.15,-321.13C608.57,-321.13 620.42,-321.13 632.14,-321.13"/>
-<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="632.03,-325.33 644.03,-321.13 632.03,-316.93 632.03,-325.33"/>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M690.25,-353.97C701.73,-353.97 713.41,-353.97 724.79,-353.97"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="724.65,-358.17 736.65,-353.97 724.65,-349.77 724.65,-358.17"/>
 </g>
 <g id="node5" class="node">
 <title>n4</title>
-<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M1007.67,-378.73C1007.67,-378.73 881.3,-378.73 881.3,-378.73 875.3,-378.73 869.3,-372.73 869.3,-366.73 869.3,-366.73 869.3,-275.53 869.3,-275.53 869.3,-269.53 875.3,-263.53 881.3,-263.53 881.3,-263.53 1007.67,-263.53 1007.67,-263.53 1013.67,-263.53 1019.67,-269.53 1019.67,-275.53 1019.67,-275.53 1019.67,-366.73 1019.67,-366.73 1019.67,-372.73 1013.67,-378.73 1007.67,-378.73"/>
-<text xml:space="preserve" text-anchor="middle" x="944.48" y="-330.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Perbaiki</text>
-<text xml:space="preserve" text-anchor="middle" x="944.48" y="-294.13" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">akar</text>
+<path fill="#e5f8e2" stroke="#369b27" stroke-width="3" d="M1124.43,-393.57C1124.43,-393.57 958.03,-393.57 958.03,-393.57 952.03,-393.57 946.03,-387.57 946.03,-381.57 946.03,-381.57 946.03,-326.37 946.03,-326.37 946.03,-320.37 952.03,-314.37 958.03,-314.37 958.03,-314.37 1124.43,-314.37 1124.43,-314.37 1130.43,-314.37 1136.43,-320.37 1136.43,-326.37 1136.43,-326.37 1136.43,-381.57 1136.43,-381.57 1136.43,-387.57 1130.43,-393.57 1124.43,-393.57"/>
+<text xml:space="preserve" text-anchor="middle" x="1041.23" y="-344.97" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Fix the root</text>
 </g>
 <g id="edge4" class="edge">
 <title>n3&#45;&gt;n4</title>
-<path fill="none" stroke="#369b27" stroke-width="3" d="M816.48,-321.13C828.01,-321.13 839.92,-321.13 851.6,-321.13"/>
-<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="851.37,-325.33 863.37,-321.13 851.37,-316.93 851.37,-325.33"/>
+<path fill="none" stroke="#369b27" stroke-width="3" d="M893.39,-353.97C904.72,-353.97 916.61,-353.97 928.51,-353.97"/>
+<polygon fill="#369b27" stroke="#369b27" stroke-width="3" points="928.14,-358.17 940.14,-353.97 928.14,-349.77 928.14,-358.17"/>
 </g>
 </g>
 </svg>
