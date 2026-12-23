@@ -15,7 +15,7 @@ When someone builds a car, they check every screw, then the engine, and at the e
 
 A unit test checks one function or one class by itself. It's fast and cheap, and it shows you exactly where the problem is. But it doesn't prove that the parts work together. An integration test runs several parts at once, for example an HTTP handler with the logic behind it. An end-to-end test uses the app like a real user, with a browser or a real client. It convinces you the most, but it's also the slowest, and it breaks most easily.
 
-Think of a pyramid. There are many unit tests at the bottom, fewer integration tests in the middle, and only a handful of end-to-end tests at the top. If it's upside down, your tests are slow and often red because of small things, like a button that moved. And then you don't want to run them anymore.
+A good mix has the shape of a pyramid. There are many unit tests at the bottom, fewer integration tests in the middle, and only a handful of end-to-end tests at the top. If it's upside down, your tests are slow and often red because of small things, like a button that moved. And then you don't want to run them anymore.
 
 ## An integration test with a local server
 
