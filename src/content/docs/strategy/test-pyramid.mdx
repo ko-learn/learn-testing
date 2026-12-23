@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Not all tests are the same. Some check a single function in an instant, and some run the whole application and take a few seconds. Choosing the right mix decides whether your suite feels helpful or annoying.
+When someone builds a car, they check every screw, then the engine, and at the end, they drive around the block. They don't need a long drive for every screw. Tests aren't all the same either. Some check a single function in no time. Others run the whole app and take a few seconds. If you find the right mix, your tests help you. If you don't, they get on your nerves.
 
 ![Illustration for the chapter The Test Pyramid](../../../assets/chapter-art/strategy-test-pyramid.svg)
 
 ## Three layers
 
-A unit test checks a single function or class in isolation. It is fast, cheap, and points straight at the source of a problem, but it doesn't prove that the parts work together. An integration test runs several parts at once, for example an HTTP handler together with the logic behind it. An end-to-end test runs the application like a real user, through a browser or a real client, and is the most convincing but also the slowest and the most fragile.
+A unit test checks one function or one class by itself. It's fast and cheap, and it shows you exactly where the problem is. But it doesn't prove that the parts work together. An integration test runs several parts at once, for example an HTTP handler with the logic behind it. An end-to-end test uses the app like a real user, with a browser or a real client. It convinces you the most, but it's also the slowest, and it breaks most easily.
 
-A pyramid shape means many unit tests at the base, fewer integration tests in the middle, and a handful of end-to-end tests at the top. If it's upside down, the suite becomes slow and often red over trivial things like an element that moved. You also stop wanting to run it.
+Think of a pyramid. There are many unit tests at the bottom, fewer integration tests in the middle, and only a handful of end-to-end tests at the top. If it's upside down, your tests are slow and often red because of small things, like a button that moved. And then you don't want to run them anymore.
 
 ## An integration test with a local server
 
-The example below tests a small API: one endpoint that returns a product's price. The server is started on a local port before the tests and shut down afterward, and the tests call it with `fetch` like a real client. There are no mocks here, so routing, status codes, and the JSON format are all tested together.
+The example below tests a small API with one endpoint. It gives you the price of a product. The server starts on a local port before the tests and stops after them. The tests call it with `fetch`, like a real client. There are no mocks, so you test the routes, the status codes, and the JSON format all together.
 
 ```js title="api.js"
 import http from 'node:http';
@@ -83,19 +83,22 @@ node --test --test-reporter=spec api.test.js | sed -E 's/ \([0-9.]+ms\)//; /dura
 ℹ todo 0
 ```
 
-Notice `before` and `after`. The server starts once for the whole group and is always shut down afterward. If the server is left running, the test process never finishes.
+Look at `before` and `after`. The server starts once for the whole group, and it always stops at the end. If you left it running, the process with the tests would never end.
 
 ## Choosing the right layer
 
-Start with a question: where is this bug most likely to hide? Business rules like a discount calculation suit unit tests. Contracts between parts, like the shape of an API response, suit integration tests. A key flow that touches everything, like signing up and then logging in, needs just one or two end-to-end tests.
+First ask yourself where the bug is most likely to hide. For business rules, like working out a discount, use unit tests. For how two parts talk to each other, like the shape of an API response, use integration tests. For an important flow through the whole app, like signing up and then logging in, one or two end-to-end tests are enough.
 
 <Aside type="tip" title="If an AI agent does the work">
-When an agent adds a feature, ask for tests at the cheapest layer that still proves the behavior. Count the results: if all the new tests are end-to-end even though the logic is simple, your suite will slow down for no reason.
+When an agent adds a feature, ask for tests on the cheapest level that still proves that it works. Then count them. If the logic is simple, but all the new tests are end-to-end, your tests get slower for no reason.
 </Aside>
 
 ## Summary
 
-- Unit tests are fast and focused, integration tests check cooperation, and end-to-end tests are the most convincing but the most fragile.
-- Many unit tests, fewer integration tests, and a handful of end-to-end tests.
-- Start the server in `before` and shut it down in `after`.
-- Choose a layer based on where the bug is most likely to hide.
+Unit tests are fast and look at one thing. Integration tests check that parts work together. End-to-end tests convince you the most, but they break most easily. So have many unit tests, fewer integration tests, and only a handful of end-to-end tests.
+
+Start the server in `before` and stop it in `after`. And choose the level by asking where the bug is most likely to hide.
+
+---
+
+**Reviewer's Note:** There's a small bug in the example API, and the tests don't find it. `name in prices` also looks at what every object has in JavaScript by default. So `/price/toString` gives you status 200 and no price, and not 404. Use `Object.hasOwn(prices, name)`, and add a test for it. Also, a fixed port like 7001 can already be taken. If you listen on port 0, the system chooses a free one, and you can read it with `server.address().port`.

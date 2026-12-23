@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-A flaky test is a test that sometimes passes and sometimes fails with no change to the code. It does more damage than a test that always fails, because people learn to ignore red. After that, tests that really fail get ignored too.
+A smoke alarm that goes off every time you make toast is dangerous. After a week, nobody listens to it anymore. A flaky test sometimes passes and sometimes fails, but nobody changed the code. That's worse than a test that always fails, because people learn to ignore red. After that, they also ignore the tests that found a real bug.
 
 ![Illustration for the chapter Flaky Tests](../../../assets/chapter-art/strategy-flaky-tests.svg)
 
 ## The most common causes
 
-Almost every flaky test traces back to a short list. First, time: the test depends on the system clock or waits with `sleep`. Second, order: test B only passes if test A runs first and leaves data behind. Third, shared state: two tests use the same file, port, or database row. Fourth, randomness that isn't pinned down. Fifth, the real network.
+Almost every flaky test has one of a few causes. The first is time: the test depends on the clock, or it waits with `sleep`. The second is order: test B only passes if test A ran before it and left some data behind. The third is shared state: two tests use the same file, the same port, or the same row in a database. The fourth is random values without a fixed seed. And the fifth is the real network.
 
 ## An example that depends on time
 
-The function below decides whether a token has expired. The first version reads the clock directly, so the test depends on when it runs.
+The function below tells you whether a token has expired. The first version reads the clock itself, so the test depends on the moment when you run it.
 
 ```js
 function isExpired(token) {
@@ -25,22 +25,22 @@ function isExpired(token) {
 }
 
 const token = { expiresAt: Date.now() + 5 };
-console.log('segera:', isExpired(token));
+console.log('right away:', isExpired(token));
 const wait = Date.now() + 10;
 while (Date.now() < wait) {}
 console.log('after waiting:', isExpired(token));
 ```
 
 ```text
-segera: false
+right away: false
 after waiting: true
 ```
 
-The result is correct here, but a test like this depends on machine speed and has to really wait. On a slow CI machine, that 5 millisecond gap may already have passed before the first check, and the test fails at random.
+Here, the result is right. But this test depends on how fast the computer is, and it really has to wait. On a slow CI machine, these 5 milliseconds may already be over before the first check. Then the test fails at random.
 
 ## Injecting time
 
-The fix is to make "now" a parameter. The test supplies a fixed time and doesn't need to wait.
+The solution is to make "now" a parameter. The test passes in a fixed time and doesn't have to wait.
 
 ```js
 function isExpired(token, now) {
@@ -59,25 +59,24 @@ false
 true
 ```
 
-Three checks, zero waiting, and the result is always the same, including the exact boundary at 1000. The principle applies widely: anything nondeterministic (time, randomness, the network) is pulled out as an input that the test can control.
+There are three checks, nobody has to wait, and the result is always the same, even exactly at 1000. You can do this with everything that isn't always the same, like time, random values, and the network. Pass it in from outside, so the test can control it.
 
 ## Hunting flakiness
 
-If a test is suspected to be flaky, run it dozens of times in a row to confirm, then run it alone and together with other tests. If it passes alone but fails together, the cause is shared state or order. If it fails occasionally even alone, the cause is time or randomness.
+If you think that a test is flaky, run it dozens of times in a row to be sure. Then run it alone, and also together with the other tests. If it passes alone but fails together with others, the cause is shared state or the order. If it sometimes fails even alone, the cause is time or random values.
 
 ![Steps for hunting a flaky test](../../../assets/diagrams/flaky-hunt.svg)
 
 ## Don't just rerun
 
-Many pipelines have an option to rerun failed tests until they go green. That's fine as a temporary patch, but dangerous as a policy: real bugs that appear only occasionally get hidden too. If the team uses automatic retries, record every test that was ever retried and schedule a fix. A test that stays flaky for too long should be quarantined or deleted, not left to erode trust.
+In many pipelines, you can run failed tests again until they're green. That's okay for a short time, but it's dangerous as a rule. Some real bugs only show up now and then, and you hide them too. If your team does this automatically, write down every test that had to run again, and plan time to fix it. If a test is flaky for too long, put it into quarantine or delete it. Don't leave it there until nobody trusts the tests anymore.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent "fixes" a flaky test by adding `sleep` or a retry, reject it. Ask for the cause: whether it is time, order, or shared state, and for a fix that removes the source of nondeterminism.
+If an agent "fixes" a flaky test with a `sleep` or by running it again, don't accept it. Ask for the cause. Is it time, order, or shared state? The fix must remove that cause.
 </Aside>
 
 ## Summary
 
-- Flaky tests erode trust in the whole suite, so find the root cause.
-- Common causes: time, order, shared state, randomness, and the network.
-- Inject nondeterministic things as parameters so the test controls them.
-- Rerunning until green hides bugs, so don't make it a policy.
+Because of flaky tests, people stop trusting all the tests. So look for the real cause. Usually, it's time, order, shared state, random values, or the network.
+
+Pass in everything that isn't always the same as a parameter, so the test controls it. And don't make it a rule to run tests again until they're green, because that hides bugs.

@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-An assertion is the sentence "I'm sure this value is like this", written in code. If you're wrong, the program stops and tells you. The `node:assert/strict` module provides enough assertions for almost everything you need.
+At the airport, the machine doesn't discuss the weight of your bag. It's under the limit or it isn't. An assertion is like that. You write down in code, "I'm sure that this value is like this". If you're wrong, the program stops and tells you. The module `node:assert/strict` has assertions for almost everything that you need.
 
 ![Illustration for the chapter Assertions](../../../assets/chapter-art/basics-assertions.svg)
 
 ## Comparing values
 
-For numbers, strings, and booleans, use `assert.equal`. For objects and arrays, use `assert.deepEqual`, which compares their contents, not their memory addresses. The `strict` version uses strict comparison, so `1` and `'1'` count as different. That's good, because many bugs come from mixed-up types.
+For numbers, strings, and booleans, use `assert.equal`. For objects and arrays, use `assert.deepEqual`. It compares what's in them, and not their address in memory. In the `strict` version, `1` and `'1'` aren't equal, because they have different types. That's good, because many bugs come from mixing up types.
 
 ```js
 import assert from 'node:assert/strict';
@@ -31,7 +31,7 @@ value assertions passed
 
 ## Errors and rejected promises
 
-Sometimes what you test is the failure itself: a function must throw an error when its input is wrong. `assert.throws` takes a function and the error pattern you expect. For async code, use `assert.rejects`. Naming the message or kind of error matters. If you only write "should error", the test still passes even when the error comes from something else, such as a typo in a variable name.
+Sometimes you want something to fail. A function must throw an error if its input is wrong, and you can test that. Give `assert.throws` a function and what the error should look like. For async code, use `assert.rejects`. Always say which message or which kind of error you expect. If you only write "should error", the test also passes with a completely different error, for example because of a typo in a variable name.
 
 ```js
 import assert from 'node:assert/strict';
@@ -56,7 +56,7 @@ error assertions passed
 
 ## Reading a failure message
 
-When an assertion fails, the error message shows the difference. The example below catches that error so you can see its contents without the program stopping.
+If an assertion fails, the message shows you the difference. The example below catches the error, so you can read the message and the program doesn't stop.
 
 ```js
 import assert from 'node:assert/strict';
@@ -79,19 +79,18 @@ Expected values to be strictly deep-equal:
   }
 ```
 
-The lines that start with a minus and a plus show the expected and the actual value. Get used to looking for those lines first, before reading the stack trace.
+The lines with a minus are what you expected, and the ones with a plus are what you really got. Look for these lines first, and read the stack trace after that.
 
-One more useful tool is `assert.match`, which matches text against a regular expression. Use it when part of the text really does vary, such as a date or an order number, so you only check the part that matters without copying the whole sentence.
+`assert.match` is useful too. It compares text with a regular expression. Use it if a part of the text really changes each time, like a date or the number of an order. So you only check the part that matters, and you don't have to copy the whole sentence.
 
-Pick the most specific assertion. `assert.equal(result, 5)` gives a clear message, but `assert.ok(result === 5)` only says "the value is false" without naming the actual value.
+Always use the assertion that says the most. With `assert.equal(result, 5)`, you get a clear message. But `assert.ok(result === 5)` only tells you "the value is false", and not which value you really got.
 
 <Aside type="tip" title="If an AI agent does the work">
-Watch out for agent-written tests that only use `assert.ok` or `assert.ok(result)`. An assertion like that passes for almost any value except an empty one. Ask for the expected value to be written explicitly with `assert.equal` or `assert.deepEqual`.
+Be careful if an agent writes tests that only use `assert.ok` or `assert.ok(result)`. They pass for almost every value that isn't empty. Ask for the real value that you expect, with `assert.equal` or `assert.deepEqual`.
 </Aside>
 
 ## Summary
 
-- Use `equal` for simple values and `deepEqual` for objects and arrays.
-- The `strict` version distinguishes types, so type bugs show up quickly.
-- `throws` and `rejects` test failures, so name the kind or message of the error.
-- Choose a specific assertion so the failure message is informative.
+Use `equal` for simple values, and `deepEqual` for objects and arrays. The `strict` version also looks at the types, so you find type bugs quickly.
+
+With `throws` and `rejects`, you test that something fails. Always say which kind of error or which message you expect. And choose an assertion that tells you a lot when it fails.

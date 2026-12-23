@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tests that only run when you remember them will be forgotten. Continuous integration, or CI, runs your tests automatically on every change. That way code that breaks the tests can't slip through quietly, including code from an AI agent.
+You may forget to lock the door, but a door that locks itself never does. It's the same with tests. If they only run when you think of it, one day you'll forget. With continuous integration, or CI, your tests run by themselves after every change. So nobody can quietly bring in code that breaks them, and an AI agent can't either.
 
 ![Illustration for the chapter Running Tests on GitHub Actions](../../../assets/chapter-art/automation-github-actions.svg)
 
 ## Setting up the test command
 
-The first step is a single command that runs every test. By convention that is `npm test`, which reads the `test` script in `package.json`. The Node runner finds files named `*.test.js` or `*.test.mjs` on its own, so all you need to write is `node --test`. The example below creates two test files in different folders and runs them all without naming either one.
+First, you need one command that runs all the tests. Usually, that's `npm test`, which runs the script `test` from `package.json`. The runner in Node finds files with names like `*.test.js` or `*.test.mjs` by itself, so you only have to write `node --test`. The example below makes two test files in different folders. Then it runs both of them, without their names in the command.
 
 ```bash
 mkdir -p src
@@ -47,11 +47,11 @@ node --test --test-reporter=spec | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
 ℹ todo 0
 ```
 
-The exit code of `node --test` is what CI uses: 0 for green, non-zero for red.
+CI looks at the exit code of `node --test`. 0 means green, and every other number means red.
 
 ## The workflow file
 
-A GitHub Actions workflow is written in YAML and stored in `.github/workflows/`. It answers three questions: when to run, on which machine, and which steps to take. This example runs the tests on every push to the `main` branch and on every pull request. The block is labeled as an example because it only runs on GitHub's servers.
+A workflow for GitHub Actions is a YAML file in the folder `.github/workflows/`. It answers three questions. When does it run? On which machine? And what are the steps? This example runs the tests after every push to the branch `main` and for every pull request. It's only marked as an example here, because it runs on GitHub's servers and not on your computer.
 
 ```yaml title="GitHub Actions"
 name: Test
@@ -74,19 +74,22 @@ jobs:
       - run: npm test
 ```
 
-The `npm ci` step installs dependencies exactly as pinned in `package-lock.json`, so the result is the same on every machine. Once the workflow is in the repo, every pull request shows a green check or a red cross on GitHub. You can make it a requirement for merging with branch protection.
+With `npm ci`, you install exactly the versions that are in `package-lock.json`, so you get the same on every machine. When the workflow is in your repo, you see a green check or a red cross on every pull request on GitHub. With branch protection, you can demand that it's green before anyone can merge.
 
 ## Keeping CI useful
 
-CI is only useful if people trust it. Tests that turn red for no reason, or a suite that takes twenty minutes, will get ignored. Keep it fast and stable: move slow tests into a separate workflow, and fix flaky tests quickly instead of rerunning until they go green.
+CI only helps if people trust it. If tests are red for no reason, or if you have to wait twenty minutes, people ignore it. So keep it fast and stable. Put slow tests into a separate workflow. And fix flaky tests quickly, and don't just run them again until they're green.
 
 <Aside type="tip" title="If an AI agent does the work">
-When an agent opens a pull request, don't just read its summary. Open the Checks tab and confirm the workflow really ran and passed. Watch for changes to files in `.github/workflows/`, because an agent that loosens CI to make it pass is a hard problem to spot.
+When an agent opens a pull request, don't only read its summary. Open the tab Checks and make sure that the workflow really ran and passed. Also look for changes in `.github/workflows/`. If an agent makes CI less strict so that it passes, that's hard to notice.
 </Aside>
 
 ## Summary
 
-- CI runs your tests automatically on every push and pull request.
-- `node --test` finds `*.test.js` files on its own and returns an exit code for CI.
-- The YAML workflow defines when to run, on which machine, and the steps.
-- Keep CI fast and stable, and review any change to workflow files.
+With CI, your tests run by themselves after every push and for every pull request. `node --test` finds the files with names like `*.test.js` and gives CI an exit code.
+
+In the YAML file, you write when the workflow runs, on which machine, and what the steps are. Keep CI fast and stable, and look closely at every change to the workflow files.
+
+---
+
+**Reviewer's Note:** Two things make this workflow safer. Add `permissions:` with `contents: read` at the top, so the token of the workflow can only read your code. The tests don't need more than that. And a tag like `@v5` can be moved to other code later. For actions that aren't from GitHub itself, use the full commit hash.

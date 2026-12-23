@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Two things make tests slow and unstable: waiting and the system clock. A test that calls `setTimeout` for three seconds slows the whole suite. A test that depends on the current time passes today and fails tomorrow. Both can be avoided.
+If you want to test an alarm clock, you don't wait until tomorrow morning. You turn the hands. Two things make tests slow and unreliable: waiting, and the clock of the computer. If a test waits three seconds with `setTimeout`, all your tests take longer. If a test depends on the time, it may pass today and fail tomorrow. You don't have to live with either.
 
 ![Illustration for the chapter Async Code and Time](../../../assets/chapter-art/techniques-async-time.svg)
 
 ## Async tests
 
-A test function may be `async`. The runner waits for its promise to settle, and if the promise rejects, the test fails. The classic mistake is forgetting `await`: the test finishes before the assertion runs, and it goes green without checking anything. Always put `await` in front of an async call and in front of `assert.rejects`.
+The function in a test can be `async`. The runner waits for its promise, and if the promise is rejected, the test fails. The classic mistake is that you forget the `await`. Then the test is over before the assertion runs, and it's green, but it checked nothing. Always write `await` before an async call and before `assert.rejects`.
 
 ## Faking time
 
-`mock.timers` replaces `Date` and `setTimeout` with versions you control. You set the starting time, then move it forward with `tick`. The first example tests a function that decides whether a shop is open, depending on the hour. Without faking time, this test is only correct at certain hours.
+`mock.timers` gives you a `Date` and a `setTimeout` that you control. You set the time when it starts, and then you move it forward with `tick`. The first example tests a function that tells you whether a shop is open at this hour. Without a fake time, this test would only pass at some hours of the day.
 
 ```js title="store.js"
 export function isOpen(now = new Date()) {
@@ -87,21 +87,20 @@ node --test --test-reporter=spec store.test.js | sed -E 's/ \([0-9.]+ms\)//; /du
 ℹ todo 0
 ```
 
-The debounce test finishes in milliseconds, even though the code under test waits 200 milliseconds. `tick(199)` moves the fake clock to one millisecond before the limit, and `tick(1)` crosses it. The result is exact and repeatable.
+The code waits 200 milliseconds, but the test with debounce only takes a few milliseconds. `tick(199)` moves the fake clock to one millisecond before the limit, and `tick(1)` goes over it. You get the same exact result every time.
 
-The same pattern works for `setInterval` and for functions that use `Date.now()`. Once you can move time forward yourself, scenarios that normally take hours, like a token that expires after one hour, can be tested instantly and at every edge.
+You can do the same with `setInterval`, and with functions that use `Date.now()`. When you can move the time yourself, you can test things in a moment that normally take hours. For example, a token that expires after one hour, right before the limit and right after it.
 
 ## Don't rely on the real clock
 
-The rule of thumb: if code reads the time, make that time injectable, like the `now` parameter in `isOpen`, or fake it with `mock.timers`. Also avoid `sleep` inside tests to wait for something to happen. A test like that is slow on a fast computer and sometimes fails on a slow one, which is called a flaky test.
+Here's a simple rule. If your code reads the time, make it possible to pass it in, like the parameter `now` in `isOpen`. Or fake it with `mock.timers`. And don't use `sleep` in a test to wait for something. That's too slow on a fast computer, and on a slow one, it sometimes fails. A test like that is called flaky.
 
 <Aside type="tip" title="If an AI agent does the work">
-Look for two patterns in agent-written tests: `setTimeout` or `sleep` waiting for real time, and async tests without `await`. Run the tests ten times in a row with `node --test`. If the results change from run to run, something depends on time.
+Look for two things in tests from an agent: `setTimeout` or `sleep` that really wait, and async tests without `await`. Run the tests ten times in a row with `node --test`. If the results aren't always the same, something depends on the time.
 </Aside>
 
 ## Summary
 
-- A test function may be `async`, but don't forget `await` on async assertions.
-- `mock.timers` fakes `Date` and `setTimeout` so tests are fast and stable.
-- Move time forward with `tick` and check the boundary one millisecond on each side.
-- Avoid waiting for real time inside tests.
+The function in a test can be `async`, but don't forget the `await` before async assertions. With `mock.timers`, you fake `Date` and `setTimeout`, so your tests are fast and always give the same result.
+
+Move the time forward with `tick`, and check one millisecond before and after the limit. Never really wait in a test.

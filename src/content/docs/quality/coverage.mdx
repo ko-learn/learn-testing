@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Coverage measures which parts of the code run while the tests run. The number is tempting to chase, but its meaning is often misunderstood. Coverage tells you what the tests haven't touched, not what has been proven correct.
+Imagine a map of a city, and you color in every street that you've walked through. The map shows you where you've never been. But it doesn't tell you whether you looked at the houses. Coverage works like that. It shows which parts of your code ran during the tests. It's tempting to go for a high number, but many people get it wrong. Coverage shows you what your tests haven't touched. It doesn't show you what's correct.
 
 ![Illustration for the chapter Coverage](../../../assets/chapter-art/quality-coverage.svg)
 
 ## Reading the report
 
-Node.js can produce a coverage report with the `--experimental-test-coverage` flag. The function below turns a score into a letter grade. Its two tests only check the highest and lowest grades.
+Node.js can make a coverage report with the flag `--experimental-test-coverage`. The function below turns a score into a grade, and the two tests only check the best grade and the worst one.
 
 ```js title="grade.js"
 export function grade(score) {
@@ -60,9 +60,9 @@ node --test --test-reporter=spec --experimental-test-coverage grade.test.js | se
 
 ## 100 percent of lines, but with a hole
 
-Look at the `line %` column: 100 percent, as if every line were tested. But the `branch %` column is only 80. The reason is that the line `if (score >= 60) return 'B';` counts as executed because its condition was evaluated, even though the grade B was never returned. If you mistakenly wrote `return 'D'` instead of `return 'B'`, every test would stay green.
+Look at the column `line %`. It says 100 percent, as if every line were tested. But in the column `branch %`, it's only 80. Why? The line `if (score >= 60) return 'B';` counts as done, because the program checked the condition. But no test ever got a B. If you wrote `return 'D'` there by mistake, and not `return 'B'`, every test would still be green.
 
-That's why you should watch branch coverage, not just line coverage. Branch coverage counts every decision path: the condition being true and the condition being false. Adding one test closes the gap.
+That's why you should look at branch coverage too, and not only at line coverage. It counts every way that a decision can go: when the condition is true, and when it's false. With one more test, the hole is closed.
 
 ```js title="grade-b.test.js"
 import { test } from 'node:test';
@@ -82,19 +82,18 @@ node --test --test-reporter=spec --experimental-test-coverage grade-b.test.js | 
 ℹ grade.js  | 100.00 |   100.00 |  100.00 |
 ```
 
-Now every column is full. Notice too that 100 percent doesn't guarantee good tests. Even a test with no assertions raises coverage, because the code still runs. The next chapter covers that problem.
+Now all the columns are full. But even 100 percent doesn't mean that the tests are good. If a test has no assertion at all, coverage still goes up, because the code still ran. The next chapter is about that.
 
 ## Using the numbers wisely
 
-Use coverage as a map, not a target. The `uncovered lines` column shows the parts nothing has touched, and those are worth a look. Requiring "at least 90 percent coverage" in CI often pushes people, and agents, to write sloppy tests just for the number. It's better to require that coverage never drops below its previous value, and to review new tests with your own eyes.
+Use coverage as a map, and not as a goal. In the column `uncovered lines`, you see what no test has touched, and it's worth a look. If CI demands "at least 90 percent coverage", people and agents often write bad tests, just to reach the number. It's better to demand that coverage never goes down. And always read the new tests yourself.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent reports that coverage went up, open the tests. Look for tests that call a function without an assertion or that only check that the result "exists". Coverage that rises without meaningful assertions only adds to the number.
+If an agent says that coverage went up, open the tests. Look for tests that call a function but have no assertion, or that only check that the result "exists". If coverage goes up without real assertions, you only get a bigger number.
 </Aside>
 
 ## Summary
 
-- Coverage measures the code that ran, not the code that was proven correct.
-- Line coverage can be 100 percent while branches are untested, so look at branch coverage.
-- A test without assertions still raises coverage.
-- Use coverage as a map of untouched areas, not as a numeric target.
+Coverage tells you which code ran, and not which code is correct. Line coverage can be 100 percent while some branches have no test, so also look at branch coverage.
+
+Even a test without assertions makes coverage go up. So use it as a map that shows you the places without tests, and not as a number that you have to reach.

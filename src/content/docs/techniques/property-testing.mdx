@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Ordinary tests check the examples you thought of. Property-based tests check a rule that must hold for every input, then try it with hundreds of random inputs. This finds cases you never thought of.
+If you want to know whether a bridge is safe, you don't only send your own bike across. You think of a rule, "it holds everything up to ten tons", and you try it with all kinds of trucks. A normal test checks the examples that you thought of. A property-based test checks a rule that must be true for every input, and it tries hundreds of random ones. So you find cases that you never thought of.
 
 ![Illustration for the chapter Property-Based Testing](../../../assets/chapter-art/techniques-property-testing.svg)
 
 ## From examples to properties
 
-Take a sorting function. An example test checks that `[3,1,2]` becomes `[1,2,3]`. A property test asks: what is always true after sorting? The result is always in ascending order, its length equals the input's, and it contains exactly the same elements, only in a different order. Those three properties hold for any list.
+Think of a function that sorts a list. A normal test checks that `[3,1,2]` becomes `[1,2,3]`. A property test asks what's always true after sorting. The numbers always go up. The list is as long as before. And it has exactly the same elements, just in another order. These three properties are true for every list.
 
 ## A random generator you can repeat
 
-Pure randomness makes a failing test impossible to reproduce. The solution is a generator with a fixed seed, so the "random" sequence is always the same for the same seed.
+If the input is really random, you can't repeat a test that failed. So use a generator with a fixed seed. With the same seed, you always get the same "random" numbers.
 
 ```js
 function makeRandom(seed) {
@@ -43,11 +43,11 @@ console.log(randomList(rand));
 [ -3 ]
 ```
 
-With seed 42, those two lists are the same on every run. If a property fails, you can replay exactly the input that caused it.
+With seed 42, you get the same two lists every time. If a property fails, you can run it again with exactly the input that broke it.
 
 ## Checking three properties
 
-We test the `sortNumbers` function with 200 random lists. For each list, three properties are checked.
+Now you test the function `sortNumbers` with 200 random lists, and you check three properties for each one.
 
 ```js
 function sortNumbers(list) {
@@ -85,23 +85,26 @@ console.log('done, failures:', failures);
 done, failures: 0
 ```
 
-Zero failures out of 200 inputs, including empty lists and single elements that appear naturally. If we deliberately break the function, for example by sorting as text, the "ascending order" property fails right away on negative numbers or two-digit numbers.
+There are no failures in 200 inputs, and there were also empty lists and lists with one element, just by chance. Break the function on purpose, for example so that it sorts the numbers as text. Then the property that the numbers go up fails right away, with negative numbers or with numbers that have two digits.
 
 ## Useful properties
 
-A few property patterns that often apply: round trips (encode then decode returns the original data), idempotence (running twice equals running once, like trimming whitespace), and invariants (the total doesn't change after moving money between accounts). Looking for these properties also forces you to understand what the function actually promises.
+Some properties are useful again and again. One is the round trip: you encode something, decode it, and get the same data back. Another is idempotence: if you do it twice, you get the same as if you do it once, like when you trim spaces. And then there are invariants: if you move money from one account to another, the total doesn't change. When you look for these properties, you also have to think about what the function really promises.
 
 ## When to use it
 
-Properties suit pure functions with clear rules: parsers, sorting, money calculations, conversions. They suit code full of side effects less well. Don't replace example tests with them, because examples are still useful as documentation. Libraries like fast-check add automatic shrinking, which reduces a failing input to the simplest one.
+Properties are good for pure functions with clear rules, like parsers, sorting, money, or converting things. They don't fit so well if the code has many side effects. Keep your normal tests too, because examples also explain the code. Libraries like fast-check can do even more. If an input fails, they make it smaller and smaller, until you have the simplest one that still fails. That's called shrinking.
 
 <Aside type="tip" title="If an AI agent does the work">
-Ask the agent to state the property being tested in one sentence, then deliberately break the function and make sure the property fails. Also check that the seed is recorded, so failures can be replayed.
+Ask the agent to say in one sentence which property it tests. Then break the function on purpose and make sure that the property fails. Also check that the seed is written down, so you can repeat a failure.
 </Aside>
 
 ## Summary
 
-- Property tests check a rule that holds for many inputs, not a few examples.
-- A generator with a fixed seed makes failures reproducible.
-- Common patterns: round trips, idempotence, and invariants.
-- They suit pure functions, and they complement example tests rather than replace them.
+A property test checks a rule that's true for many inputs, and not only a few examples. With a fixed seed, you can repeat a failure.
+
+Common properties are round trips, idempotence, and invariants. They're best for pure functions, and you use them together with your normal tests.
+
+---
+
+**Reviewer's Note:** The third check in the example has a weak spot. `sameItems` sorts the input with exactly the same code as `sortNumbers`, so it repeats the function that it should test. If that way of sorting were wrong, both would be wrong in the same way. It's better to check this property in another way, for example by counting how often each number is in the input and in the output.

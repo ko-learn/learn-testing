@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agents write tests quickly, and the volume is often impressive. But a lot of tests doesn't mean useful tests. Reviewing agent-written tests is a skill of its own, and part of it you can automate.
+A student who writes ten pages in the exam hasn't always answered the question. Agents write tests quickly, and often a lot of them. But that doesn't mean that the tests are useful. You have to learn how to check them, and a part of that you can leave to a script.
 
 ![Illustration for the chapter Reviewing Tests Written by Agents](../../../assets/chapter-art/automation-review-agent-tests.svg)
 
 ## Five questions to ask in review
 
-First, does every test have an assertion that checks a specific value? Second, does the test name describe the expected behavior? Third, are the edge cases covered: zero, empty, upper bounds, and bad input? Fourth, does the test check the result, or only that a mock was called? Fifth, is any test skipped, deleted, or loosened compared with the previous version?
+Ask five questions. First, does every test have an assertion that checks a certain value? Second, does the name say what should happen? Third, are the edge cases there, like zero, empty, the upper limit, and bad input? Fourth, does the test check the result, or only that someone called a mock? Fifth, did anyone skip a test, delete it, or make it less strict than before?
 
-The fifth question is easiest to check with `git diff`, and for an agent it is the most tempting shortcut when a test is hard to make pass. A script can help with the first two, because their patterns are easy to recognize in the text.
+For the fifth question, the easiest way is `git diff`. If a test is hard to pass, this is the shortcut that tempts an agent the most. For the first two, a script can help you, because you can see these patterns in the text.
 
 ## Scanning for suspicious tests
 
-The script below reads the text of a test file and flags three problems: tests without assertions, tests skipped with `skip` or `todo`, and loose assertions like `assert.ok(result)`. A simple scanner like this isn't perfect, but it is enough to point to places a human should read. The source is written as a string so the example is self-contained.
+The script below reads the text of a test file and looks for three problems: tests without assertions, tests that are skipped with `skip` or `todo`, and loose assertions like `assert.ok(result)`. It's a simple script, so it isn't perfect. But it shows you where you should look yourself. The test file is just a string here, so you can run the example without any other files.
 
 ```js
 const source = `
@@ -63,19 +63,22 @@ CHECK  applies discount: skipped
 CHECK  returns something: loose assertion
 ```
 
-Of the four tests, three are flagged. The first test calls `add` but doesn't check anything. The third test is skipped, so its behavior isn't protected at all. The fourth test only checks that the result "exists". The second test is the good example: it checks the total against a clear value.
+Three of the four tests have a problem. The first one calls `add`, but it doesn't check anything. The third one is skipped, so nothing protects the discount. The fourth one only checks that the result "exists". The second one is how it should be, because it compares the total with a clear value.
 
 ## Making it a habit
 
-Run a check like this in CI, or ask the agent to run it before reporting that it is done. Add a rule to the project instruction file, for example "every test must have an assertion that checks a value, and never skip a test without permission". A written rule gives the agent a clear boundary and gives you a reason to reject work that breaks it.
+Run a check like this in CI, or let the agent run it before it says that it's done. Add a rule to the file with the instructions for your project, for example "every test must have an assertion that checks a value, and never skip a test without permission". With a written rule, the agent knows where the limit is. And if it breaks the rule, you have a good reason to say no.
 
 <Aside type="tip" title="If an AI agent does the work">
-Run `git diff -U0 -- "*.test.*"` and look for lines that were removed or that gained `.skip`, `.todo`, or `only`. A single leftover `test.only` makes the runner ignore every other test, and the green result becomes misleading.
+Run `git diff -U0 -- "*.test.*"` and look for lines that are gone, or that now have a `.skip`, `.todo`, or `only`. If someone forgets a single `test.only`, the runner ignores all the other tests, and the green result means nothing.
 </Aside>
 
 ## Summary
 
-- A large number of tests doesn't mean the tests are useful.
-- Review five things: assertions, names, edge cases, results versus mocks, and skipped or loosened tests.
-- Scan the test text to flag tests without assertions and loose assertions.
-- Write test rules in the project instruction file so the agent has a clear boundary.
+Many tests aren't always useful tests. Check five things: the assertions, the names, the edge cases, whether they check results or only mocks, and whether someone skipped a test or made it less strict.
+
+A script can look through the text and find tests without assertions, or with loose ones. And write your rules for tests into the instructions of the project, so the agent knows where the limit is.
+
+---
+
+**Reviewer's Note:** What the tip says about `test.only` is true for runners like Jest, Vitest, and Mocha. In `node:test`, `only` normally has no effect. It only works if you start Node with `--test-only`. A forgotten `only` is still a mistake, because someone may run the tests with that flag or move to another runner.

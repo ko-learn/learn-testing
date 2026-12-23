@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The code you test rarely stands alone. It sends email, reads a database, or calls a third-party API. You don't want the test to really send an email to a customer. A test double is a stand-in for that dependency during testing.
+In a dangerous scene in a film, you don't see the actor. You see a stunt double. Code rarely works alone either. It sends email, reads from a database, or calls the API of another company. But in a test, you don't want to send a real email to a customer. So you use a test double, something that stands in for the real thing.
 
 ![Illustration for the chapter Test Doubles](../../../assets/chapter-art/techniques-test-doubles.svg)
 
 ## Passing dependencies in as parameters
 
-The first requirement is that the code can accept a replacement. The simplest way: take the dependency as a parameter, instead of calling it directly from inside the function. The function below checks stock and calls `notify` when stock runs low. It doesn't care whether `notify` sends an email, a chat message, or just logs.
+First, your code must be able to take a stand-in. The simplest way is to pass it in as a parameter, and not to call the real thing inside of the function. The function below checks the stock and calls `notify` when there's not much left. It doesn't care whether `notify` sends an email, a chat message, or only writes to a log.
 
 ```js title="stock.js"
 export function checkStock(item, quantity, notify) {
@@ -27,7 +27,7 @@ export function checkStock(item, quantity, notify) {
 
 ## Spies and stubs with mock.fn
 
-`mock.fn()` creates a fake function that records every call. A function like this is called a spy, because you can peek at how many times it was called and with which arguments. If you give it an implementation, for example one that always returns a certain value, it becomes a stub. The test below confirms that a notification is sent once, with the right message, when stock is low, and that nothing is sent at all when stock is fine. The second check is often forgotten, but it matters just as much.
+`mock.fn()` makes a fake function that remembers every call. That's called a spy, because you can look at how often someone called it, and with which arguments. If you tell it what to do, for example to always return the same value, it's a stub. The test below checks that there's one notification with the right message when the stock is low. It also checks that there's no notification when there's enough. People often forget this second check, but it matters just as much.
 
 ```js title="stock.test.js"
 import { describe, it, mock } from 'node:test';
@@ -71,7 +71,7 @@ node --test --test-reporter=spec stock.test.js | sed -E 's/ \([0-9.]+ms\)//; /du
 
 ## Fakes: a simple version that works
 
-The third kind is a fake, a real implementation that has been simplified. An example is in-memory data storage in place of a database. Fakes are useful when the dependency has behavior that should be tested too, such as saving and then reading back.
+The third kind is a fake. It really works, but it's much simpler. For example, it keeps the data in memory, and you don't need a database. A fake helps when you also want to test what the other part does, like saving something and reading it again.
 
 ```js
 class FakeUserStore {
@@ -100,15 +100,18 @@ false
 
 ## Don't overdo it
 
-A test that fakes everything ends up only testing that the code calls the stand-ins according to a scenario you wrote yourself. That is brittle: even a small refactor that doesn't change behavior can turn the test red. Fake only the boundaries to the outside world, like the network, time, and disk. Your own logic should run for real.
+If you fake everything, you only test that your code calls the stand-ins in the way that you wrote down yourself. Such a test breaks easily. You tidy up the code a little, it still does the same, but the test is red. So only fake what connects you to the outside world, like the network, the time, and the disk. Your own logic should really run.
 
 <Aside type="tip" title="If an AI agent does the work">
-Agents love creating mocks for everything. When reviewing, ask whether the test still means anything if all the stand-ins are removed. If the only thing checked is "the fake function was called", the test doesn't prove any useful behavior.
+Agents love to mock everything. When you check their tests, imagine that all the stand-ins are gone. Does the test still tell you anything? If it only checks that "the fake function was called", it doesn't prove anything useful.
 </Aside>
 
 ## Summary
 
-- Take dependencies as parameters so they're easy to swap in tests.
-- A spy records calls, a stub returns fixed values, and a fake is a simple implementation.
-- Also check that something was not called, not just that it was.
-- Fake only the boundaries to the outside world, never your own logic.
+Pass in what your code depends on as parameters, so it's easy to put in a stand-in. A spy remembers calls, a stub always gives the same answer, and a fake is a simple version that really works.
+
+Don't only check that something was called. Also check when it must not be called. And only fake the outside world, never your own logic.
+
+---
+
+**Reviewer's Note:** A stand-in can also be wrong. If the real service changes its answer, your fake doesn't know that, and all the tests stay green. So also have a few tests with the real thing, for example with a real test database. Or run the same tests against both the fake and the real one, to be sure that they still do the same.

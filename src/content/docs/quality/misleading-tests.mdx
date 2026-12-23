@@ -7,21 +7,21 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-A green test can lie. Some tests pass because they really check behavior, and others pass because they check nothing at all. From the outside the two look the same, but their value is very different.
+A guard who's asleep looks just as calm as a guard who sees that everything's fine. A green test can fool you in the same way. Some tests pass because they really check something. Others pass because they check nothing at all. From the outside, they look the same, but only one of them helps you.
 
 ![Illustration for the chapter Misleading Tests](../../../assets/chapter-art/quality-misleading-tests.svg)
 
 ## Patterns of tests that pass without proof
 
-A few patterns show up again and again, especially in tests written in a hurry or by an agent. A test without assertions just calls a function and hopes nothing blows up. A tautology compares a result with itself, for example `assert.equal(total(x), total(x))`. A test that checks a mock only proves that the stand-in was called, not that the result is right. Then there are assertions that are too loose, like `assert.ok(result)`, which pass for almost any value.
+Some patterns come up again and again, mostly when someone is in a hurry or when an agent writes the tests. A test without assertions only calls a function and hopes that nothing goes wrong. A tautology compares a result with itself, like `assert.equal(total(x), total(x))`. If a test only checks a mock, it proves that someone called the stand-in, but not that the result is right. And some assertions are too loose, like `assert.ok(result)`, which passes for almost any value.
 
-All of these patterns have the same consequence: the code can be completely broken and the tests stay green. The most honest way to catch them isn't to read the tests, but to try to break the code.
+They all have the same effect. Your code can be completely broken, and the tests are still green. You won't always find them by reading. The most honest way is to break the code and see what happens.
 
 ## Simple mutation testing
 
-The idea: change the code slightly, for example replace `>=` with `>`, then run the tests. If the tests really protect the behavior, they must fail. The changed code is called a mutant. A mutant that makes a test fail is considered killed, and a mutant that survives points to a gap.
+Here's the idea. Change the code a little, for example `>=` to `>`, and run the tests. If they really protect your code, they must fail now. The changed code is called a mutant. If a test fails because of it, the mutant is killed. If it survives, you've found a hole.
 
-The script below builds the correct version and two mutants of a discount function, then runs two test suites against all of them. The weak suite only checks that a result exists. The strong suite checks values around the boundary.
+The script below has the right version of a function for a discount, and two mutants. It runs two groups of tests against all of them. The weak suite only checks that there's a result. The strong suite checks the values around the limit.
 
 ```js
 const original = (total) => (total >= 100000 ? total * 0.9 : total);
@@ -53,19 +53,22 @@ strong suite: original passes
   changed 0.9 to 0.8: killed
 ```
 
-The weak suite lets both mutants through, so the green tests protect nothing. The strong suite kills both, mostly thanks to the value exactly at the 100000 boundary. Real mutation testing tools automate this process across the whole codebase, but you can imitate the idea by hand at any time.
+With the weak suite, both mutants survive, so these green tests protect nothing. The strong suite kills both of them, mostly because it checks the value exactly at 100000. There are tools for mutation testing that do this automatically for your whole project. But you can always do it by hand too.
 
 ## Manual mutation during review
 
-You don't need a special tool. When reviewing agent-written tests, pick one important function, change one operator or constant in its code, then run `node --test`. If the tests stay green, you've found a gap in a minute. Undo the change afterward with `git checkout` or `git restore`.
+You don't need a special tool. When you review tests from an agent, choose one important function, change one operator or one number in it, and run `node --test`. If the tests are still green, you've found a hole in one minute. After that, take your change back with `git checkout` or `git restore`.
 
 <Aside type="tip" title="If an AI agent does the work">
-After an agent writes tests for a new function, break the function on purpose: flip one condition or change one number. A good test must go red. If it stays green, ask the agent to add assertions that check the exact value, not just that a result is present.
+When an agent has written tests for a new function, break the function on purpose. Turn one condition around, or change one number. A good test must turn red. If it's still green, ask the agent for assertions that check the exact value, and not only that there is a result.
 </Aside>
 
 ## Summary
 
-- A green test doesn't necessarily prove behavior.
-- Watch for tests without assertions, tautologies, tests that only check mocks, and loose assertions.
-- Mutation testing changes the code slightly and checks whether the tests fail.
-- Manually mutating a single operator is enough to test agent-written tests.
+A green test doesn't always prove something. Look for tests without assertions, tautologies, tests that only check mocks, and loose assertions.
+
+With mutation testing, you change the code a little and see whether the tests fail. To check the tests of an agent, it's enough to change one operator by hand.
+
+---
+
+**Reviewer's Note:** Be careful with the last step. `git checkout` and `git restore` bring back the version from the last commit or from the staging area. If the file has other changes that aren't saved there yet, for example the agent's new code, they're gone too. So commit or stage the agent's work before you start to break things.

@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Node.js ships with its own test runner, so you don't need to install any library to get started. The module is called `node:test`, and every example on this site uses it.
+When you buy a new lamp, the box already has a bulb in it, so you can turn it on right away. Node.js also comes with its own test runner, so you don't have to install anything to start. The module is called `node:test`, and all the examples on this site use it.
 
 ![Illustration for the chapter Your First Test with node:test](../../../assets/chapter-art/getting-started-first-test.svg)
 
 ## The first test file
 
-A test is written with the `test` function, which takes a name and a function containing the checks. A good name describes the behavior, not the function name: "free shipping when spending 150,000", not "test shippingCost". Get in the habit of putting the code under test in a separate file and importing it, just as you would in a real application.
+You write a test with the function `test`. It takes a name and a function with the checks. A good name says what should happen, and not how the function is called. So write "free shipping when spending 150,000", and not "test shippingCost". Put the code that you test into its own file and import it, just as you would in a real app.
 
 ```js title="shipping.js"
 export function shippingCost(subtotal) {
@@ -37,7 +37,7 @@ test('shipping costs 15000 below the threshold', () => {
 
 ## Running it and reading the result
 
-Run it with `node --test`. The runner looks for files named `*.test.js` and similar, runs them all, and reports the result. The command below also strips the duration numbers from the output with `sed`, so the result is the same every time. In your terminal the durations will still appear.
+Run it with `node --test`. The runner looks for files with names like `*.test.js`, runs all of them, and shows you the result. The command below also uses `sed` to cut the times out of the output, so it looks the same every time. In your terminal, you'll still see them.
 
 ```bash
 echo '{"type":"module"}' > package.json
@@ -56,11 +56,11 @@ node --test --test-reporter=spec shipping.test.js | sed -E 's/ \([0-9.]+ms\)//; 
 ℹ todo 0
 ```
 
-A check mark means the test passed. The summary underneath counts the tests, the passes, and the failures. The command's exit code is 0 if everything passes and 1 if anything fails, and that's what CI uses to mark a build red or green.
+A check mark means that the test passed. Below that, you see how many tests there are, how many passed, and how many failed. The exit code of the command is 0 if everything passes, and 1 if anything fails. That's how CI knows whether a build is green or red.
 
 ## When something fails
 
-A failing test shows the expected value and the actual value, plus the line of code that triggered it. The example below deliberately changes the boundary to `>`, and the first test catches it right away. The output is shortened here because the stack trace contains paths from your computer.
+If a test fails, you see what you expected, what you really got, and which line it was. In the example below, the limit is changed to `>` on purpose, and the first test catches it right away. The output is a bit shorter here, because the stack trace has paths from your computer in it.
 
 ```text title="Output"
 ✖ shipping is free from 150000
@@ -72,15 +72,18 @@ A failing test shows the expected value and the actual value, plus the line of c
 ℹ fail 1
 ```
 
-Get used to reading those two numbers from the top, before the long stack trace lines: the actual value and the expected value. From there you can usually tell right away whether the code is wrong or the test is wrong.
+Make it a habit to look at these two numbers first, before you read the long stack trace: the value that you got, and the value that you expected. Then you can usually see right away whether the code is wrong or the test is.
 
 <Aside type="tip" title="If an AI agent does the work">
-Ask the agent to run `node --test` after every change and paste a summary of the result. Better still, run it yourself and look at the `pass` and `fail` numbers. A suddenly smaller test count is usually a sign that a test was deleted or skipped to make the result green.
+Ask the agent to run `node --test` after every change and to show you the summary. It's even better to run it yourself and look at the numbers for `pass` and `fail`. If there are suddenly fewer tests, someone has probably deleted or skipped one to get a green result.
 </Aside>
 
 ## Summary
 
-- `node:test` is built into Node.js, so no extra library is needed.
-- Name tests after the behavior you expect.
-- `node --test` finds and runs `*.test.js` files.
-- Exit code 1 means a test failed, and that's what CI reads.
+`node:test` is part of Node.js, so you don't need another library. Give your tests names that say what should happen. `node --test` finds and runs all the files with names like `*.test.js`.
+
+If the exit code is 1, a test has failed, and that's what CI looks at.
+
+---
+
+**Reviewer's Note:** Be careful if you copy the command with `sed` into a CI script. With a `|`, the shell only looks at the exit code of the last command. That's `sed`, and it's almost always 0, so CI would be green even if a test fails. In CI, run plain `node --test`, or put `set -o pipefail` at the start of your Bash script.

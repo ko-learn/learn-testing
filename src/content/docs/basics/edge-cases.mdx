@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Most bugs don't show up on reasonable input. They show up at the edges: an empty list, the number zero, a string that contains only spaces. Testing the edges is the cheapest way to catch the bugs that slip through most often.
+A carpet rarely gets damaged in the middle. It starts at the edges. Bugs like the edges too. With normal input, everything works. Then there's an empty list, the number zero, or a string with nothing but spaces. If you test the edges, you find most of the bugs that people usually miss, and it costs you very little.
 
 ![Illustration for the chapter Edge Cases and Odd Input](../../../assets/chapter-art/basics-edge-cases.svg)
 
 ## A function that looks right
 
-The function below computes an average. With normal data it works, but what happens with an empty list?
+The function below works out an average. With normal data, it's fine. But what happens with an empty list?
 
 ```js title="average.js"
 export function average(numbers) {
@@ -22,23 +22,23 @@ export function average(numbers) {
 }
 ```
 
-An empty list gives `0 / 0`, which is `NaN`. That result spreads silently into later calculations without any error. A test for the edge case forces us to decide what the right behavior is.
+With an empty list, you get `0 / 0`, and that's `NaN`. It quietly goes into your next calculations, and there's no error. When you write a test for this case, you have to decide what should happen.
 
 ## An edge checklist
 
-Before writing tests, walk through this short list for each input:
+Before you write your tests, go through this short list for each input:
 
 - Empty: an empty list, an empty string, an object with nothing in it.
-- A single element: often triggers off-by-one mistakes.
-- Zero and negatives: division, roots, and differences.
-- Exact boundaries: a value right at the threshold, like a stock of 5 when the limit is less than 5.
-- Unexpected types: `null`, `undefined`, a string that contains a number.
+- Only one element: this often shows you mistakes where you're off by one.
+- Zero and negative numbers: when you divide, take a root, or subtract.
+- Exactly on the edge: for example a stock of 5, if the rule says less than 5.
+- Types that you don't expect: `null`, `undefined`, a string with a number in it.
 
-Not every item applies to every function, but checking each one takes a minute and often opens up a bug.
+Not every point fits every function. But it only takes a minute to go through them, and you'll often find a bug.
 
 ## Writing the tests
 
-We decide that the average of an empty list is a clear error. A test guards that decision, and the implementation is adjusted to match.
+Let's say that the average of an empty list is an error with a clear message. The test makes sure that it stays that way, and you change the code to match.
 
 ```js title="average.js"
 export function average(numbers) {
@@ -71,19 +71,18 @@ describe('average', () => {
 });
 ```
 
-Four small tests, four documented behaviors. Each test pins down one decision.
+Four small tests, and now it's written down what should happen in four cases. Each test keeps one of your decisions safe.
 
 ## Exact boundaries
 
-Off-by-one bugs live at the threshold. If the rule is "the discount applies from 100,000 in spending", test three values: just below, exactly at the threshold, and above. The value at the threshold matters most, because that's where `>` and `>=` swap without anyone noticing.
+Bugs where you're off by one are always right at the edge. Say the rule is "the discount applies from 100,000 in spending". Then test three values: just below it, exactly on it, and above it. The one exactly on the edge matters most, because if someone writes `>` and not `>=`, you only notice it there.
 
 <Aside type="tip" title="If an AI agent does the work">
-Agents tend to write tests from smooth input. Ask for tests with empty input, a single element, negatives, and the exact threshold value, then change `>=` to `>` in the code and make sure one of the tests fails.
+Agents like to write tests with nice, normal input. Ask for tests with empty input, one element, negative numbers, and the value exactly on the edge. Then change `>=` to `>` in the code, and make sure that one of the tests fails.
 </Aside>
 
 ## Summary
 
-- Bugs most often live at the edges: empty, a single element, zero, negatives, and the exact threshold.
-- The behavior for edge cases should be an explicit decision, not an accident like `NaN`.
-- Test the value exactly at the threshold, because that's where `>` and `>=` differ.
-- Change the code slightly to prove your test can really fail.
+Most bugs are at the edges: empty input, only one element, zero, negative numbers, and the value exactly on the edge. Decide what should happen in these cases, and don't leave it to luck, like with `NaN`.
+
+Test the value exactly on the edge, because only there do `>` and `>=` give different results. And change the code a little, to prove that your test can really fail.

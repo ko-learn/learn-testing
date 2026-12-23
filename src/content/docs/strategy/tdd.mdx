@@ -7,15 +7,15 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Test-driven development, or TDD, reverses the usual order: the test is written before the code. At first it feels strange and slow, but in the era of AI agents this order is very useful, because the tests you write become a specification that can't be misread.
+If you order a cupboard from a carpenter, you give them the sizes first, and not after it's built. Test-driven development, or TDD, works in that order too. You write the test first, then the code. At first, that feels strange and slow. But with AI agents, it's very useful, because your tests tell the agent exactly what you want.
 
 ![Illustration for the chapter TDD and Specifications for Agents](../../../assets/chapter-art/strategy-tdd.svg)
 
 ## Red, green, refactor
 
-The cycle has three steps. Red: write a test for behavior that doesn't exist yet and watch it fail. Seeing the red test matters, because it proves the test can fail. Green: write the simplest code that makes the test pass, without worrying about elegance. Refactor: tidy the code while keeping the tests green.
+There are three steps. Red: write a test for something that doesn't work yet, and watch it fail. That matters, because now you know that the test can fail. Green: write the simplest code that makes the test pass. It doesn't have to be pretty. Refactor: now tidy up the code, and keep the tests green.
 
-The example below builds a `slugify` function, which turns a title into a URL segment. The tests are written first, and this is where you decide the behavior you want, including edge cases like extra spaces and special characters.
+In the example below, you build a function `slugify`, which turns a title into a part of a URL. You write the tests first. That's where you decide what should happen, also in edge cases like too many spaces or special characters.
 
 ```js title="slugify.test.js"
 import { test } from 'node:test';
@@ -23,19 +23,19 @@ import assert from 'node:assert/strict';
 import { slugify } from './slugify.js';
 
 test('lowercases and joins words with dashes', () => {
-  assert.equal(slugify('Belajar Testing'), 'belajar-testing');
+  assert.equal(slugify('Learn Testing'), 'learn-testing');
 });
 
 test('collapses extra spaces', () => {
-  assert.equal(slugify('  Kopi   Gayo  '), 'kopi-gayo');
+  assert.equal(slugify('  Gayo   Coffee  '), 'gayo-coffee');
 });
 
 test('drops characters that are not letters, numbers, or spaces', () => {
-  assert.equal(slugify('Rp 90.000, murah!'), 'rp-90000-murah');
+  assert.equal(slugify('Rp 90.000, cheap!'), 'rp-90000-cheap');
 });
 ```
 
-When run before `slugify.js` exists, the tests are red. That's what we want in the first step. The output is shortened because it contains paths from your computer.
+If you run them before there's a `slugify.js`, they're red. That's what you want in the first step. The output is a bit shorter here, because it has paths from your computer in it.
 
 ```text title="Output"
 ✖ lowercases and joins words with dashes
@@ -47,7 +47,7 @@ When run before `slugify.js` exists, the tests are red. That's what we want in t
 
 ## Going green
 
-Now write the simplest implementation that makes all three tests pass.
+Now write the simplest code that makes all three tests pass.
 
 ```js title="slugify.js"
 export function slugify(text) {
@@ -80,17 +80,20 @@ node --test --test-reporter=spec slugify.test.js | sed -E 's/ \([0-9.]+ms\)//; /
 
 ## TDD with an agent
 
-This flow fits how agents work. You write the tests, which hold the design decisions and the edge cases, then ask the agent to write code that makes them pass. The agent has a clear target and can check itself by running the tests. You only need to review the tests, which are short and easy to read, not the whole implementation.
+This fits very well with how agents work. You write the tests. In them are your decisions and the edge cases. Then you ask the agent for code that makes them pass. The agent knows exactly what it has to reach, and it can run the tests to check itself. You only have to check the tests, which are short and easy to read, and not all of the code.
 
-The end result is also easier to review: short tests that you read yourself, plus proof that the code passes. Add one rule: the agent must not change the test files. If it thinks a test is wrong, it must stop and ask. Without that rule, the easiest way for an agent to make a test pass is to change the test.
+It's also easier to review the result. You have short tests that you've read yourself, and proof that the code passes them. Add one rule: the agent must not change the test files. If it thinks that a test is wrong, it has to stop and ask you. Without this rule, the easiest way to make a test pass is to change the test.
 
 <Aside type="tip" title="If an AI agent does the work">
-After the agent finishes, run `git diff --stat -- "*.test.js"` to confirm the test files haven't changed, unless you asked for it. A change to a test you wrote needs an explanation.
+When the agent is done, run `git diff --stat -- "*.test.js"` to check that nobody changed the test files, unless you asked for it. If one of your tests is different, the agent has to explain why.
 </Aside>
 
 ## Summary
 
-- TDD writes the test first, then the code: red, green, refactor.
-- Watch the test go red first, so you know it can fail.
-- A test written first becomes a firm specification for the agent.
-- Forbid the agent from changing test files without your approval.
+With TDD, you write the test first, then the code: red, green, refactor. Watch the test turn red first, so you know that it can fail.
+
+If the test is there first, it tells the agent exactly what to build. And don't let the agent change test files without asking you.
+
+---
+
+**Reviewer's Note:** Two small gaps. `git diff` only shows changes that aren't staged or committed yet. If the agent has already made a commit, compare with the commit from before, for example `git diff main --stat`. And the rule in `slugify` also removes dashes and letters with accents. So "well-known" becomes "wellknown", and "café" becomes "caf". If your titles have those, write a test for them first.

@@ -7,15 +7,15 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tests that are hard to read get ignored, then deleted, or left broken. A clean structure makes tests work as documentation: a newcomer reads them and understands what the code is supposed to do.
+In a good recipe, you first see the ingredients, then the steps, and then what it should look like. If a test is hard to read, people ignore it, and later they delete it or leave it broken. With a clear structure, your tests also explain the code. Someone new can read them and understand what it's supposed to do.
 
 ![Illustration for the chapter Clean Test Structure](../../../assets/chapter-art/basics-test-structure.svg)
 
 ## Arrange, act, assert
 
-Almost every good test has three parts. Arrange sets up the data and the starting state. Act calls the code under test, ideally once. Assert checks the result. Separate the three with blank lines so the eye catches the structure right away. A test should also check a single behavior. If one test holds five assertions about five different things, you won't know which part broke when it fails.
+Almost every good test has three parts. In arrange, you prepare the data. In act, you call the code that you test, best only once. In assert, you check the result. Put an empty line between the parts, so you can see them right away. And a test should only check one thing. If there are five assertions about five different things in one test, you won't know which part is broken when it fails.
 
-The example below tests a small shopping cart. Notice that the test name reads like a sentence: "adds price times quantity to the total" tells you the behavior without opening the test body. If this test goes red in CI one day, the name alone points to the broken part.
+The example below tests a small shopping cart. The names of the tests read like sentences. "adds price times quantity to the total" tells you what should happen, and you don't have to open the test. If this test is red in CI one day, the name already shows you which part is broken.
 
 ```js title="cart.js"
 export class Cart {
@@ -83,17 +83,16 @@ node --test --test-reporter=spec cart.test.js | sed -E 's/ \([0-9.]+ms\)//; /dur
 
 ## describe and beforeEach
 
-`describe` groups related tests and gives neatly indented results. `beforeEach` runs before every test in the group, so each test starts with a fresh cart. That matters: tests that share state can affect each other, and the results then depend on the order. A test that passes alone but fails alongside other tests is usually a sign of leaking state.
+With `describe`, you put tests that belong together into one group, and the output is nicely indented. `beforeEach` runs before every test in the group, so each test starts with a new cart. That matters. If tests share data, one can change the result of another, and then the order decides whether they pass. If a test passes alone but fails together with others, they probably share something.
 
-Make a habit of writing small, deliberate test data too. Numbers like 90000 and 45000 make the result easy to work out in your head. Avoid random data, because a test that sometimes passes and sometimes fails is worse than no test at all: the team ends up learning to ignore red tests. If you need varied data, use a fixed list and run the same test for each element.
+Also use small numbers that you choose on purpose. With 90000 and 45000, you can work out the result in your head. Don't use random data. A test that sometimes passes and sometimes fails is worse than no test, because people learn to ignore a red test. If you need different data, make a fixed list and run the same test for each item.
 
 <Aside type="tip" title="If an AI agent does the work">
-When reviewing agent-written tests, read just the test names first. If a name doesn't describe a behavior, like `test1` or `works correctly`, ask for it to be rewritten. A vague name is usually a sign that the test is vague too.
+When you look at tests from an agent, only read the names first. If a name doesn't say what should happen, like `test1` or `works correctly`, ask for a better one. If the name isn't clear, the test usually isn't either.
 </Aside>
 
 ## Summary
 
-- Structure tests in three parts: arrange, act, assert.
-- One test checks one behavior, with a name that reads like a sentence.
-- Group with `describe` and set up fresh state in `beforeEach`.
-- Avoid random data and state shared between tests.
+A test has three parts: arrange, act, assert. It checks one thing, and its name reads like a sentence.
+
+Put tests that belong together into a `describe`, and use `beforeEach` to start each one with fresh data. Don't use random data, and don't let tests share anything.

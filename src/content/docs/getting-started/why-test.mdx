@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-You write a function, run it once with one input, the result looks sensible, and you move on. That is testing too, but the result is gone as soon as you close the terminal. An automated test saves that check so it can be repeated at any time.
+When you leave the house, you pull the door handle to check that the door is locked. But you can't do that every minute of the day. With code, many people do the same. They write a function, run it once with one input, see that the result looks right, and go on. That's a test too, but it's gone as soon as you close the terminal. An automated test saves this check, so you can repeat it at any time.
 
 ![Illustration for the chapter Why Write Tests](../../../assets/chapter-art/getting-started-why-test.svg)
 
 ## From manual checking to assertions
 
-Imagine a function that calculates shipping cost: free when spending at least 150,000, otherwise 15,000. The manual way is to call it with `console.log` and compare the result in your head. The automated way is to write your expectations as code. Node's `assert` function throws an error when an expectation is missed and stays quiet when it holds.
+Say a function works out the cost of shipping. It's free if you spend at least 150,000. If not, it costs 15,000. You could call it with `console.log` and compare the result in your head. Or you write what you expect as code. Then the computer can check it for you. The function `assert` in Node throws an error if something isn't as you expect, and it says nothing if everything's fine.
 
 ```js
 import assert from 'node:assert/strict';
@@ -31,11 +31,11 @@ console.log('all checks passed');
 all checks passed
 ```
 
-If one of the expectations is missed, the program stops with a message showing the expected value and the actual value. You don't need to read the output and judge for yourself, because the computer does the judging.
+If something isn't as you expect, the program stops. The message shows you what you expected and what you really got. You don't have to read the output and decide for yourself, because the computer does that.
 
 ## The boundary that's easy to miss
 
-Notice that the two checks above don't touch the edge yet: what happens exactly at 150000? The `>=` operator decides that the boundary counts as free. One wrong character, `>` instead of `>=`, changes the behavior for every customer who spends exactly that amount. A good test checks values around the boundary, not just values far to the left and right.
+The two checks above don't touch the edge. What happens at exactly 150000? The operator `>=` says that it's free there. With one wrong character, `>` and not `>=`, every customer who spends exactly that much has to pay for shipping. A good test looks at the values right around the edge, and not only at values far away from it.
 
 ```js
 import assert from 'node:assert/strict';
@@ -56,17 +56,16 @@ boundary checks passed
 
 ## Tests and agents
 
-When an AI agent writes code, you receive many changes in a short time. Reading all of them line by line isn't realistic, and an agent can write code that looks right but is wrong at the edges. Tests answer two needs at once. As a specification, a test tells the agent what you want with examples that can be run. As evidence, a test tells you whether its work meets that expectation.
+When an AI agent writes code, you get many changes in a short time. You can't really read all of them line by line. And an agent can write code that looks right but is wrong at the edges. Tests help you in two ways. First, they tell the agent what you want, with examples that it can run. Second, they're proof. They show you whether the work does what you asked for.
 
-That's why a well-tested project is much more comfortable to work on with an agent. The agent can run the tests, see which ones fail, and fix them itself, while you only check whether the tests represent the right requirements.
+That's why it's so much nicer to work with an agent in a project with good tests. The agent can run the tests, see which ones fail, and fix them itself. You only have to check whether the tests ask for the right things.
 
 <Aside type="tip" title="If an AI agent does the work">
-Before asking an agent to change code, run the existing tests and make sure they all pass. That way, if something fails afterward, you know it came from the agent's change and not from an old problem.
+Before you ask an agent to change code, run the tests that you already have, and make sure that all of them pass. If something fails later, you know that it's from the agent's change and not an old problem.
 </Aside>
 
 ## Summary
 
-- Automated tests save checks so they can be repeated at any time.
-- `assert` throws an error when an expectation is missed, so the computer does the judging.
-- Check values around the boundary, not only values far from it.
-- Tests become both specification and evidence when you work with an AI agent.
+An automated test saves a check, so you can repeat it at any time. `assert` throws an error if something isn't as you expect, so the computer decides and not you. Check the values right around an edge, and not only the ones far away.
+
+When you work with an AI agent, tests do two jobs. They tell the agent what you want, and they show you whether it did that.

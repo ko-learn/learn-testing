@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Coverage answers "which lines did the tests run". It doesn't answer "would a test fail if the code were wrong". Mutation testing answers the second question: change the code slightly, then see whether any test complains.
+Some companies send a fake thief into their own shop, just to see whether anyone notices. You can do that with tests too. Coverage tells you which lines ran during the tests. But it doesn't tell you whether a test would fail if the code were wrong. For that, there's mutation testing. You change the code a little, then you look whether any test complains.
 
 ![Illustration for the chapter Testing Test Quality with Mutation](../../../assets/chapter-art/quality-mutation-thinking.svg)
 
 ## Full coverage, weak tests
 
-The function below gives a 10 percent discount on spending above 100,000. Its test runs both branches, so coverage is 100 percent, but it hardly checks anything.
+The function below gives you a 10 percent discount if you spend more than 100,000. The test goes through both branches, so coverage is 100 percent. But it checks almost nothing.
 
 ```js
 function finalPrice(total) {
@@ -37,11 +37,11 @@ console.log('weak tests pass:', weakTests(finalPrice));
 weak tests pass: true
 ```
 
-That test only checks that the result is a number. The code could be entirely wrong and the test would stay green.
+The test only checks that the result is a number. The code could be completely wrong, and the test would still be green.
 
 ## Mutants: injected bugs
 
-A mutant is a copy of the code with one small change, like `>` becoming `>=`, or `0.9` becoming `1.9`. Your tests should fail on that mutant. If the tests still pass, the mutant survived, and that is proof of a gap.
+A mutant is a copy of the code with one small change. For example, `>` becomes `>=`, or `0.9` becomes `1.9`. Your tests should fail with this mutant. If they still pass, the mutant survived, and that proves that there's a hole.
 
 ![Mutation testing flow](../../../assets/diagrams/mutation-flow.svg)
 
@@ -69,25 +69,24 @@ remove discount | weak catches: false | strong catches: true
 original passes strong: true
 ```
 
-The weak test catches none of the mutants. The strong test catches all three, including the `>=` boundary mutant, thanks to the check at exactly 100000. That is the edge-case value from the earlier chapter.
+The weak test doesn't catch any of the mutants. The strong test catches all three. It even catches the one with `>=`, because it checks the value exactly at 100000. You know this kind of value from the chapter about edge cases.
 
 ## Using it in a real project
 
-Tools like Stryker (JavaScript) or mutmut (Python) generate mutants automatically and report a mutation score, the percentage of mutants that were caught. Running them is slow because every mutant reruns the tests, so use them on important modules only, or on code that just changed.
+There are tools like Stryker (JavaScript) or mutmut (Python). They make mutants automatically and give you a mutation score, which is the percentage of mutants that your tests caught. That takes a long time, because all the tests run again for every mutant. So only use them for important modules, or for code that has just changed.
 
-Not every surviving mutant is a bug. Some are equivalent to the original code, for example changing a condition that has no effect anyway. Read the report calmly and focus on mutants that clearly change behavior.
+Not every mutant that survives is a problem. Some of them do exactly the same as the original, for example if you change a condition that has no effect anyway. Take your time with the report, and look at the mutants that clearly change what the code does.
 
 ## A practical lesson
 
-Even without a tool you can use this way of thinking: before trusting a test, change one line of the code and see whether the test fails. If it doesn't, that test isn't protecting anything yet.
+You can think like this without any tool. Before you trust a test, change one line of the code and see whether the test fails. If it doesn't, the test isn't protecting anything yet.
 
 <Aside type="tip" title="If an AI agent does the work">
-After the agent writes tests, ask it to break one line of logic and run the tests. A test that stays green only runs the code without checking the result. If the tool is available, ask for the mutation score of the core modules.
+When the agent has written the tests, ask it to break one line of the logic and to run them. If a test is still green, it only runs the code and doesn't check the result. If you have a tool for it, ask for the mutation score of the most important modules.
 </Aside>
 
 ## Summary
 
-- Line coverage doesn't prove the tests catch bugs.
-- A mutant is a small injected bug, and a good test fails against it.
-- Mutation tools report the percentage of mutants caught, but they're slow, so choose important modules.
-- A quick way without tools: change one line and see whether any test fails.
+Line coverage doesn't prove that your tests catch bugs. A mutant is a small bug that you put in on purpose, and a good test fails because of it.
+
+Tools tell you how many mutants your tests catch, but they're slow, so choose the important modules. There's also a quick way without tools: change one line, and see whether any test fails.
